@@ -1,6 +1,24 @@
+# Local Maestro execution artifacts
 maestro/reports/local/
-maestro/evidence/
 maestro/reports/drafts/
+maestro/evidence/
+**/*_diff.png
+maestro/fixtures/fixtures/
+
+# Local execution logs, archives, and temporary scratch files
 automation/archive/
+automation/proposals/
 automation/execution/*.jsonl
 automation/execution/*.md
+automation/execution/preflight-*.txt
+automation/execution/master-*-inventory-*.json
+automation/execution/staged-*/
+
+# Local AI / personal handoff notes
+CODEX_PHASES.md
+PROJECT_HANDOFF_AND_MASTER_PROMPT.md
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log
