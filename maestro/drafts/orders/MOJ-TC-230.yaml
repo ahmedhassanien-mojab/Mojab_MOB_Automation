@@ -1,0 +1,63 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-230
+tags: [draft, orders, account-required, fixture-required]
+properties:
+  testCaseId: MOJ-TC-230
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account with no returns and one delivered return-eligible order; selectors from manual E856-E858, E3173, E3185, E3186'
+---
+# Manual expected result: the required reason cannot be bypassed; the feedback is understandable.
+# Manual evidence: with no reason selected Continue is disabled (E856/E857-before); selecting a
+# reason enables it (E858).
+# Prerequisite fixture: as MOJ-TC-251. Continue is never tapped and the draft is ended, so no return
+# request is created.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^لا يوجد مرتجعات$'
+    label: 'Prerequisite: no existing return requests'
+- tapOn: '^طلب استرجاع جديد$'
+- tapOn: '^ارجاع هذا المنتج$'
+# Step 1: the return reason step with nothing selected.
+- assertVisible:
+    text: '^ارجاع طلبك$'
+    label: 'Prerequisite: return reason step opens'
+- assertVisible:
+    text: '^لماذا تريد ارجاع هذا المنتج؟$'
+    label: Reason question is shown with no reason selected
+- assertVisible:
+    text: '^متابعة$'
+    enabled: false
+    label: Continue is disabled while no reason is selected
+# Step 2 counterpart: selecting a reason is what enables progression.
+- tapOn: '^لم يعد هناك حاجة له$'
+- assertVisible:
+    text: '^(?s)لماذا تريد ارجاع هذا المنتج؟\s+لم يعد هناك حاجة له$'
+    label: The selected reason is shown under the question
+- assertVisible:
+    text: '^متابعة$'
+    enabled: true
+    label: Selecting a reason enables Continue
+# End the draft without submitting (E3173 warning -> End).
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^انهاء طلب الارجاع؟$'
+    commands:
+      - tapOn: '^انهاء$'
+- runFlow:
+    when:
+      visible: '^اختر المنتج الذي تريد ارجاعه؟$'
+    commands:
+      - pressKey: back
+- assertVisible:
+    text: '^لا يوجد مرتجعات$'
+    label: Ending the draft creates no return request
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

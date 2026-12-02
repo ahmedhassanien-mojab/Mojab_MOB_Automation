@@ -1,0 +1,52 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-159
+tags: [draft, cart, account-required]
+properties:
+  testCaseId: MOJ-TC-159
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E2394, E2401, E2411, E2420, E2426, E2427, E2428, E2429, E2431, E2437'
+---
+# Manual expected result: Merge/replacement follows approved rule with no lost quantities, duplicates or currency mixing.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)3\s+كاسيو\s+كاسيو A168WA\s+فضي، ستانلس ستيل، 36 مم، كوارتز\s+7,800 ج\.م.*$'
+    label: Merged cart has one A168WA line with quantity 3
+- assertNotVisible:
+    text: '^(?s)[0-9]+\s+كاسيو\s+كاسيو A168WA.*$'
+    index: 1
+    label: There is no duplicate A168WA line
+- assertVisible:
+    text: '^(?s)1\s+كاسيو\s+كاسيو إف-91 دبليو\s+أسود، مطاط، 36 مم، كوارتز\s+1,450 ج\.م.*$'
+    label: The guest F91W line is retained with quantity 1
+- assertNotVisible:
+    text: '^(?s).*.*$'
+    label: No line shows the riyal currency glyph (no currency mixing)
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

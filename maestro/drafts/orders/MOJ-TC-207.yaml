@@ -1,0 +1,53 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-207
+tags: [draft, orders, account-required, fixture-required]
+properties:
+  testCaseId: MOJ-TC-207
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account whose only order is a sandbox order in the Pending (awaiting confirmation) state; selectors from manual E806-E812'
+---
+# Manual expected result: the displayed state and allowed actions correspond to the
+# pending-confirmation fixture.
+# Prerequisite fixture: a Staging sandbox order for the dedicated QA account, Pending in both the
+# parent order and its delivery (manual: Dashboard order 114). Order number, SKU and amount are fixture
+# data and are not asserted. No order is created, changed or cancelled by this flow.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^(?s)الطلبات(?:\s+.*)?$'
+- assertVisible:
+    text: '^طلباتي$'
+    label: 'Prerequisite: My orders opens'
+- assertVisible:
+    text: '^(?s)الطلبات الحالية\s+.*$'
+    label: 'Prerequisite: Current orders tab is shown'
+- tapOn: '^(?s)[^\n]+\nيصل .+$'
+# Step 2: headline, timeline and actions (E811).
+- assertVisible:
+    text: '^طلبك وصلنا وجاري تأكيده$'
+    label: Detail headline shows the pending-confirmation state
+- assertVisible:
+    text: '^رقم الطلب: [0-9]+$'
+    label: Detail identifies the order by number
+- assertVisible:
+    text: '^استلمنا طلبك$'
+    label: Timeline shows the received step
+- assertVisible:
+    text: '^تم التوصيل$'
+    label: Timeline shows the delivered step
+- assertNotVisible:
+    text: '^طلبك وصل بنجاح$'
+    label: The order is not presented as delivered
+- assertNotVisible:
+    text: '^(?s)تقييم الطلب.*$'
+    label: No rating action is offered before delivery
+- assertNotVisible:
+    text: '^ارجاع او استبدال$'
+    label: No return action is offered before delivery
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,36 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-239
+tags: [draft, orders, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-239
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E866, E867, E868, E871'
+---
+# Manual expected result: Summary accurately shows selected pickup details and only available slots can be confirmed.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المرتجعات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: 'Prerequisite: Returns list opens'
+- assertVisible:
+    text: '^طلب استرجاع جديد$'
+    label: Returns offers a new return request
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: choose the QA Work address, a date (تاريخ الاستلام) and "9:00 صباحًا - 12:00 مساء" (موعد الاستلام), and assert the summary (E866-E868).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

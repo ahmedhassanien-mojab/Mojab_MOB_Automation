@@ -1,0 +1,58 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-248
+tags: [draft, orders, account-required]
+properties:
+  testCaseId: MOJ-TC-248
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E868, E893, E897, E900, E902, E903'
+---
+# Manual expected result: Money is attributed once to selected approved destination; UI and sandbox ledger agree.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)المحفظة.*$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)المحفظة.*$'
+- assertVisible:
+    text: '^محفظتي$'
+    label: 'Prerequisite: wallet opens'
+- assertVisible:
+    text: '^Return refund$'
+    label: Wallet history lists the return refund
+- assertNotVisible:
+    text: '^Return refund$'
+    index: 1
+    label: The refund is credited only once
+- assertVisible:
+    text: '^5472 \+$'
+    label: 'The refund credit is 5,472 EGP'
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)المحفظة.*$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)المحفظة.*$'
+- assertVisible:
+    text: '^5472 \+$'
+    label: The same single credit remains after relaunch
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

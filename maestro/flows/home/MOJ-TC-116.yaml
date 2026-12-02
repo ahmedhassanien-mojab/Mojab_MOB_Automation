@@ -1,0 +1,63 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-116
+tags: [pilot, home, era]
+properties:
+  testCaseId: MOJ-TC-116
+---
+- runFlow: ../../reusable/fresh-guest-home.yaml
+- scrollUntilVisible:
+    element:
+      text: '^(?s)بريق الخليج في (?:٢٠٢٠|2020).*$'
+    centerElement: true
+    direction: DOWN
+    speed: 45
+    timeout: 30000
+- assertVisible:
+    text: '^(?s)بريق الخليج في (?:٢٠٢٠|2020).*$'
+    label: 'Prerequisite: Golden Era 2020 Home card is published'
+- tapOn: '^(?s)بريق الخليج في (?:٢٠٢٠|2020).*$'
+- assertVisible:
+    text: '^(?s).*بريق الخليج في (?:٢٠٢٠|2020).*$'
+    label: Selected Golden Era page retains its title
+- swipe:
+    start: '50%,80%'
+    end: '50%,20%'
+    duration: 400
+- assertVisible:
+    text: '^(?s)ليلة العطور في بريق الخليج.*$'
+    label: Golden Era page exposes its recorded artifact
+- tapOn: '^(?s)ليلة العطور في بريق الخليج.*$'
+- assertVisible:
+    text: '^ليلة العطور في بريق الخليج$'
+    label: Golden Era artifact opens its matching look
+- assertVisible: '^عمرو دياب$'
+- assertVisible:
+    text: '^(?s).*بريق الخليج في (?:2020|٢٠٢٠).*$'
+    label: Look remains associated with Amr Diab and Golden Era 2020
+- assertVisible:
+    text: '^6 منتج$'
+    label: Golden Era look shows its recorded six-product scope
+- scrollUntilVisible:
+    element:
+      text: '^(?s)مونت بلانك?\s+أزرار أكمام مونت بلانك? - فضي - ستانلس ستيل.*10,500 ج\.م$'
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    text: '^(?s)مونت بلانك?\s+أزرار أكمام مونت بلانك? - فضي - ستانلس ستيل.*10,500 ج\.م$'
+    label: 'Prerequisite: recorded Montblanc cufflinks are available'
+- tapOn: '^(?s)مونت بلانك?\s+أزرار أكمام مونت بلانك? - فضي - ستانلس ستيل.*10,500 ج\.م$'
+- assertVisible:
+    text: '^(?s)أزرار أكمام مونت بلانك?.*$'
+    label: Golden Era product opens its matching Montblanc detail
+- assertVisible:
+    text: '^10,500 ج\.م$'
+    label: Golden Era product detail matches its recorded price
+- pressKey: back
+- assertVisible:
+    text: '^6 منتج$'
+    label: Back restores the Golden Era look product scope
+- pressKey: back
+- assertVisible:
+    text: '^(?s).*بريق الخليج.*$'
+    label: Back restores the selected Golden Era
+- runFlow: ../../reusable/start-at-home.yaml

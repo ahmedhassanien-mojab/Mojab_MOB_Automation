@@ -1,0 +1,62 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-104
+tags: [pilot, discovery]
+properties:
+  testCaseId: MOJ-TC-104
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^المشاهير$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^أديل$'
+    label: 'Prerequisite: Adele is published in the directory'
+- tapOn: '^أديل$'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: Profile identifies Adele
+- assertVisible:
+    text: '^(?:الأكثر مبيعًا|تحت الأضواء|وصل حديثًا)$'
+    label: Picks displays curated products
+- assertScreenshot:
+    path: ../../fixtures/discovery/picks-selected.png
+    cropOn:
+      text: '^\s*المختارات\s*$'
+    thresholdPercentage: 98
+    label: Picks indicator is selected
+- tapOn: '^\s*منتجات\s*$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: Products displays its catalog
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: Products remains on the Adele profile
+- assertScreenshot:
+    path: ../../fixtures/discovery/products-selected.png
+    cropOn:
+      text: '^\s*منتجات\s*$'
+    thresholdPercentage: 98
+    label: Products indicator is selected
+- tapOn: '^\s*(?:ا|إ)طلالات\s*$'
+- assertVisible:
+    text: '^(?:ليلة الحفل|إطلالة حفل الجوائز)\s+أديل$'
+    label: Looks displays a card attributed to Adele
+- assertScreenshot:
+    path: ../../fixtures/discovery/looks-selected.png
+    cropOn:
+      text: '^\s*(?:ا|إ)طلالات\s*$'
+    thresholdPercentage: 98
+    label: Looks indicator is selected
+- tapOn: '^\s*المختارات\s*$'
+- assertVisible:
+    text: '^(?:الأكثر مبيعًا|تحت الأضواء|وصل حديثًا)$'
+    label: Picks displays curated products again
+- assertScreenshot:
+    path: ../../fixtures/discovery/picks-selected.png
+    cropOn:
+      text: '^\s*المختارات\s*$'
+    thresholdPercentage: 98
+    label: Picks indicator is selected again
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

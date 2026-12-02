@@ -1,0 +1,6 @@
+maestro/reports/local/
+maestro/evidence/
+maestro/reports/drafts/
+automation/archive/
+automation/execution/*.jsonl
+automation/execution/*.md

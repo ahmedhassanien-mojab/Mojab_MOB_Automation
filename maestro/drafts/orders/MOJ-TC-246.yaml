@@ -1,0 +1,45 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-246
+tags: [draft, orders, account-required]
+properties:
+  testCaseId: MOJ-TC-246
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E871, E874, E875'
+---
+# Manual expected result: Links resolve to original authorized purchase and correct returned item.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المرتجعات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: 'Prerequisite: Returns list opens'
+- tapOn: '^(?s).*#R1000001.*$'
+- assertVisible:
+    text: '^رقم الطلب: R1000001$'
+    label: 'Prerequisite: return R1000001 opens'
+- assertVisible:
+    text: '^حذاء سنيكرز نسائي - أسود - M$'
+    label: Return detail shows the returned black/M sneaker
+- tapOn: '^(?s)طلب الشراء و الفاتورة.*$'
+- assertVisible:
+    text: '^رقم الطلب: 9904838$'
+    label: The purchase link opens the original order 9904838
+- assertVisible:
+    text: '^5,472 ج\.م$'
+    label: 'The original order total is 5,472 EGP'
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

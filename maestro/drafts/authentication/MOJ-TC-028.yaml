@@ -1,0 +1,48 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-028
+tags: [draft, authentication, signed-out-entry, fresh-state]
+properties:
+  testCaseId: MOJ-TC-028
+  draftStatus: 'Draft 2026-11-22 - not executed; selectors from manual evidence E085, E087, E088'
+---
+# Manual expected result: prompt dismisses and navigation remains usable without enabling notifications.
+# Start state: the Welcome screen of a freshly cleared Mojab install (Mojab-only app-data clear under the
+# standing authorization, then the app opened by the operator). The runner never launches or clears the app.
+# Never taps "تفعيل الاشعارات" (enable notifications).
+- assertVisible:
+    text: '^اكتشف معجب$'
+    label: 'Prerequisite: fresh Welcome screen offers Discover Mojab'
+- tapOn: '^اكتشف معجب$'
+# Step 1: the in-app notification invitation (E087).
+- extendedWaitUntil:
+    visible: '^تابع كل جديد$'
+    timeout: 15000
+- assertVisible:
+    text: '^تابع كل جديد$'
+    label: Fresh guest entry shows the notification invitation
+- assertVisible:
+    text: '^ليس الآن$'
+    label: Invitation offers Not now
+# Step 2: Not now.
+- tapOn: '^ليس الآن$'
+- assertNotVisible:
+    text: '^تابع كل جديد$'
+    label: Not now dismisses the notification invitation
+- assertNotVisible:
+    id: 'com.android.permissioncontroller:id/permission_allow_button'
+    label: Not now does not raise the system notification permission request
+# Step 3: continue shopping (E088).
+- extendedWaitUntil:
+    visible: '^الفئات$'
+    timeout: 15000
+- assertVisible:
+    text: '^الرئيسية$'
+    label: Home is usable after skipping notifications
+- tapOn:
+    text: '^الفئات$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^الفئات\s+(?:نساء|رجال|علامات تجارية)$'
+    label: Navigation to categories works after skipping notifications
+- runFlow: ../../reusable/start-at-home.yaml

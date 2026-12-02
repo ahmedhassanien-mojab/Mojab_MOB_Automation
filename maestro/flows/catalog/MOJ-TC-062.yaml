@@ -1,0 +1,37 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-062
+tags: [pilot, catalog, search]
+properties:
+  testCaseId: MOJ-TC-062
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+# Remediation 2026-11-22: the first tap opens the search screen; focus the field before typing (the
+# pattern pilot MOJ-TC-065 uses for the same query and passes on UI36).
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused before entering the hoodie query'
+- inputText: 'هودي'
+- pressKey: ENTER
+- assertVisible:
+    text: '^10 نتيجة$'
+    label: Known Arabic product query returns its recorded result count
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: Matching indexed hoodie appears in search results
+- tapOn: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+- assertVisible:
+    text: '^هودي كاجوال ولادي - رمادي - XS - قطن$'
+    label: Search result opens the matching product detail
+- assertVisible:
+    text: '^748 ج\.م$'
+    label: Product detail price matches the indexed result
+- pressKey: back
+- assertVisible:
+    text: '^10 نتيجة$'
+    label: Back restores the same search result scope
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: Matching indexed hoodie remains in the result list
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,53 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-034
+tags: [draft, personalization, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-034
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E1218, E1220, E1221, E1223, E1224, E1225, E1227'
+---
+# Manual expected result: Saved preferences match the final selection; other account settings remain coherent.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn: '^اهتماماتي$'
+- assertVisible:
+    text: '^(?s)ما هي اهتماماتك؟.*$'
+    label: 'Prerequisite: My interests editor opens'
+- tapOn: '^موسيقى وطرب$'
+- assertVisible:
+    text: '^تمت الإضافة إلى اهتماماتك$'
+    label: Adding Music shows the saved-to-interests toast
+- tapOn: '^رياضة$'
+- assertVisible:
+    text: '^تمت الإزالة من اهتماماتك$'
+    label: Removing Sports shows the removed-from-interests toast
+- pressKey: back
+- tapOn: '^اهتماماتي$'
+- assertVisible:
+    text: '^(?s)ما هي اهتماماتك؟.*$'
+    label: My interests reopens
+# Restore the original selection (Sports only).
+- tapOn: '^رياضة$'
+- assertVisible:
+    text: '^تمت الإضافة إلى اهتماماتك$'
+    label: Restoring Sports shows the saved toast
+- tapOn: '^موسيقى وطرب$'
+- assertVisible:
+    text: '^تمت الإزالة من اهتماماتك$'
+    label: Removing Music shows the removed toast
+- pressKey: back
+- assertVisible:
+    text: '^اهتماماتي$'
+    label: Account remains coherent after editing interests
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: assert the reopened editor shows Music only (and finally Sports only); selection state is not exposed.
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

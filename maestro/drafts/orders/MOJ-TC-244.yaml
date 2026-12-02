@@ -1,0 +1,38 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-244
+tags: [draft, orders, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-244
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E870, E883, E885, E887, E890, E905, E906'
+---
+# Manual expected result: Current lifecycle state is accurate; completed steps and pending steps are distinguishable.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المرتجعات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: 'Prerequisite: Returns list opens'
+- tapOn: '^(?s).*#R1000001.*$'
+- assertVisible:
+    text: '^تم رد المبلغ$'
+    label: The current R1000001 state is the credited refund
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: advance a fresh return through each state via the dashboard and assert each headline (E870-E890).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

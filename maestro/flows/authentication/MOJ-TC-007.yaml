@@ -1,0 +1,50 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-007
+tags: [pilot, authentication, registration-required]
+properties:
+  testCaseId: MOJ-TC-007
+  draftStatus: 'Draft 2026-11-25 - completed using runtime QA_PHONE_NATIONAL and QA_OTP; selectors from manual evidence E223, E248, E285, E301, E1206, E2741'
+---
+# Manual expected result: Only the authorized identity is authenticated; subsequent profile or home step is coherent.
+- runFlow:
+    when:
+      visible: '^تسجيل دخول$'
+      notVisible: '^متابعة كزائر$'
+    commands:
+      - tapOn: '^تسجيل دخول$'
+      - extendedWaitUntil:
+          visible: '^متابعة عبر الجوال$'
+          timeout: 10000
+- runFlow: ../../reusable/open-egypt-phone-form.yaml
+- assertVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Phone entry form opens from the signed-out entry
+- assertVisible:
+    text: '^\+20$'
+    label: Egypt dial code is preselected
+- tapOn:
+    point: '63%,39%'
+    label: Focus the Egypt phone field
+- eraseText
+- inputText: ${QA_PHONE_NATIONAL}
+- hideKeyboard
+- tapOn: '^متابعة$'
+- extendedWaitUntil:
+    visible: '^ادخل الكود$'
+    timeout: 20000
+- assertVisible:
+    text: '^ادخل الكود$'
+    label: OTP verification screen opens for the Egyptian test number
+- tapOn:
+    point: '50%,40%'
+    label: Focus OTP input field
+- inputText: ${QA_OTP}
+- extendedWaitUntil:
+    visible: '^أهلاً بك!$|^ابحث عن منتجات، مشاهير.*$|^2/1.*$'
+    timeout: 20000
+- assertVisible:
+    text: '^أهلاً بك!$|^ابحث عن منتجات، مشاهير.*$|^2/1.*$'
+    label: Valid Egyptian OTP authenticates and opens the next onboarding or home step
+- assertNotVisible:
+    text: '^ادخل الكود$'
+    label: OTP screen closes after valid verification

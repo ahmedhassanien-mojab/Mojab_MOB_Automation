@@ -1,0 +1,90 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-169
+tags: [draft, checkout, account-required]
+properties:
+  testCaseId: MOJ-TC-169
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1108, E1109, E1110, E1112, E1121, E1122, E1123, E1124'
+---
+# Manual expected result: Checkout reflects intended cart without unexplained changed SKU, quantity or currency.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty account cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'Casio'
+- pressKey: ENTER
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+    label: 'Prerequisite: Casio A168WA PDP opens'
+- tapOn: '^(?s)أضف إلى السلة\s+2,600 ج\.م$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- tapOn: '^متابعة للدفع$'
+- extendedWaitUntil:
+    visible: '^الدفع$'
+    timeout: 15000
+- assertVisible:
+    text: '^الدفع$'
+    label: 'Prerequisite: authenticated checkout opens'
+- assertVisible:
+    text: '^(?s)التوصيل الي .+$'
+    label: Checkout shows the delivery address
+- assertVisible:
+    text: '^(?s)بيانات المستلم\s+أضف بيانات المستلم.*$'
+    label: Recipient is still unset on first entry
+- assertVisible:
+    text: '^الدفع عند الاستلام$'
+    label: Checkout offers cash on delivery
+- tapOn: '^(?s)شحنة رقم 1.*$'
+- assertVisible:
+    text: '^كاسيو A168WA$'
+    label: Shipment lists the same Casio product
+- assertVisible:
+    text: '^x1$'
+    label: Shipment keeps quantity 1
+- assertVisible:
+    text: '^2,600 ج\.م$'
+    label: Shipment keeps the cart price in EGP
+- assertVisible:
+    text: '^الإجمالي$'
+    label: Shipment shows its total
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^الدفع$'
+    commands:
+      - pressKey: back
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

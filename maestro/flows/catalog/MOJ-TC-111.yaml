@@ -1,0 +1,50 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-111
+tags: [pilot, catalog, brands]
+properties:
+  testCaseId: MOJ-TC-111
+---
+- runFlow: ../../reusable/open-nike-brand-profile.yaml
+- assertVisible:
+    text: '^مجموعات\s+نايكي$'
+    label: Nike profile displays its collection section
+- scrollUntilVisible:
+    element:
+      text: '^جميع المنتجات$'
+    timeout: 12000
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: Nike profile exposes its all-products section
+- assertVisible:
+    text: '^14 منتج$'
+    label: Nike profile retains its recorded product count
+- scrollUntilVisible:
+    element:
+      text: '^مختارات نايكي$'
+    centerElement: true
+    timeout: 12000
+- tapOn:
+    point: '76%,38%'
+    label: Open the visible Nike collection card verified on Samsung
+- assertVisible:
+    text: '^مختارات نايكي(?:\s+مختارات نايكي)?$'
+    label: Nike collection opens with its selected identity
+- assertVisible:
+    text: '^(?s)نايكي\s+.*$'
+    label: Nike collection remains scoped to the selected brand
+- pressKey: back
+- assertVisible:
+    text: '^(?s)نايكي\s+14 منتجات\s+\|.*$'
+    label: Back restores the Nike brand profile and product count
+- scrollUntilVisible:
+    element:
+      text: '^جميع المنتجات$'
+    centerElement: true
+    timeout: 12000
+- assertVisible:
+    text: '^14 منتج$'
+    label: Inline all-products listing retains the brand product count
+- assertVisible:
+    text: '^(?s)نايكي\s+.*$'
+    label: Inline listing remains associated with Nike
+- runFlow: ../../reusable/start-at-home.yaml

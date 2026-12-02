@@ -1,0 +1,117 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-076
+tags: [draft, catalog, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-076
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E3498, E3543, E3544, E3547, E3549, E3568, E3570, E3573'
+onFlowComplete:
+  # Always return the app to Egypt (pilot MOJ-TC-280 hook; harmless if already Egypt).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - tapOn: '^البلد$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Inclusive/exclusive edges, step and minimum separation follow approved rules; no crossed range is submitted.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: guest Account'
+- tapOn: '^البلد$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused'
+- inputText: 'Ounass'
+- tapOn: '^(?s)أوناس\s+علامة تجارية$'
+- assertVisible:
+    text: '^(?s)أوناس\s+6 منتجات.*$'
+    label: 'Prerequisite: Ounass profile lists 6 products'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الترتيب(?:\s+[0-9]+)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)الترتيب(?:\s+[0-9]+)?$'
+- extendedWaitUntil:
+    visible: '^تطبيق$'
+    timeout: 10000
+- assertVisible:
+    text: '^تطبيق$'
+    label: 'Prerequisite: consolidated filter sheet opens with Apply'
+- tapOn: '^1088\.00$'
+- eraseText
+- inputText: '347.48'
+- hideKeyboard
+- tapOn: '^تطبيق$'
+- assertVisible:
+    text: '^1 منتج$'
+    label: Exact low endpoint returns one product
+- assertVisible:
+    text: '^(?s)أوناس\s+حزام جلد أوناس - أسود - جلد\s+340 .*$'
+    label: The 340 SAR product is included at the low endpoint
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الترتيب(?:\s+[0-9]+)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)الترتيب(?:\s+[0-9]+)?$'
+- extendedWaitUntil:
+    visible: '^تطبيق$'
+    timeout: 10000
+- assertVisible:
+    text: '^تطبيق$'
+    label: 'Prerequisite: consolidated filter sheet opens with Apply'
+- tapOn: '^347\.48$'
+- eraseText
+- inputText: '1088'
+- hideKeyboard
+- tapOn: '^340\.00$'
+- eraseText
+- inputText: '1080.52'
+- hideKeyboard
+- tapOn: '^تطبيق$'
+- assertVisible:
+    text: '^1 منتج$'
+    label: Exact high endpoint returns one product
+- assertVisible:
+    text: '^(?s)أوناس\s+عباءة بحافة دانتيل - بيج - بوليستر\s+1,088 .*$'
+    label: 'The 1,088 SAR product is included at the high endpoint'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الترتيب(?:\s+[0-9]+)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)الترتيب(?:\s+[0-9]+)?$'
+- extendedWaitUntil:
+    visible: '^تطبيق$'
+    timeout: 10000
+- assertVisible:
+    text: '^تطبيق$'
+    label: 'Prerequisite: consolidated filter sheet opens with Apply'
+- tapOn: '^مسح$'
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: handle-crossing and approved boundary rules (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

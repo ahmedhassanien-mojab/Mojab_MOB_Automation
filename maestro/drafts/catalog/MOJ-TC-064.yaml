@@ -1,0 +1,49 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-064
+tags: [draft, catalog, search]
+properties:
+  testCaseId: MOJ-TC-064
+  draftStatus: 'Draft R2 2026-11-20 - not executed; selectors from manual UI29 evidence E1084-E1088'
+---
+# Manual expected result: query is shown without unintended duplication and reopens the correct search.
+# Like MOJ-TC-065, this writes one local search-history entry on the device (no backend data).
+# A fixed dedicated query is reused on every run, so repeated runs also exercise de-duplication.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused before entering the dedicated query'
+- inputText: 'QA-MAESTRO-HISTORY'
+- pressKey: ENTER
+- assertVisible:
+    text: '^لا توجد نتائج لـ QA-MAESTRO-HISTORY$'
+    label: Dedicated query submits to its no-results outcome
+# Step 2 (manual actual result, R7): clear the input in place; the recent-search section then lists
+# the query (manual E1085/E1086 -> E1087). The clear X is the clickable node at [78,173][123,218]
+# that exists only while the field has text; MOJ-TC-065 taps the same control on UI36.
+- tapOn:
+    point: '9%,8%'
+    label: Clear the dedicated query using its visible Samsung X control
+- assertVisible:
+    text: '^بحثت عنه سابق(?:ًا|اً|ا)$'
+    label: Reopened search shows its recent-search section
+- assertVisible:
+    text: '^QA-MAESTRO-HISTORY$'
+    label: Dedicated query is listed in search history
+- assertNotVisible:
+    text: '^QA-MAESTRO-HISTORY$'
+    index: 1
+    label: Dedicated query appears only once in search history
+# Step 3: choose the history item.
+- tapOn: '^QA-MAESTRO-HISTORY$'
+- assertVisible:
+    text: '^لا توجد نتائج لـ QA-MAESTRO-HISTORY$'
+    label: History item reopens the same search outcome
+- assertNotVisible:
+    text: '^بحثت عنه سابق(?:ًا|اً|ا)$'
+    label: History selection leaves the history list for the search result
+- assertVisible:
+    text: '^QA-MAESTRO-HISTORY$'
+    label: History item restores the exact query text
+- runFlow: ../../reusable/start-at-home.yaml

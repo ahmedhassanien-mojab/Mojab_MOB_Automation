@@ -1,0 +1,139 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-280
+tags: [pilot, account, multi-country, settings-change]
+properties:
+  testCaseId: MOJ-TC-280
+onFlowComplete:
+  # Always return the app to Egypt (harmless if it is already Egypt).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - scrollUntilVisible:
+      element:
+        text: '^(?s)البلد(?:\s+.*)?$'
+      direction: DOWN
+      timeout: 15000
+  - tapOn: '^(?s)البلد(?:\s+.*)?$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Promoted from maestro/drafts/account/MOJ-TC-280.yaml on 2026-11-22 after two isolated draft passes (revision bf8b487a) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: temporarily switches the app country to Saudi Arabia; restored to Egypt in-flow and by onFlowComplete.
+# Manual expected result: country and configured currency update coherently and persist; no mixed
+# country labels. Manual run: with an empty guest cart, saving Saudi Arabia changed the catalog to
+# Saudi prices (riyal glyph, E143/E144); restart kept Saudi; restoring Egypt returned EGP labels.
+# Catalog counts (229/183) and exact prices are content-dependent and are not asserted.
+# onFlowComplete re-selects Egypt even if a step fails.
+# 2026-11-23: the country row is scrolled into view before each tap (the Saudi Account layout lists more rows, so the row can sit
+# below the fold; cycle-2 run a854e81e failed with element-not-found at this tap and the hook could not restore Egypt).
+# 2026-11-22: the riyal is the app's icon-font glyph U+E900 after "<number> " in every manual dump
+# (E143, E144, E2319, E2330, E2331; UI29-UI34); probe MOJ-TC-996 was consistent with it. The check asserts
+# that specific glyph, so the riyal requirement is verified, not just "not EGP".
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: guest Account'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 15000
+- tapOn: '^(?s)البلد(?:\s+.*)?$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- assertNotVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: Saving closes the country picker
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: 'Prerequisite: full catalog opens'
+# 2026-11-22: event-based wait for the catalog to reload after the country change (run 6b15d5e2 checked
+# too early; the next run found the restored state).
+- extendedWaitUntil:
+    visible: '^(?s)[^\n]+\n[^\n]+\n[0-9,.]+ (?:\n.*)?$'
+    timeout: 20000
+- assertNotVisible:
+    text: '^(?s)[^\n]+\n[^\n]+\n[0-9,.]+ ج\.م(?:\n.*)?$'
+    label: After switching to Saudi Arabia no Egyptian-pound prices remain
+- assertVisible:
+    text: '^(?s)[^\n]+\n[^\n]+\n[0-9,.]+ (?:\n.*)?$'
+    label: After switching the catalog shows riyal-denominated prices
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: 'Prerequisite: full catalog opens'
+- assertNotVisible:
+    text: '^(?s)[^\n]+\n[^\n]+\n[0-9,.]+ ج\.م(?:\n.*)?$'
+    label: The Saudi selection persists after restart
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: guest Account'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 15000
+- tapOn: '^(?s)البلد(?:\s+.*)?$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^مصر$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: 'Prerequisite: full catalog opens'
+# 2026-11-22: event-based wait for the catalog to reload after the country change (run 6b15d5e2 checked
+# too early; the next run found the restored state).
+- extendedWaitUntil:
+    visible: '^(?s)[^\n]+\n[^\n]+\n[0-9,.]+ ج\.م(?:\n.*)?$'
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)[^\n]+\n[^\n]+\n[0-9,.]+ ج\.م(?:\n.*)?$'
+    label: Restoring Egypt returns Egyptian-pound prices
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

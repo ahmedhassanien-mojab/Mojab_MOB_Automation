@@ -1,0 +1,34 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-026
+tags: [draft, authentication, registration-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-026
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E225, E228, E229, E234, E239, E247, E248'
+---
+# Manual expected result: App offers a usable manual route; no endless permission loop.
+- assertVisible:
+    text: '^فعّل الموقع لتجربة أدق$'
+    label: 'Prerequisite: registration is at the location invitation'
+- tapOn: '^تفعيل الموقع$'
+- runFlow:
+    when:
+      visible:
+        id: 'com.android.permissioncontroller:id/permission_deny_button'
+    commands:
+      - tapOn:
+          id: 'com.android.permissioncontroller:id/permission_deny_button'
+- runFlow:
+    when:
+      visible: '^ادخل العنوان يدويا$'
+    commands:
+      - tapOn: '^ادخل العنوان يدويا$'
+- assertVisible:
+    text: '^إضافة عنوان جديد$'
+    label: Denying location leads to the manual Add address screen
+- assertNotVisible:
+    id: 'com.android.permissioncontroller:id/permission_deny_button'
+    label: The location permission is not requested again
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: search the public Cairo location, enter the approved QA details, confirm and assert "تمت إضافة العنوان بنجاح" and the interests step (E247/E248).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

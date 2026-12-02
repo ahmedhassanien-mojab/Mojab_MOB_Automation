@@ -1,0 +1,72 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-114
+tags: [pilot, discovery, Shahid]
+properties:
+  testCaseId: MOJ-TC-114
+---
+- runFlow: ../../reusable/fresh-guest-home.yaml
+- swipe:
+    start: '50%,70%'
+    end: '50%,45%'
+    duration: 300
+- swipe:
+    start: '15%,52%'
+    end: '85%,52%'
+    duration: 400
+- assertVisible:
+    text: '^شاهد$'
+    label: 'Prerequisite: Shahid Home content is published'
+- tapOn: '^شاهد$'
+- scrollUntilVisible:
+    element:
+      text: '^جرائم قتل فقط$'
+    centerElement: true
+    timeout: 16000
+- assertVisible:
+    text: '^جرائم قتل فقط$'
+    label: 'Prerequisite: Only Murders Shahid work is published'
+- tapOn: '^جرائم قتل فقط$'
+- assertVisible:
+    text: '^(?s).*جرائم قتل فقط.*$'
+    label: Selected Shahid work opens with its matching title
+- assertVisible:
+    text: '^سي?لينا غوميز$'
+    label: Shahid work retains its recorded celebrity association
+- scrollUntilVisible:
+    element:
+      text: '^12 منتج$'
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    text: '^12 منتج$'
+    label: Shahid work shows its recorded twelve-product scope
+- scrollUntilVisible:
+    element:
+      text: '^(?s)أديداس\s+حذاء تدريب رياضي - أبيض - S.*2,937 ج\.م$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)أديداس\s+حذاء تدريب رياضي - أبيض - S.*2,937 ج\.م$'
+    label: 'Prerequisite: recorded Adidas work product is available'
+- tapOn: '^(?s)أديداس\s+حذاء تدريب رياضي - أبيض - S.*2,937 ج\.م$'
+- assertVisible:
+    text: '^حذاء تدريب رياضي - أبيض - S$'
+    label: Shahid work product opens its matching detail
+- assertVisible:
+    text: '^2,937 ج\.م$'
+    label: Shahid work product detail retains its recorded price
+- assertVisible:
+    text: '^سي?لينا غوميز$'
+    label: Product detail retains the recorded Selena association
+- pressKey: back
+- scrollUntilVisible:
+    element:
+      text: '^12 منتج$'
+    direction: UP
+    timeout: 15000
+- assertVisible:
+    text: '^12 منتج$'
+    label: Back restores the Shahid work product scope
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

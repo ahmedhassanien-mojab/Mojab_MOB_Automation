@@ -1,0 +1,28 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-096
+tags: [pilot, catalog, pdp]
+properties:
+  testCaseId: MOJ-TC-096
+---
+# Promoted from maestro/drafts/catalog/MOJ-TC-096.yaml on 2026-11-22 after two isolated draft passes (revision 0ddf2583) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Manual expected result: the CTA amount has a clearly defined meaning and agrees with the current
+# selection and quantity. Manual run: unit 1,549, quantity 1 CTA 1,549, quantity 2 CTA 3,098; the CTA
+# behaves as the total for the selected quantity. No cart submission.
+# Deviation (disclosed): uses the grey XS hoodie (748 EGP, verified on UI36) instead of the manual
+# black/XS product; the size-change step is not automated. The PDP quantity plus is unlabelled; E156
+# places it at [874,2093][1035,2228] on the Samsung. Nothing is added to the cart.
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- assertVisible:
+    text: '^(?s)أضف إلى السلة\s+748 ج\.م$'
+    label: At quantity 1 the sticky CTA shows the unit price 748 EGP
+- tapOn:
+    point: '88%,92%'
+    label: Increase the PDP quantity on the Samsung viewport
+- assertVisible:
+    text: '^(?s)أضف إلى السلة\s+1,496 ج\.م$'
+    label: At quantity 2 the sticky CTA shows the total 1,496 EGP
+- assertVisible:
+    text: '^748 ج\.م$'
+    label: The product price itself stays at the unit price 748 EGP
+- runFlow: ../../reusable/start-at-home.yaml

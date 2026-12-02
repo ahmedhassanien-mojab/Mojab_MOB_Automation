@@ -1,0 +1,44 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-058
+tags: [draft, catalog, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-058
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E1276, E1277, E1278, E1279'
+---
+# Manual expected result: Empty state is accurate and offers recovery without an active checkout action.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused'
+- inputText: 'Adele'
+- tapOn: '^(?s)أديل\s+مشهور$'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: 'Prerequisite: Adele profile is published'
+- tapOn: '^\s*منتجات$'
+- assertVisible:
+    text: '^12 منتج$'
+    label: 'Prerequisite: Adele products listing has its recorded 12 products'
+- assertVisible:
+    text: '^(?s)الترتيب$'
+    label: Listing offers the sort chip
+- assertVisible:
+    text: '^التصنيفات$'
+    label: Listing offers the categories chip
+- assertVisible:
+    text: '^ماركات$'
+    label: Listing offers the brands chip
+- tapOn: '^التصنيفات$'
+- assertVisible:
+    text: '^تطبيق$'
+    label: Categories sheet offers Apply
+- assertVisible:
+    text: '^مسح$'
+    label: Categories sheet offers Clear
+- pressKey: back
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: apply the scenario filters; the price range/clear-all control does not exist on UI36 (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

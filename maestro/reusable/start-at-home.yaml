@@ -1,0 +1,23 @@
+appId: com.mojab.mojab_app
+---
+- runFlow:
+    when:
+      notVisible:
+        text: '^الرئيسية$'
+        height: 159
+        tolerance: 48
+    commands:
+      - launchApp:
+          stopApp: true
+          clearState: false
+          permissions: {}
+      - runFlow: enter-guest-storefront.yaml
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 159
+    tolerance: 48
+    label: 'Prerequisite: signed-out storefront navigation'
+- tapOn:
+    text: '^الرئيسية$'
+    height: 159
+    tolerance: 48

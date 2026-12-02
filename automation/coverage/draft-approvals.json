@@ -1,0 +1,568 @@
+[
+  {
+    "id": "MOJ-TC-148",
+    "approved": true,
+    "approvedBy": "user (chat, 2026-11-21)",
+    "approvedAt": "2026-11-21",
+    "scope": "Draft runs of MOJ-TC-148 only: add one LC Waikiki grey XS hoodie to the empty guest cart and remove it in the flow; no checkout"
+  },
+  {
+    "id": "MOJ-TC-149",
+    "approved": true,
+    "approvedBy": "user (chat, 2026-11-21)",
+    "approvedAt": "2026-11-21",
+    "scope": "Draft runs of MOJ-TC-149 only: add one LC Waikiki grey XS hoodie to the empty guest cart, change its quantity 1 -> 2 -> 1, and remove it in the flow; no checkout"
+  },
+  {
+    "id": "MOJ-TC-152",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21)",
+    "approvedAt": "2026-11-21T08:16:40.240Z",
+    "scope": "Draft runs only: add one LC Waikiki grey XS hoodie to the empty guest cart and remove it (the removal is under test); no checkout",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-086",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21)",
+    "approvedAt": "2026-11-21T08:16:40.240Z",
+    "scope": "Draft runs only: add one Nike sneaker (black/M) to the empty guest cart and remove it in the flow; no checkout",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-088",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21)",
+    "approvedAt": "2026-11-21T08:16:40.240Z",
+    "scope": "Draft runs only: add and remove one Nike grey hoodie (XL) and one Nike sneaker (white/M) line, one at a time, from the empty guest cart; no checkout",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-151",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21)",
+    "approvedAt": "2026-11-21T08:16:40.240Z",
+    "scope": "Draft runs only: add two Nike sneaker lines (white/S, black/M) to the empty guest cart and remove both in the flow; no checkout",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-154",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21)",
+    "approvedAt": "2026-11-21T08:16:40.240Z",
+    "scope": "Draft runs only: add two Nike sneaker lines (white/S, black/M), change one quantity, and remove both in the flow; no checkout",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-049",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21)",
+    "approvedAt": "2026-11-21T08:16:40.240Z",
+    "scope": "Draft runs only: temporarily enable airplane mode on the pinned QA device; onFlowComplete disables it; restoration verified by the next preflight",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-260",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21)",
+    "approvedAt": "2026-11-21T08:16:40.240Z",
+    "scope": "Draft runs only: open the device mail composer from Help Center and cancel; never send",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-163",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21)",
+    "approvedAt": "2026-11-21T09:24:31.276Z",
+    "scope": "Draft runs only: add one LC Waikiki grey XS hoodie to the empty guest cart, toggle airplane mode temporarily (restored by onFlowComplete), change quantity, and remove the line; no checkout",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-150",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21/22)",
+    "approvedAt": "2026-11-21T22:33:12.655Z",
+    "scope": "Draft runs only: Adds one guest cart line and removes it (the removal is under test). No checkout, order or payment.",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21) and continuation (2026-11-22): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-153",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21/22)",
+    "approvedAt": "2026-11-21T22:33:12.655Z",
+    "scope": "Draft runs only: Adds the same SKU twice and removes the line in the flow. No checkout, order or payment.",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21) and continuation (2026-11-22): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-155",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21/22)",
+    "approvedAt": "2026-11-21T22:33:12.655Z",
+    "scope": "Draft runs only: Adds one guest cart line, relaunches Mojab with data preserved, and removes the line. No checkout, order or payment.",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21) and continuation (2026-11-22): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-156",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21/22)",
+    "approvedAt": "2026-11-21T22:33:12.655Z",
+    "scope": "Draft runs only: Adds, changes and removes one guest cart line. No checkout, order or payment.",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21) and continuation (2026-11-22): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-161",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21/22)",
+    "approvedAt": "2026-11-21T22:33:12.655Z",
+    "scope": "Draft runs only: Adds, changes and removes one guest cart line. No checkout, order or payment.",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21) and continuation (2026-11-22): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-280",
+    "approved": true,
+    "approvedBy": "user (master prompt, chat 2026-11-21/22)",
+    "approvedAt": "2026-11-21T22:33:12.655Z",
+    "scope": "Draft runs only: Temporarily switches the app country to Saudi Arabia; restored to Egypt in the flow and in onFlowComplete. No checkout, order or payment.",
+    "authorizationBasis": "User master prompt (chat, 2026-11-21) and continuation (2026-11-22): standing authorization for reversible QA cart, favorite, network/settings and composer actions; never order, pay or send."
+  },
+  {
+    "id": "MOJ-TC-052",
+    "approved": true,
+    "approvedBy": "user (chat 2026-11-22: \"Run guest drafts\", then \"Unlocked, go ahead\")",
+    "approvedAt": "2026-11-22T18:50:20.057Z",
+    "scope": "Draft runs only: the operator temporarily sets the Android font_scale to 1.3 before the run and restores the recorded original (0.8) right after; read-only app navigation; no cart, order, payment or account change.",
+    "authorizationBasis": "Standing authorization for temporary reversible device settings changes (restore and verify), master prompt and continuation 2026-11-22."
+  },
+  {
+    "id": "MOJ-TC-031",
+    "approved": true,
+    "approvedBy": "user (chat 2026-11-23: sms disabled in staging/dev; 2 -> okk)",
+    "approvedAt": "2026-11-23T15:14:49.0406845+00:00",
+    "scope": "Draft runs only: skip onboarding Interests step (2/1 -> 2/2) on a fresh QA registration paused at Interests; no order, payment, or OTP persisted.",
+    "authorizationBasis": "User explicit approval in chat 2026-11-23."
+  },
+  {
+    "id": "MOJ-TC-032",
+    "approved": true,
+    "approvedBy": "user (chat 2026-11-23: sms disabled in staging/dev; 2 -> okk)",
+    "approvedAt": "2026-11-23T15:14:49.0406845+00:00",
+    "scope": "Draft runs only: scroll onboarding Interests list, select final tile, and tap Continue (2/1 -> 2/2) on a fresh QA registration; no order, payment, or OTP persisted.",
+    "authorizationBasis": "User explicit approval in chat 2026-11-23."
+  },
+  {
+    "id": "MOJ-TC-035",
+    "approved": true,
+    "approvedBy": "user (chat 2026-11-23: sms disabled in staging/dev; 2 -> okk)",
+    "approvedAt": "2026-11-23T15:14:49.0406845+00:00",
+    "scope": "Draft runs only: select two celebrities on onboarding step 2/2 and complete onboarding to Home on a fresh QA registration; no order, payment, or OTP persisted.",
+    "authorizationBasis": "User explicit approval in chat 2026-11-23."
+  },
+  {
+    "id": "MOJ-TC-036",
+    "approved": true,
+    "approvedBy": "user (chat 2026-11-23: sms disabled in staging/dev; 2 -> okk)",
+    "approvedAt": "2026-11-23T15:14:49.0406845+00:00",
+    "scope": "Draft runs only: skip onboarding celebrity step (2/2 -> Home) and verify Account shows no followed celebrities on a fresh QA registration; no order, payment, or OTP persisted.",
+    "authorizationBasis": "User explicit approval in chat 2026-11-23."
+  },
+  {
+    "id": "MOJ-TC-007",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (Registration); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-008",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (Registration); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-012",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (Registration); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-013",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (Registration); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-014",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (Registration); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-017",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (Registration); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-018",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (Registration); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-019",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-041",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-126",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-127",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-128",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-129",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-130",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-131",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-133",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-134",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-135",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-136",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-138",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-139",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-140",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-144",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-146",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-159",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-162",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-169",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-170",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-178",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-183",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-184",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-186",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-187",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-190",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-191",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-204",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-263",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-264",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-266",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-268",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-269",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-272",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-274",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-277",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-285",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-289",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-291",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-294",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-295",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  },
+  {
+    "id": "MOJ-TC-296",
+    "approved": true,
+    "approvedBy": "user (prompt 2026-11-25: Expand Real Pilot Coverage from the 144 Drafts)",
+    "approvedAt": "2026-11-25T13:30:00.000Z",
+    "scope": "Draft/pilot runs on Development UI48 with isolated QA account/registration setup and cleanup (DedicatedAccount); never order, pay, rate, return, send email, or enable OS permissions.",
+    "authorizationBasis": "User prompt 2026-11-25 authorizing automated Dev QA registrations (+2010000000XX, +966 5X XXX XXXX, runtime OTP), reversible setup/cleanup, and promotion of verified drafts."
+  }
+]

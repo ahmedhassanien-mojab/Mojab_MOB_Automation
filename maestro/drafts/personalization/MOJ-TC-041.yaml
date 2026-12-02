@@ -1,0 +1,60 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-041
+tags: [draft, personalization, account-required]
+properties:
+  testCaseId: MOJ-TC-041
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1240, E1241, E1242, E1243, E1244, E1246'
+onFlowComplete:
+  # Always restore connectivity, including after a failed step (pilot MOJ-TC-049 pattern).
+  - setAirplaneMode: disabled
+---
+# Manual expected result: Failure is communicated and UI reconciles with persisted state without a false saved confirmation.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused'
+- inputText: 'Adele'
+- tapOn: '^(?s)أديل\s+مشهور$'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: 'Prerequisite: Adele profile is published'
+- assertVisible:
+    text: '^اعجاب$'
+    label: 'Prerequisite: Adele is not followed'
+- setAirplaneMode: enabled
+- tapOn: '^اعجاب$'
+- assertVisible:
+    text: '^(?:خطأ في الشبكة، يرجى التحقق من الاتصال|يرجى التحقق من الاتصال والمحاولة مرة أخرى\.)$'
+    label: Offline follow shows a network error
+- assertVisible:
+    text: '^اعجاب$'
+    label: Offline follow does not show a followed state
+- setAirplaneMode: disabled
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused'
+- inputText: 'Adele'
+- tapOn: '^(?s)أديل\s+مشهور$'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: 'Prerequisite: Adele profile is published'
+- assertVisible:
+    text: '^اعجاب$'
+    label: After reconnecting Adele is still not followed
+- runFlow: ../../reusable/start-at-home.yaml

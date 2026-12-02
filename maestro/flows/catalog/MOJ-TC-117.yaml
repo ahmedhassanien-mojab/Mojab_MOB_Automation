@@ -1,0 +1,77 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-117
+tags: [pilot, catalog, campaign]
+properties:
+  testCaseId: MOJ-TC-117
+---
+- runFlow: ../../reusable/open-casio-brand-profile.yaml
+- assertVisible:
+    text: '^مجموعات\s+كاسيو$'
+    label: Casio profile displays its collection section
+- assertVisible:
+    text: '^مختارات كاسيو$'
+    label: 'Prerequisite: Casio campaign collection is published'
+- tapOn:
+    text: '^مختارات كاسيو$'
+    label: Open the visible Casio campaign card verified on Samsung
+- assertVisible:
+    text: '^مختارات كاسيو$'
+    label: Selected Casio campaign collection opens
+- assertVisible:
+    text: '^4 منتج$'
+    label: Casio campaign opens at its recorded four-product scope
+- assertVisible:
+    text: '^(?s).*A168WA.*$'
+    label: 'Prerequisite: recorded A168WA campaign product is available'
+- tapOn:
+    point: '91%,81%'
+    label: Open the visible collection filter control
+- assertVisible:
+    text: '^الترتيب حسب$'
+    label: Collection filter sheet opens
+- swipe:
+    start: '50%,75%'
+    end: '50%,30%'
+    duration: 400
+- assertVisible:
+    text: '^1450\.00$'
+    label: 'Prerequisite: default minimum price is visible before slider drag'
+- swipe:
+    start: '90%,76%'
+    end: '71%,76%'
+    duration: 500
+- assertVisible:
+    text: '^2[45]\d\d(?:\.\d\d)?$'
+    label: Minimum price is set to the recorded filter value
+- swipe:
+    start: '10%,76%'
+    end: '50%,76%'
+    duration: 500
+- assertVisible:
+    text: '^3[567]\d\d(?:\.\d\d)?$'
+    label: Maximum price is set to the recorded filter value
+- tapOn: '^تطبيق$'
+- assertVisible:
+    text: '^2 منتج$'
+    label: Recorded price filter narrows the campaign to two products
+- assertVisible:
+    text: '^(?s).*A168WA.*2,600 ج\.م$'
+    label: Filtered Casio campaign retains its recorded A168WA product
+- assertVisible:
+    text: '^(?s).*(?:Vintage|فينتدج).*2,800 ج\.م$'
+    label: Filtered Casio campaign retains its recorded Vintage product
+- tapOn: '^(?s).*A168WA.*2,600 ج\.م$'
+- assertVisible:
+    text: '^(?s)كاسيو A168WA.*$'
+    label: Filtered A168WA opens its matching detail
+- assertVisible:
+    text: '^2,600 ج\.م$'
+    label: Product detail price matches its filtered campaign card
+- pressKey: back
+- assertVisible:
+    text: '^2 منتج$'
+    label: Back restores the same filtered campaign scope
+- assertVisible:
+    text: '^مختارات كاسيو$'
+    label: Back restores the selected Casio campaign identity
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,44 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-056
+tags: [pilot, catalog, products]
+properties:
+  testCaseId: MOJ-TC-056
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^الفئات$'
+    height: 116
+    tolerance: 12
+- runFlow:
+    when:
+      visible: '^نساء$'
+    commands:
+      - tapOn: '^نساء$'
+- runFlow:
+    when:
+      visible: '^فساتين$'
+    commands:
+      - tapOn: '^ملابس$'
+- tapOn: '^ملابس$'
+- assertVisible:
+    text: '^فساتين$'
+    label: Dresses category is available under Clothing
+- tapOn: '^فساتين$'
+- assertVisible:
+    text: '^15 منتج$'
+    label: Dresses listing shows its recorded product count
+- assertVisible:
+    text: '^(?s)سترادیفاریوس\s+فستان ميني مجمع - أسود - XS - بوليستر\s+1,549 ج\.م$'
+    label: Recorded dress appears with its current listing price
+- tapOn: '^(?s)سترادیفاریوس\s+فستان ميني مجمع - أسود - XS - بوليستر\s+1,549 ج\.م$'
+- assertVisible:
+    text: '^فستان ميني مجمع - أسود - XS - بوليستر$'
+    label: Correct dress product detail opens
+- assertVisible:
+    text: '^1,549 ج\.م$'
+    label: Product detail price matches the listing
+- pressKey: back
+- assertVisible:
+    text: '^15 منتج$'
+    label: Back restores the Dresses listing
+- runFlow: ../../reusable/start-at-home.yaml

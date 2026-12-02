@@ -1,0 +1,59 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-266
+tags: [pilot, account, account-required]
+properties:
+  testCaseId: MOJ-TC-266
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E315, E316, E317, E318, E319'
+---
+# Manual expected result: Unsaved change follows documented discard/confirmation behavior; no ambiguous false save.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المعلومات الشخصية$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المعلومات الشخصية$'
+- assertVisible:
+    text: '^معلومات الحساب$'
+    label: 'Prerequisite: Personal information opens'
+- assertVisible:
+    text: '^QA Mojab EG$'
+    label: 'Prerequisite: original QA display name is shown'
+- tapOn:
+    point: '50%,44%'
+    label: Focus the name field (E326 EditText bounds)
+- eraseText
+- inputText: 'QA Unsaved R14'
+- hideKeyboard
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^معلومات الحساب$'
+    commands:
+      - pressKey: back
+- scrollUntilVisible:
+    element:
+      text: '^المعلومات الشخصية$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المعلومات الشخصية$'
+- assertVisible:
+    text: '^معلومات الحساب$'
+    label: 'Prerequisite: Personal information opens'
+- assertVisible:
+    text: '^QA Mojab EG$'
+    label: Reopened form shows the previously saved name
+- assertNotVisible:
+    text: '^QA Unsaved R14$'
+    label: The unsaved value is not retained
+- runFlow: ../../reusable/start-at-home.yaml

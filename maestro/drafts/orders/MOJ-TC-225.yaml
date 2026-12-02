@@ -1,0 +1,37 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-225
+tags: [draft, orders, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-225
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E3123, E3142, E3143, E3154'
+---
+# Manual expected result: One intended rating is stored; repeat/edit behavior follows approved policy.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الطلبات.*$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)الطلبات.*$'
+- assertVisible:
+    text: '^طلباتي$'
+    label: 'Prerequisite: My orders opens'
+- tapOn: '^(?s)سجل الطلبات.*$'
+- assertVisible:
+    text: '^(?s)سجل الطلبات.*$'
+    label: Order history is reachable for rating
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: double-submit a rating, assert one thank-you message and that the reopened order shows "تقييم الطلب" without the actionable prompt (E3154).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

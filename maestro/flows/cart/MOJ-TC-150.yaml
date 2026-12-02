@@ -1,0 +1,59 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-150
+tags: [pilot, cart, cart-mutation]
+properties:
+  testCaseId: MOJ-TC-150
+---
+# Promoted from maestro/drafts/cart/MOJ-TC-150.yaml on 2026-11-22 after two isolated draft passes (revision 5414873c) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: adds one guest cart line and removes it (the removal is under test).
+# Manual expected result: quantity never becomes zero/negative as a purchasable line; removal follows
+# clear UI semantics. Manual run (UI29): at quantity 1 the decrease position is a trash action that
+# removed the line. UI36 now asks to confirm the removal ("حذف"; reported by the user 2026-11-21).
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- tapOn: '^(?s)أضف إلى السلة\s+748 ج\.م$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة\s+.+$'
+    label: 'Prerequisite: one QA hoodie is added'
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 4
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: 'Prerequisite: QA hoodie line at quantity 1'
+- tapOn:
+    point: '71%,37%'
+    label: Tap the decrease position at quantity 1 on the Samsung viewport
+- assertVisible:
+    text: '^حذف$'
+    label: Decreasing at quantity 1 is a removal that asks for explicit confirmation
+- assertNotVisible:
+    text: '^(?s)0\s+إل سي وايكيكي.*$'
+    label: No zero-quantity line is shown
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Confirming removes the line instead of leaving a zero-quantity line
+- runFlow: ../../reusable/start-at-home.yaml

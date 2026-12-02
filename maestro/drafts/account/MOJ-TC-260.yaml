@@ -1,0 +1,54 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-260
+tags: [draft, account, help, external-app]
+properties:
+  testCaseId: MOJ-TC-260
+  draftStatus: 'Draft R2 2026-11-20 - not executed; needs approval before first device run (opens Gmail)'
+---
+# Manual expected result: the correct support destination is prepared without an automatic
+# external message or call.
+# SAFETY: this flow never taps Send, Call, or any composer field. It covers only the email route,
+# as the manual run did. It opens the device's mail app, which shows the device account's sender
+# address; the runner discards raw screenshots and hierarchies after each run.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- tapOn: '^مركز المساعدة$'
+- assertVisible:
+    text: '^مركز المساعدة$'
+    label: 'Prerequisite: guest Help Center is open'
+# Step 1: open the support email action.
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البريد الإلكتروني\s+راسلنا عبر البريد الإلكتروني.*$'
+    timeout: 10000
+- assertVisible:
+    text: '^(?s)البريد الإلكتروني\s+راسلنا عبر البريد الإلكتروني.*$'
+    label: Help Center exposes the email support action
+- tapOn: '^(?s)البريد الإلكتروني\s+راسلنا عبر البريد الإلكتروني.*$'
+# Step 2: inspect the prepared destination.
+- extendedWaitUntil:
+    visible: '.*support@mojab\.com.*'
+    timeout: 15000
+- assertVisible:
+    text: '.*support@mojab\.com.*'
+    label: Composer opens addressed to the public support recipient
+# Step 3: cancel before sending.
+- pressKey: back
+# The manual run saw a transient launcher before Mojab returned; allow one more Back only if
+# Mojab Help is not yet visible.
+- runFlow:
+    when:
+      notVisible: '^مركز المساعدة$'
+    commands:
+      - pressKey: back
+- assertVisible:
+    text: '^مركز المساعدة$'
+    label: Cancelling the composer returns to Mojab Help
+- pressKey: back
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: Back from Help returns to the unchanged guest Account
+- runFlow: ../../reusable/start-at-home.yaml

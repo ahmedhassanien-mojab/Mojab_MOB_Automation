@@ -1,0 +1,64 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-268
+tags: [draft, account, account-required]
+properties:
+  testCaseId: MOJ-TC-268
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1459, E1460, E1462, E1463, E1465, E1466, E1468'
+---
+# Manual expected result: Cancellation preserves it; confirmed deletion removes only selected dedicated address.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^العناوين$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^العناوين$'
+- assertVisible:
+    text: '^اختر عنوان التوصيل الأساسي$'
+    label: 'Prerequisite: saved addresses open'
+- assertVisible:
+    text: '^(?s)شقة\s+.+$'
+    label: 'Prerequisite: QA Apartment address exists'
+- tapOn:
+    text: '^عرض$'
+    index: 0
+- assertVisible:
+    text: '^QA-MOJAB-NOV04-EDIT$'
+    label: 'Prerequisite: QA Apartment details open'
+- tapOn:
+    point: '9%,8%'
+    label: Open the unlabelled address delete control (E1460 header icon; inferred)
+- assertVisible:
+    text: '^(?s)حذف العنوان؟\s+سيتم حذف هذا العنوان نهائيًا من عناوينك المحفوظة\.$'
+    label: Delete warns that removal is permanent
+- tapOn: '^إلغاء$'
+- assertVisible:
+    text: '^QA-MOJAB-NOV04-EDIT$'
+    label: Cancel keeps the address details
+- tapOn:
+    point: '9%,8%'
+    label: Open the unlabelled address delete control (E1460 header icon; inferred)
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^تم حذف العنوان بنجاح$'
+    label: Confirmed delete shows the success message
+- assertNotVisible:
+    text: '^(?s)شقة\s+.+$'
+    label: The QA Apartment address is removed
+- assertVisible:
+    text: '^(?s)عمل\s+.+$'
+    label: The Work address remains
+- assertVisible:
+    text: '^المنزل$'
+    label: The Home address remains
+- runFlow: ../../reusable/start-at-home.yaml

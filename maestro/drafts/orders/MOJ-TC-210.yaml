@@ -1,0 +1,47 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-210
+tags: [draft, orders, account-required, fixture-required]
+properties:
+  testCaseId: MOJ-TC-210
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account whose only order is a sandbox order in the Delivered state; selectors from manual E837-E839'
+---
+# Manual expected result: the delivered state is accurate and only eligible post-delivery actions
+# are offered.
+# Prerequisite fixture: the dedicated sandbox order set to Delivered in parent and delivery records
+# (manual: Dashboard order 114). Rating and return entries are only inspected, never opened.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^(?s)الطلبات(?:\s+.*)?$'
+- assertVisible:
+    text: '^طلباتي$'
+    label: 'Prerequisite: My orders opens'
+- assertVisible:
+    text: '^لا توجد طلبات بعد$'
+    label: The delivered order leaves Current orders
+- tapOn: '^(?s)سجل الطلبات\s+.*$'
+- assertVisible:
+    text: '^(?s)تم التوصيل\s+في .+$'
+    label: Order history lists the order as delivered with its date
+- tapOn: '^(?s)تم التوصيل\s+في .+$'
+# Step 2: delivered time, rating and return entry (E839).
+- assertVisible:
+    text: '^طلبك وصل بنجاح$'
+    label: Detail headline shows successful delivery
+- assertVisible:
+    text: '^تم التوصيل .+$'
+    label: Detail shows the delivered time
+- assertVisible:
+    text: '^(?s)تقييم الطلب\s+كيف كانت تجربتك؟$'
+    label: The rating entry is offered after delivery
+- assertVisible:
+    text: '^ارجاع او استبدال$'
+    label: The return or exchange entry is offered after delivery
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

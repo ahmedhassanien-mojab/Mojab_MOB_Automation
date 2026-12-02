@@ -1,0 +1,48 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-250
+tags: [draft, orders, account-required]
+properties:
+  testCaseId: MOJ-TC-250
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E3429, E3432, E3435, E3437, E3439'
+---
+# Manual expected result: Policy is readable and close returns to intended return; text matches approved published policy.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المرتجعات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: 'Prerequisite: Returns list opens'
+- tapOn: '^(?s).*#R1000010.*$'
+- assertVisible:
+    text: '^رقم الطلب: R1000010$'
+    label: 'Prerequisite: return R1000010 opens'
+- tapOn: '^(?s)سياسة الاسترجاع.*$'
+- assertVisible:
+    text: '^سياسة الاسترجاع$'
+    label: Return policy sheet opens
+- assertVisible:
+    text: '^تم طلب الارجاع خلال 14 يوما من تاريخ التوصيل$'
+    label: Policy states the 14-day return window
+- assertVisible:
+    text: '^المنتج غير مستخدم وفي عبوته الاصلية$'
+    label: Policy states the unused original-packaging condition
+- pressKey: back
+- assertVisible:
+    text: '^رقم الطلب: R1000010$'
+    label: Closing returns to the same return
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,66 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-049
+tags: [pilot, home, network-change]
+properties:
+  testCaseId: MOJ-TC-049
+onFlowComplete:
+  # Always restore connectivity, including after a failed step.
+  - setAirplaneMode: disabled
+---
+# Promoted from maestro/drafts/home/MOJ-TC-049.yaml on 2026-11-21 after two isolated draft passes (revision d9a2b104) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: temporarily enables airplane mode; onFlowComplete disables it (verified by read-only polling on 2026-11-21).
+# Manual expected result: a recoverable offline state is shown; reconnecting loads real content
+# without an endless spinner.
+# Manual run: a cold restart with no active network kept the previously loaded Home (E1046), and
+# after restoring Wi-Fi/data Home was readable again (E1050; log home-offline.json).
+# This draft uses Maestro's airplane-mode command in place of the manual Wi-Fi/data toggles; the
+# onFlowComplete hook disables it again even if a step fails.
+# Campaign content changed on UI36 (see MOJ-TC-043), so the manual "Shop now" campaign step and its
+# content are not asserted; the checks are content-agnostic.
+# Risks: airplane-mode control may need extra permissions on Android 16; a spinner has no label.
+- runFlow: ../../reusable/start-at-home.yaml
+- assertVisible:
+    text: '^ابحث عن منتجات، مشاهير.*$'
+    label: 'Prerequisite: Home is loaded online'
+# Step 1: open Home offline (cold start).
+- setAirplaneMode: enabled
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+# Step 2: the cached Home is shown instead of a blank or blocked screen.
+- extendedWaitUntil:
+    visible:
+      text: '^الرئيسية$'
+      height: 201
+      tolerance: 48
+    timeout: 20000
+- assertVisible:
+    text: '^ابحث عن منتجات، مشاهير.*$'
+    label: Offline cold start shows the previously loaded Home
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 48
+    label: Home navigation remains available offline
+# Steps 3-4: reconnect and retry through navigation (Account -> Home, as in the manual run).
+- setAirplaneMode: disabled
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- tapOn:
+    text: '^الرئيسية$'
+    height: 116
+    tolerance: 12
+- extendedWaitUntil:
+    visible: '^(?s).+\s+عرض الكل$'
+    timeout: 30000
+- assertVisible:
+    text: '^ابحث عن منتجات، مشاهير.*$'
+    label: After reconnecting Home is readable
+- assertVisible:
+    text: '^(?s).+\s+عرض الكل$'
+    label: After reconnecting Home sections load
+- runFlow: ../../reusable/start-at-home.yaml

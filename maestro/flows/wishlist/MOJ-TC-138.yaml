@@ -1,0 +1,69 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-138
+tags: [pilot, wishlist, account-required]
+properties:
+  testCaseId: MOJ-TC-138
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account with at least one product favorite; selectors from manual E513-E525'
+---
+# Manual expected result: no group is created until confirmed.
+# Prerequisite: the device is signed in to the dedicated QA account and it has at least one product
+# favorite, so the Groups section is shown. "انشاء" (Create) is never tapped.
+# Deviation (disclosed): the manual run closed the name sheet with its unlabelled X; this draft uses
+# Android Back to dismiss it. The expected result does not depend on the dismissal control.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مجموعات$'
+    label: 'Prerequisite: Favorites shows the Groups section'
+- assertNotVisible:
+    text: '^(?s)QA-MAESTRO-CANCEL.*$'
+    label: 'Prerequisite: no group with the dedicated unsaved name exists'
+# Steps 1-2: open Create and type the dedicated name (E521; E515 places the empty field at
+# [78,1863][1002,1914] on the Samsung).
+- tapOn: '^(?s)أنشئ مجموعة\s+إضافة مجموعة جديدة$'
+- tapOn: '^أنشئ مجموعة$'
+- assertVisible:
+    text: '^(?s)ما اسم المجموعة\s+.*0/50$'
+    label: 'Prerequisite: group name sheet opens empty'
+- tapOn:
+    point: '50%,81%'
+    label: Focus the group name field on the Samsung viewport
+- inputText: 'QA-MAESTRO-CANCEL'
+- assertVisible:
+    text: '^(?s)ما اسم المجموعة\s+.*17/50$'
+    label: 'Prerequisite: dedicated unsaved name is entered'
+# Step 3: close without confirming.
+- hideKeyboard
+- pressKey: back
+- assertNotVisible:
+    text: '^(?s)ما اسم المجموعة.*$'
+    label: Name sheet closes without saving
+- runFlow:
+    when:
+      visible: '^أنشئ مجموعة$'
+    commands:
+      - pressKey: back
+# Step 4: the list is unchanged (E524).
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: back on Favorites'
+- assertNotVisible:
+    text: '^(?s)QA-MAESTRO-CANCEL.*$'
+    label: No cancelled group appears in Favorites
+- assertVisible:
+    text: '^(?s)أنشئ مجموعة\s+إضافة مجموعة جديدة$'
+    label: The Create group tile remains available
+# Reopening Create returns to the creation intro (E525), not to a saved draft.
+- tapOn: '^(?s)أنشئ مجموعة\s+إضافة مجموعة جديدة$'
+- assertVisible:
+    text: '^(?s)أنشئ مجموعة لمنتجات\s+المفضلة$'
+    label: Reopening Create returns to the creation intro
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

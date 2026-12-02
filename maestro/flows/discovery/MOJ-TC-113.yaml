@@ -1,0 +1,27 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-113
+tags: [pilot, discovery, share]
+properties:
+  testCaseId: MOJ-TC-113
+---
+- runFlow: ../../reusable/open-joe-rogan-profile.yaml
+- tapOn:
+    point: '9%,8%'
+    label: Open the visible profile share control
+- assertVisible:
+    text: '^شارك النجم$'
+    label: Profile share sheet opens
+- assertVisible:
+    text: '^جو روجان$'
+    label: Share preview identifies Joe Rogan
+- assertVisible:
+    text: '^نسخ الرابط$'
+    label: Share preview exposes Copy link without selecting it
+- pressKey: back
+- assertVisible:
+    text: '^(?s)جو روجان\s+.*'
+    label: Cancelling share returns to the same profile
+- assertNotVisible:
+    text: '^شارك النجم$'
+    label: Share preview is dismissed after Back without choosing an external destination
+- runFlow: ../../reusable/start-at-home.yaml

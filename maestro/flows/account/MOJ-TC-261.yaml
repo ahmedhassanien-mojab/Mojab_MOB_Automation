@@ -1,0 +1,51 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-261
+tags: [pilot, account, legal]
+properties:
+  testCaseId: MOJ-TC-261
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^الشروط\s+و\s+الأحكام\s*$'
+    label: Guest account exposes Terms
+- scrollUntilVisible:
+    element:
+      text: '^الشروط\s+و\s+الأحكام\s*$'
+    timeout: 12000
+- tapOn: '^الشروط\s+و\s+الأحكام\s*$'
+- assertVisible:
+    text: '^الشروط\s+و\s+الأحكام\s*$'
+    label: Arabic Terms document opens
+- assertVisible:
+    text: '^(?s)تحكم هذه الشروط والأحكام وصولك إلى تطبيق موجاب.*$'
+    label: Terms document begins with readable Arabic content
+- swipe:
+    direction: UP
+- assertVisible:
+    text: '.*تواصل مع دعم موجاب من خلال التطبيق إذا كانت لديك أسئلة حول هذه الشروط\..*'
+    label: Terms document remains readable after scrolling
+- pressKey: back
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: Back from Terms returns to guest Account
+- tapOn: '^سياسة الخصوصية$'
+- assertVisible:
+    text: '^سياسة الخصوصية$'
+    label: Arabic Privacy document opens
+- assertVisible:
+    text: '^(?s)في موجاب، نحترم خصوصيتك ونلتزم بحماية معلوماتك الشخصية.*$'
+    label: Privacy document begins with readable Arabic content
+- swipe:
+    direction: UP
+- assertVisible:
+    text: '.*أحدث نسخة منشورة متاحة دائماً في تطبيق موجاب\..*'
+    label: Privacy document remains readable after scrolling
+- pressKey: back
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: Back from Privacy returns to guest Account
+- runFlow: ../../reusable/start-at-home.yaml

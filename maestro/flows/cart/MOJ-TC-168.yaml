@@ -1,0 +1,74 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-168
+tags: [pilot, cart]
+properties:
+  testCaseId: MOJ-TC-168
+---
+# Promoted from maestro/drafts/cart/MOJ-TC-168.yaml on 2026-11-22 after two isolated draft passes (revision a4bac2f9) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: adds one QA hoodie line to the guest cart and removes it in the flow (reversible QA cart change).
+# Manual expected result: Final persisted quantity is within stock/cap and agrees with confirmations and totals.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- tapOn: '^(?s)أضف إلى السلة\s+748 ج\.م$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة\s+.+$'
+    label: Add to cart confirms the addition
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 4
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: 'Prerequisite: hoodie line starts at quantity 1'
+- tapOn:
+    point: '86%,37%'
+    repeat: 2
+    delay: 280
+    label: Tap plus twice quickly
+- assertVisible:
+    text: '^(?s)2\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+1,496 ج\.م(?:\s.*)?$'
+    label: 'Rapid taps settle at quantity 2 with the 1,496 EGP line value'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)2\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+1,496 ج\.م(?:\s.*)?$'
+    label: Quantity 2 persists after reopening Cart
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

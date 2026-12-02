@@ -1,0 +1,98 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-178
+tags: [draft, checkout, account-required]
+properties:
+  testCaseId: MOJ-TC-178
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E3039, E3040, E3041, E3042, E3044, E3047'
+---
+# Manual expected result: Length handling follows approved rule and does not silently truncate; counter matches accepted text.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty account cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'Casio'
+- pressKey: ENTER
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+    label: 'Prerequisite: Casio A168WA PDP opens'
+- tapOn: '^(?s)أضف إلى السلة\s+2,600 ج\.م$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- tapOn: '^متابعة للدفع$'
+- extendedWaitUntil:
+    visible: '^الدفع$'
+    timeout: 15000
+- assertVisible:
+    text: '^الدفع$'
+    label: 'Prerequisite: authenticated checkout opens'
+- tapOn: '^(?s)تعليمات التسليم.*تغيير$'
+- assertVisible:
+    text: '^100$'
+    label: 'Prerequisite: note counter starts at 100'
+- tapOn:
+    point: '50%,76%'
+    label: Focus the delivery note field (E3039 EditText bounds)
+- inputText: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+- assertVisible:
+    text: '^1$'
+    label: At 99 characters one character remains
+- inputText: 'ab'
+- hideKeyboard
+- assertVisible:
+    text: '^0$'
+    label: At 100 characters the counter reaches 0
+- assertVisible:
+    text: '^aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$'
+    label: The 101st character is refused and the first 100 are kept
+- tapOn: '^حفظ$'
+- tapOn: '^(?s)تعليمات التسليم.*تغيير$'
+- assertVisible:
+    text: '^aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$'
+    label: The exact 100-character note reopens unchanged
+# Clear the note.
+- tapOn:
+    point: '50%,76%'
+    label: Focus the delivery note field (E3039 EditText bounds)
+- eraseText
+- hideKeyboard
+- tapOn: '^حفظ$'
+- runFlow:
+    when:
+      visible: '^الدفع$'
+    commands:
+      - pressKey: back
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,77 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-263
+tags: [draft, account, account-required]
+properties:
+  testCaseId: MOJ-TC-263
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E305, E306, E313, E314'
+---
+# Manual expected result: Saved values match entered dedicated data; required verified phone remains coherent.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المعلومات الشخصية$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المعلومات الشخصية$'
+- assertVisible:
+    text: '^معلومات الحساب$'
+    label: 'Prerequisite: Personal information opens'
+- assertVisible:
+    text: '^QA Mojab EG$'
+    label: 'Prerequisite: original QA display name is shown'
+- tapOn:
+    point: '50%,44%'
+    label: Focus the name field (E326 EditText bounds)
+- eraseText
+- inputText: 'QA Mojab EG R14'
+- hideKeyboard
+- tapOn: '^حفظ$'
+- assertVisible:
+    text: '^تم تحديث الملف الشخصي بنجاح$'
+    label: Saving shows the profile-updated message
+- pressKey: back
+- scrollUntilVisible:
+    element:
+      text: '^مرحبا\s*،$'
+    direction: UP
+    timeout: 15000
+- assertVisible:
+    text: '^QA Mojab EG R14$'
+    label: Account greeting shows the saved name
+- scrollUntilVisible:
+    element:
+      text: '^المعلومات الشخصية$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المعلومات الشخصية$'
+- assertVisible:
+    text: '^معلومات الحساب$'
+    label: 'Prerequisite: Personal information opens'
+- assertVisible:
+    text: '^QA Mojab EG R14$'
+    label: Reopened Personal information keeps the saved name
+- assertVisible:
+    text: '^رقم الجوال\*$'
+    label: The required phone field stays present
+# Restore the original name.
+- tapOn:
+    point: '50%,44%'
+    label: Focus the name field (E326 EditText bounds)
+- eraseText
+- inputText: 'QA Mojab EG'
+- hideKeyboard
+- tapOn: '^حفظ$'
+- assertVisible:
+    text: '^تم تحديث الملف الشخصي بنجاح$'
+    label: Restoring the original name is saved
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,66 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-095
+tags: [pilot, catalog, product-detail]
+properties:
+  testCaseId: MOJ-TC-095
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^الفئات$'
+    height: 116
+    tolerance: 12
+- runFlow:
+    when:
+      visible: '^نساء$'
+    commands:
+      - tapOn: '^نساء$'
+- runFlow:
+    when:
+      visible: '^فساتين$'
+    commands:
+      - tapOn: '^ملابس$'
+- tapOn: '^ملابس$'
+- assertVisible:
+    text: '^فساتين$'
+    label: 'Prerequisite: Dresses category is published'
+- tapOn: '^فساتين$'
+- assertVisible:
+    text: '^15 منتج$'
+    label: 'Prerequisite: recorded dress listing is available'
+- assertVisible:
+    text: '^(?s)سترادیفاریوس\s+فستان ميني مجمع - أسود - XS - بوليستر\s+1,549 ج\.م$'
+    label: 'Prerequisite: recorded long-page dress is available'
+- tapOn: '^(?s)سترادیفاریوس\s+فستان ميني مجمع - أسود - XS - بوليستر\s+1,549 ج\.م$'
+- assertVisible:
+    text: '^فستان ميني مجمع - أسود - XS - بوليستر$'
+    label: 'Prerequisite: recorded dress detail is available'
+- assertVisible:
+    text: '^1,549 ج\.م$'
+    label: Sticky add control begins at the recorded single-item price
+- assertVisible:
+    text: '^1$'
+    label: Sticky quantity begins at one
+- scrollUntilVisible:
+    element:
+      text: '^التوصيل والإرجاع المجاني.*$'
+    centerElement: true
+    timeout: 16000
+- assertVisible:
+    text: '^التوصيل والإرجاع المجاني.*$'
+    label: Product detail scroll reaches the delivery section
+- assertVisible:
+    text: '^(?s).*1,549 ج\.م$'
+    label: Sticky add price remains visible at the bottom of the detail
+- assertVisible:
+    text: '^1$'
+    label: Sticky quantity remains visible at the bottom of the detail
+- tapOn:
+    point: '89%,92%'
+    label: Increase sticky PDP quantity on Samsung viewport
+- assertVisible:
+    text: '^2$'
+    label: Sticky quantity increases to two without adding to cart
+- assertVisible:
+    text: '^(?s).*3,098 ج\.م$'
+    label: Sticky add total recalculates to two items
+- runFlow: ../../reusable/start-at-home.yaml

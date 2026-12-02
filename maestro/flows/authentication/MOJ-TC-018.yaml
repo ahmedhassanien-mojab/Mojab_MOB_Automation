@@ -1,0 +1,46 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-018
+tags: [pilot, authentication, registration-required]
+properties:
+  testCaseId: MOJ-TC-018
+  draftStatus: 'Draft 2026-11-25 - completed using runtime QA_PHONE_NATIONAL; selectors from manual evidence E1205, E1206'
+---
+# Manual expected result: One coherent verification flow is opened; duplicate sessions or conflicting errors are not presented.
+- runFlow:
+    when:
+      visible: '^تسجيل دخول$'
+      notVisible: '^متابعة كزائر$'
+    commands:
+      - tapOn: '^تسجيل دخول$'
+      - extendedWaitUntil:
+          visible: '^متابعة عبر الجوال$'
+          timeout: 10000
+- runFlow: ../../reusable/open-egypt-phone-form.yaml
+- assertVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Phone entry form opens from the signed-out entry
+- assertVisible:
+    text: '^\+20$'
+    label: Egypt dial code is preselected
+- tapOn:
+    point: '63%,39%'
+    label: Focus the Egypt phone field
+- eraseText
+- inputText: ${QA_PHONE_NATIONAL}
+- hideKeyboard
+- tapOn: '^متابعة$'
+- tapOn:
+    text: '^متابعة$'
+    optional: true
+- extendedWaitUntil:
+    visible: '^ادخل الكود$'
+    timeout: 20000
+- assertVisible:
+    text: '^ادخل الكود$'
+    label: Repeated Continue opens one coherent OTP verification screen
+- assertVisible:
+    text: '^إرسال الرمز مرة أخرى: \d{2}:\d{2}$'
+    label: One coherent resend countdown is shown without conflicting errors
+- assertNotVisible:
+    text: '^رمز خاطئ ، يرجى المحاولة مرة أخرى$'
+    label: No conflicting verification error appears on repeated Continue

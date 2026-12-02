@@ -1,0 +1,36 @@
+appId: com.mojab.mojab_app
+---
+- runFlow: start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- runFlow:
+    when:
+      visible: '^ابحث عن منتجات، مشاهير.*$'
+    commands:
+      - tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused before entering the hoodie query'
+- runFlow:
+    when:
+      visible: '^هودي$'
+    commands:
+      - tapOn: '^هودي$'
+- runFlow:
+    when:
+      notVisible: '^10 نتيجة$'
+    commands:
+      - inputText: 'هودي'
+      - pressKey: ENTER
+- assertVisible:
+    text: '^10 نتيجة$'
+    label: 'Prerequisite: known hoodie query has the recorded result scope'
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: 'Prerequisite: recorded hoodie result is available'
+- tapOn: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+- assertVisible:
+    text: '^هودي كاجوال ولادي - رمادي - XS - قطن$'
+    label: 'Prerequisite: recorded hoodie product detail is available'
+- assertVisible:
+    text: '^748 ج\.م$'
+    label: 'Prerequisite: recorded hoodie price is available'

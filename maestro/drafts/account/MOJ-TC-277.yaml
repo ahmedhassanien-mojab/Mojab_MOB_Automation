@@ -1,0 +1,60 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-277
+tags: [draft, account, account-required]
+properties:
+  testCaseId: MOJ-TC-277
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1485, E1486, E1487, E1488, E1489'
+---
+# Manual expected result: Account remains active and user data remains accessible; deletion is not triggered by opening/cancelling.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المعلومات الشخصية$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المعلومات الشخصية$'
+- assertVisible:
+    text: '^معلومات الحساب$'
+    label: 'Prerequisite: Personal information opens'
+- scrollUntilVisible:
+    element:
+      text: '^حذف الحساب$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^حذف الحساب$'
+- assertVisible:
+    text: '^حذف حسابك$'
+    label: Delete account warning page opens
+- assertVisible:
+    text: '^تسجيل خروجك من جميع أجهزتك$'
+    label: Warning explains sign-out from all devices
+- assertVisible:
+    text: '^إخفاء طلباتك ومحفظتك ومفضلتك وعناوينك$'
+    label: 'Warning explains hidden orders, wallet, favorites and addresses'
+- assertVisible:
+    text: '^حذف الحساب$'
+    enabled: false
+    index: 1
+    label: The destructive delete button is disabled without acknowledgement
+- pressKey: back
+- assertVisible:
+    text: '^معلومات الحساب$'
+    label: Back cancels to Account information
+- pressKey: back
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: Account remains signed in
+- assertVisible:
+    text: '^المحفظة.*$'
+    label: Account data (wallet) remains accessible
+- runFlow: ../../reusable/start-at-home.yaml

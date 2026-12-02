@@ -1,0 +1,36 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-050
+tags: [pilot, home]
+properties:
+  testCaseId: MOJ-TC-050
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- scrollUntilVisible:
+    element:
+      text: '^(?:أ|ا)برز منتجات (?:أ|ا)عمال شاهد$'
+    centerElement: true
+    direction: DOWN
+    timeout: 12000
+- assertVisible:
+    text: '^(?:أ|ا)برز منتجات (?:أ|ا)عمال شاهد$'
+    label: 'Prerequisite: Home section is loaded below the first viewport'
+- pressKey: home
+- launchApp:
+    stopApp: false
+    clearState: false
+    permissions: {}
+- assertVisible:
+    text: '^(?:أ|ا)برز منتجات (?:أ|ا)عمال شاهد$'
+    label: Home resumes at the same content
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: Home navigation remains selected
+- swipe:
+    direction: DOWN
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: Home navigation remains usable after scrolling

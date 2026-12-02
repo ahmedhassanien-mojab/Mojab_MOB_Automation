@@ -1,0 +1,25 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-044
+tags: [pilot, home, discovery]
+properties:
+  testCaseId: MOJ-TC-044
+---
+- runFlow: ../../reusable/assert-guest-home.yaml
+# The Zara shortcut is a circular image tile without a text/accessibility node.
+# This relative point is verified against the default Samsung Home layout.
+- tapOn:
+    point: '88%,85%'
+    label: Tap the visible Zara circular Home shortcut
+- assertVisible:
+    text: '^(?s)زارا\s+25 منتجات\s+\|.*$'
+    label: 'Selected Zara shortcut opens its matching brand profile'
+- pressKey: back
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: 'Back returns to the Home tab'
+- assertVisible:
+    text: '^ابحث عن منتجات، مشاهير.*$'
+    label: 'Home search remains usable after returning from the shortcut'
+- runFlow: ../../reusable/assert-guest-home.yaml

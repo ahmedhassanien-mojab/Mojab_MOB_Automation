@@ -1,0 +1,33 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-174
+tags: [draft, checkout, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-174
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E2294, E2297, E2298, E2299, E2300, E2301, E2304, E2305, E2308, E2309, E2311, E2314, E2315'
+---
+# Manual expected result: Saved coordinates and human-readable delivery address refer to the intended location.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^العناوين$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^العناوين$'
+- assertVisible:
+    text: '^إضافة عنوان جديد$'
+    label: Saved addresses offer Add new address
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: search Dammam Corniche, pan the pin onto the promenade, save QA Work 4322 and reopen its details (E2297-E2315).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

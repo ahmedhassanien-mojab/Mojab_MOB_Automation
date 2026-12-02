@@ -1,0 +1,41 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-051
+tags: [pilot, home, navigation]
+properties:
+  testCaseId: MOJ-TC-051
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^الفئات$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^الفئات\s+(?:نساء|رجال|علامات تجارية)$'
+    label: Categories content opens during rapid navigation
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^السلة$'
+    height: 2340
+    tolerance: 32
+    label: Cart content opens during rapid navigation
+- tapOn:
+    text: '^الرئيسية$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: Final Home tab is selected
+- assertVisible:
+    text: '^تسوق (?:الان|الآن)$'
+    label: Final Home screen content agrees with selected tab
+- tapOn: '^تسوق (?:الان|الآن)$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: Home remains responsive after rapid tab changes
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

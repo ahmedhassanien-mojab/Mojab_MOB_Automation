@@ -1,0 +1,74 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-135
+tags: [pilot, wishlist, account-required]
+properties:
+  testCaseId: MOJ-TC-135
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account with at least one product favorite; selectors from manual E513-E520'
+---
+# Manual expected result: a usable group is not silently created with an empty name; clear
+# feedback is shown.
+# Prerequisite: the device is signed in to the dedicated QA account and it has at least one product
+# favorite (the Groups section with "Create group" only appears then; E513 vs E338).
+# No group is ever created: every submit uses an empty or whitespace-only name.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مجموعات$'
+    label: 'Prerequisite: Favorites shows the Groups section'
+# Step 1: open Create group (tile E513 -> intro E514 -> name sheet E515).
+- tapOn: '^(?s)أنشئ مجموعة\s+إضافة مجموعة جديدة$'
+- tapOn: '^أنشئ مجموعة$'
+- assertVisible:
+    text: '^(?s)ما اسم المجموعة\s+.*0/50$'
+    label: 'Prerequisite: group name sheet opens empty'
+# Step 2: submit an empty name (E517).
+- tapOn: '^انشاء$'
+- assertVisible:
+    text: '^(?s)ما اسم المجموعة\s+.*يرجى إدخال اسم المجموعة.*$'
+    label: Empty name shows the required-name validation
+- assertNotVisible:
+    text: '^تم إنشاء المجموعة بنجاح$'
+    label: No group is created for an empty name
+# Step 3: submit three spaces (E518-E520). The name field is unlabelled; E517 places it at
+# [78,1783][1002,1834] on the Samsung once the validation message is shown.
+- tapOn:
+    point: '50%,77%'
+    label: Focus the group name field on the Samsung viewport
+- inputText: '   '
+- assertVisible:
+    text: '^(?s)ما اسم المجموعة\s+.*3/50$'
+    label: 'Prerequisite: whitespace-only name is entered'
+- hideKeyboard
+- tapOn: '^انشاء$'
+- assertVisible:
+    text: '^(?s)ما اسم المجموعة\s+.*يرجى إدخال اسم المجموعة.*3/50$'
+    label: Whitespace-only name shows the same validation
+- assertNotVisible:
+    text: '^تم إنشاء المجموعة بنجاح$'
+    label: No group is created for a whitespace-only name
+# Leave the sheet and the intro without saving.
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^(?s)ما اسم المجموعة.*$'
+    commands:
+      - pressKey: back
+- runFlow:
+    when:
+      visible: '^أنشئ مجموعة$'
+    commands:
+      - pressKey: back
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: back on Favorites'
+- assertNotVisible:
+    text: '^(?s)\s*\n[0-9]+ منتج.*$'
+    label: No blank-named group appears in Favorites
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,80 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-063
+tags: [pilot, catalog, search]
+properties:
+  testCaseId: MOJ-TC-063
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+# Remediation 2026-11-22: the first tap opens the search screen; focus the field before typing (the
+# pattern of the shared Nike helper, whose identical brand-suggestion check passes on UI36).
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused before entering the Nike query'
+- inputText: 'Nike'
+- assertVisible:
+    text: '^(?s)نايكي\s+علامة تجارية$'
+    label: Brand suggestion is identified as a brand
+- tapOn: '^(?s)نايكي\s+علامة تجارية$'
+# Remediation 2026-11-22: the UI36 brand profile header is one merged label ("نايكي⏎N منتجات⏎|…"),
+# as asserted by the passing shared Nike helper; a standalone "نايكي" node is not shown.
+- assertVisible:
+    text: '^(?s)نايكي\s+[0-9]+ منتجات.*$'
+    label: Brand suggestion opens Nike profile
+- pressKey: back
+- assertVisible:
+    text: '^Nike$'
+    label: Back restores the Nike suggestion query
+# Remediation 2026-11-22: probe MOJ-TC-995 showed eraseText leaves the restored "Nike" in place and the
+# re-typed text is appended. Clear with the field's X control instead (pilot MOJ-TC-065 pattern; manual
+# Samsung hierarchy x=100,y=195), confirm the default search state, then focus the empty field.
+- tapOn:
+    point: '9%,8%'
+    label: 'Prerequisite: clear the restored query using its visible Samsung X control'
+- assertVisible:
+    text: '^\s*الأكثر بحث(?:ًا|اً|ا)\s*$'
+    label: 'Prerequisite: cleared search field shows the default popular queries'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: cleared search field is focused before re-typing'
+- inputText: 'Nike'
+- assertVisible:
+    text: '^(?s)هودي رياضي - رمادي - M\s+في قسم ال ملابس رياضية$'
+    label: Product suggestion is available for Nike
+- tapOn: '^(?s)هودي رياضي - رمادي - M\s+في قسم ال ملابس رياضية$'
+- assertVisible:
+    text: '^هودي رياضي - رمادي - M$'
+    label: Product suggestion opens the matching hoodie detail
+- assertVisible:
+    text: '^2,300 ج\.م$'
+    label: Nike hoodie detail shows the recorded current price
+- pressKey: back
+- assertVisible:
+    text: '^Nike$'
+    label: Back restores the second Nike suggestion query
+# Remediation 2026-11-22: probe MOJ-TC-995 showed eraseText leaves the restored "Nike" in place and the
+# re-typed text is appended. Clear with the field's X control instead (pilot MOJ-TC-065 pattern; manual
+# Samsung hierarchy x=100,y=195), confirm the default search state, then focus the empty field.
+- tapOn:
+    point: '9%,8%'
+    label: 'Prerequisite: clear the restored query using its visible Samsung X control'
+- assertVisible:
+    text: '^\s*الأكثر بحث(?:ًا|اً|ا)\s*$'
+    label: 'Prerequisite: cleared search field shows the default popular queries'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: cleared search field is focused before re-typing'
+- inputText: 'Adele'
+- assertVisible:
+    text: '^(?s)أديل\s+مشهور$'
+    label: Celebrity suggestion is identified as a celebrity
+- tapOn: '^(?s)أديل\s+مشهور$'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: Celebrity suggestion opens Adele profile
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

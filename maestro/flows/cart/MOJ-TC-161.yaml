@@ -1,0 +1,72 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-161
+tags: [pilot, cart, cart-mutation]
+properties:
+  testCaseId: MOJ-TC-161
+---
+# Promoted from maestro/drafts/cart/MOJ-TC-161.yaml on 2026-11-22 after two isolated draft passes (revision 7598f114) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: adds, changes and removes one guest cart line.
+# Manual expected result: the subtotal matches quantity x current price before separately labelled
+# charges. Manual run: one line at 2,400 x 1 = 2,400 subtotal; no tax conclusion (E414/E415).
+# Product as pilot MOJ-TC-148/149 (748 EGP); the purchase-value row is read from the invoice hint, as
+# in pilot MOJ-TC-149. Tax and total policy are not asserted.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- tapOn: '^(?s)أضف إلى السلة\s+748 ج\.م$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة\s+.+$'
+    label: 'Prerequisite: one QA hoodie is added'
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 4
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)ملخص الفاتورة.*قيمة المشتريات\s+748 ج\.م.*$'
+    label: At quantity 1 the purchase value equals 1 x 748 EGP
+- tapOn:
+    point: '86%,37%'
+    label: Increase the hoodie quantity on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^(?s)2\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+1,496 ج\.م(?:\s.*)?$'
+    timeout: 15000
+- assertVisible:
+    text: '^(?s)ملخص الفاتورة.*قيمة المشتريات\s+1,496 ج\.م.*$'
+    label: At quantity 2 the purchase value equals 2 x 748 EGP
+- tapOn:
+    point: '71%,37%'
+    label: Decrease the hoodie quantity on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    timeout: 15000
+- tapOn:
+    point: '71%,37%'
+    label: Delete the QA cart line on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Cleanup: the QA line is removed and the cart is empty again'
+- runFlow: ../../reusable/start-at-home.yaml

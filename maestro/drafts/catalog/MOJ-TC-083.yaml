@@ -1,0 +1,68 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-083
+tags: [draft, catalog]
+properties:
+  testCaseId: MOJ-TC-083
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1773, E1778-s4, E1779-s4, E1782, E1783, E1786, E1787'
+---
+# Manual expected result: Result scope remains filtered throughout; next-page requests do not silently omit filters.
+- runFlow: ../../reusable/fresh-guest-home.yaml
+- swipe:
+    start: '50%,70%'
+    end: '50%,45%'
+    duration: 300
+- swipe:
+    start: '15%,52%'
+    end: '85%,52%'
+    duration: 400
+- tapOn: '^شاهد$'
+- assertVisible:
+    text: '^(?s)منتجات أعمال.*الأص.*لية.*$'
+    label: 'Prerequisite: published Shahid products listing opens'
+- scrollUntilVisible:
+    element:
+      text: '^الترتيب$'
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    point: '91%,69%'
+    label: Open the catalog filter sheet (pilot MOJ-TC-057 coordinate)
+- assertVisible:
+    text: '^تخصيص البحث$'
+    label: 'Prerequisite: catalog filter sheet opens'
+- tapOn: '^نساء$'
+- tapOn: '^تطبيق$'
+- assertVisible:
+    text: '^(?:75|76) منتج$'
+    label: 'Prerequisite: Women filter gives the recorded 76 products'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)غوتشي\s+فستان سهرة فاخر - أسود - S\s+65,000 ج\.م$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)غوتشي\s+فستان سهرة فاخر - أسود - S\s+65,000 ج\.م$'
+    label: Later filtered card loads by scrolling
+- tapOn: '^(?s)غوتشي\s+فستان سهرة فاخر - أسود - S\s+65,000 ج\.م$'
+- assertVisible:
+    text: '^فستان سهرة فاخر - أسود - S$'
+    label: The later card opens its PDP
+- assertVisible:
+    text: '^65,000 ج\.م$'
+    label: 'PDP shows the card price 65,000 EGP'
+- pressKey: back
+- assertVisible:
+    text: '^(?s)غوتشي\s+فستان سهرة فاخر - أسود - S\s+65,000 ج\.م$'
+    label: Back returns to the same position in the filtered list
+- scrollUntilVisible:
+    element:
+      text: '^(?:75|76) منتج$'
+    direction: UP
+    timeout: 30000
+- assertVisible:
+    text: '^(?:75|76) منتج$'
+    label: The filtered count 76 is retained after PDP and Back
+- assertNotVisible:
+    text: '^(?:93|94) منتج$'
+    label: The unfiltered count 94 does not return
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,37 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-068
+tags: [pilot, catalog, search]
+properties:
+  testCaseId: MOJ-TC-068
+---
+# Promoted from maestro/drafts/catalog/MOJ-TC-068.yaml on 2026-11-22 after two isolated draft passes (revision 355ae5de) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Manual expected result: whitespace does not create misleading results or a crash; a normalized
+# valid query behaves consistently. Manual run: empty and three-space input kept the default
+# history/popular state (E1063/E1064); "Nike" and " Nike " gave the same brand suggestions (E1065/E1066).
+# G07 (normalization rules) is not asserted beyond these observed partitions.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused'
+- inputText: '   '
+- assertVisible:
+    text: '^\s*الأكثر بحث(?:ًا|اً|ا)\s*$'
+    label: Whitespace-only input keeps the default search state
+- assertNotVisible:
+    text: '^لا توجد نتائج.*$'
+    label: Whitespace-only input does not show a misleading no-results page
+- eraseText: 3
+- inputText: 'Nike'
+- assertVisible:
+    text: '^(?s)نايكي\s+علامة تجارية$'
+    label: The plain Nike query shows the Nike brand suggestion
+- eraseText: 4
+- inputText: ' Nike '
+- assertVisible:
+    text: '^(?s)نايكي\s+علامة تجارية$'
+    label: Leading and trailing spaces return the same Nike brand suggestion
+- eraseText: 6
+- runFlow: ../../reusable/start-at-home.yaml

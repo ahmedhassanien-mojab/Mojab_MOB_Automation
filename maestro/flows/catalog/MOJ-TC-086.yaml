@@ -1,0 +1,101 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-086
+tags: [pilot, catalog, pdp, cart-mutation]
+properties:
+  testCaseId: MOJ-TC-086
+---
+# Promoted from maestro/drafts/catalog/MOJ-TC-086.yaml on 2026-11-21 after two isolated draft passes (revision 54eedf7b) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: adds one guest cart line and removes it in the flow (cart mutation).
+# Manual expected result: the displayed selection and the cart SKU agree; an incompatible prior size
+# is handled explicitly.
+# Manual run: Nike white/S sneaker -> black (size stayed S, E408) -> chose M (E410) -> added once;
+# the cart showed black/M at 2,400 EGP (E414).
+# Same product and route as pilot MOJ-TC-093 (Nike brand profile > All products).
+# The colour swatches are unlabelled. With the page scrolled until "الأكثر شعبية" is visible (the
+# E401 layout), the other colour's swatch sits at about y 517-620 (centre 24%) on the Samsung (device screenshot 2026-11-21). The colour
+# label is asserted right after the tap, so a miss stops the flow as a prerequisite failure.
+# Cleanup removes the test line (delete control at quantity 1, E181 bounds [711,814][834,937]).
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/open-nike-brand-profile.yaml
+- scrollUntilVisible:
+    element:
+      text: '^جميع المنتجات$'
+    timeout: 12000
+- scrollUntilVisible:
+    element:
+      text: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+.*$'
+    timeout: 12000
+- tapOn: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+.*$'
+- scrollUntilVisible:
+    element:
+      text: '^الأكثر شعبية$'
+    timeout: 12000
+# Step 1: first colour and size (E401).
+- assertVisible:
+    text: '^اللون:\s+أبيض$'
+    label: 'Prerequisite: the sneaker opens in white'
+- assertVisible:
+    text: '^المقاس:\s+S$'
+    label: 'Prerequisite: the sneaker opens in size S'
+# Step 2: select the second colour (E408).
+- tapOn:
+    point: '91%,24%'
+    label: Select the black colour swatch on the Samsung viewport
+- assertVisible:
+    text: '^اللون:\s+أسود$'
+    label: Selecting the second colour shows black as the chosen colour
+# Step 3: the size state after the colour change is explicit (E408: S is still shown as chosen).
+- assertVisible:
+    text: '^المقاس:\s+[A-Z]+$'
+    label: A chosen size is still shown explicitly after the colour change
+- tapOn: '^M$'
+- assertVisible:
+    text: '^المقاس:\s+M$'
+    label: Choosing M shows M as the selected size
+# Step 4: add only the valid variant once (E412).
+- tapOn: '^(?s)أضف إلى السلة\s+.+$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة.*$'
+    label: Add to cart confirms the addition
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 5
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+# The cart SKU agrees with the displayed selection (E414).
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أسود، M\s+2,400 ج\.م(?:\s.*)?$'
+    label: Cart line shows the black size M sneaker once at 2,400 EGP
+- assertNotVisible:
+    text: '^(?s)[0-9]+\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، .*$'
+    label: No line for the earlier white selection was added
+# Cleanup.
+- tapOn:
+    point: '71%,37%'
+    label: Delete the test cart line on the Samsung viewport
+# UI36 asks to confirm a line removal (reported by the user after the 2026-11-21 MOJ-TC-148 run:
+# the delete tap opened a popup whose confirm button reads "حذف").
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Cleanup: the test line is removed and the cart is empty again'
+- runFlow: ../../reusable/start-at-home.yaml

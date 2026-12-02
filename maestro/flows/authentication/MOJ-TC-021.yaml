@@ -1,0 +1,64 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-021
+tags: [pilot, authentication, logout]
+properties:
+  testCaseId: MOJ-TC-021
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- assertVisible:
+    text: '^الرئيسية$'
+    label: 'Prerequisite: Mojab Home is open before signing out'
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^تسجيل الخروج$'
+    timeout: 12000
+- assertVisible:
+    text: '^تسجيل الخروج$'
+    label: 'Prerequisite: authorized QA account exposes the logout action'
+- tapOn: '^تسجيل الخروج$'
+- runFlow:
+    when:
+      visible: '^إلغاء$'
+    commands:
+      - tapOn: '^تسجيل الخروج$'
+- extendedWaitUntil:
+    visible: '^متابعة كزائر$'
+    timeout: 15000
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- runFlow: ../../reusable/enter-guest-storefront.yaml
+- assertVisible:
+    text: '^الرئيسية$'
+    label: 'Logout returns to a usable guest storefront'
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Guest account invitation replaces the authenticated profile'
+- assertNotVisible:
+    text: '^تسجيل الخروج$'
+    label: 'Authenticated account route is unavailable after logout'
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- runFlow: ../../reusable/enter-guest-storefront.yaml
+- assertVisible:
+    text: '^الرئيسية$'
+    label: 'Relaunched app remains in the guest storefront'
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Guest state persists after app restart'
+- pressKey: back

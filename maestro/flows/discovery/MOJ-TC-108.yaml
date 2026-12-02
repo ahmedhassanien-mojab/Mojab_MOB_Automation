@@ -1,0 +1,44 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-108
+tags: [pilot, discovery, ticket]
+properties:
+  testCaseId: MOJ-TC-108
+---
+- runFlow: ../../reusable/open-joe-rogan-profile.yaml
+- assertVisible:
+    text: '^(?s).*التذكرة الذهبية.*$'
+    label: 'Prerequisite: the golden ticket is published on Joe Rogan profile'
+- runFlow:
+    when:
+      visible: '^عرض التفاصيل$'
+    commands:
+      - tapOn: '^عرض التفاصيل$'
+- runFlow:
+    when:
+      notVisible: '^مميزات التذكرة$'
+    commands:
+      - tapOn:
+          point: '50%,72%'
+          label: Tap the golden ticket details button inside the merged profile header
+- assertVisible:
+    text: '^(?s).*1,550.*$'
+    label: Golden ticket details show the recorded price
+- assertVisible:
+    text: '^مميزات التذكرة$'
+    label: Golden ticket benefits are readable
+- scrollUntilVisible:
+    element:
+      text: '^إصدارات حصرية$'
+    centerElement: true
+    timeout: 16000
+- assertVisible:
+    text: '^إصدارات حصرية$'
+    label: Final golden ticket benefit is reachable
+- assertVisible:
+    text: '^(?s)اشتري? التذكرة الذهبية.*$'
+    label: Sticky purchase control remains visible and untouched
+- pressKey: back
+- assertVisible:
+    text: '^(?s)جو روجان\s+.*'
+    label: Back returns to the same celebrity profile
+- runFlow: ../../reusable/start-at-home.yaml

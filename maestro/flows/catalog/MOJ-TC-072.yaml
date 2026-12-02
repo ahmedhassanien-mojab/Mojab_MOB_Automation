@@ -1,0 +1,15 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-072
+tags: [pilot, catalog, search]
+properties:
+  testCaseId: MOJ-TC-072
+---
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- pressKey: back
+- assertVisible:
+    text: '^10 نتيجة$'
+    label: Back restores the known hoodie query result count
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: Back restores the matching hoodie result
+- runFlow: ../../reusable/start-at-home.yaml

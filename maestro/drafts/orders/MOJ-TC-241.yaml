@@ -1,0 +1,60 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-241
+tags: [draft, orders, account-required, fixture-required]
+properties:
+  testCaseId: MOJ-TC-241
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account with no returns and one delivered return-eligible order; selectors from manual E3173-E3177, E3185'
+---
+# Manual expected result: Continue preserves the draft; a confirmed exit does not submit a return
+# request.
+# Prerequisite fixture: as MOJ-TC-251. The deadline date in the warning is fixture data, so only its
+# presence is asserted.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^لا يوجد مرتجعات$'
+    label: 'Prerequisite: no existing return requests'
+- tapOn: '^طلب استرجاع جديد$'
+- tapOn: '^ارجاع هذا المنتج$'
+- assertVisible:
+    text: '^ارجاع طلبك$'
+    label: 'Prerequisite: return reason step opens'
+# Step 1-2: Back shows the unfinished-request warning (E3173).
+- pressKey: back
+- assertVisible:
+    text: '^انهاء طلب الارجاع؟$'
+    label: Back shows the unfinished-request warning
+- assertVisible:
+    text: '^يمكنك ارجاع هذا المنتج حتى .+$'
+    label: The warning states the return deadline
+# Step 3: Continue return goes back to the same draft (E3175).
+- tapOn: '^متابعة الإرجاع$'
+- assertNotVisible:
+    text: '^انهاء طلب الارجاع؟$'
+    label: Continue return closes the warning
+- assertVisible:
+    text: '^(?s)لماذا تريد ارجاع هذا المنتج؟.*$'
+    label: Continue return keeps the reason step open
+# Step 4: exit again and confirm End (E3176 -> E3177).
+- pressKey: back
+- assertVisible:
+    text: '^انهاء طلب الارجاع؟$'
+    label: Exiting again shows the warning
+- tapOn: '^انهاء$'
+- runFlow:
+    when:
+      visible: '^اختر المنتج الذي تريد ارجاعه؟$'
+    commands:
+      - pressKey: back
+- assertVisible:
+    text: '^لا يوجد مرتجعات$'
+    label: Confirmed exit submits no return request
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,66 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-144
+tags: [draft, wishlist, account-required, fixture-required]
+properties:
+  testCaseId: MOJ-TC-144
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account owning the group QA-MAESTRO-GROUP; selectors from manual E581-E586'
+---
+# Manual expected result: the group and its membership remain; the warning explains the
+# shared-visibility impact.
+# Prerequisite fixture: the signed-in dedicated QA account owns a QA-created group named exactly
+# QA-MAESTRO-GROUP. The dialog's destructive "حذف" button is never tapped; only Cancel is.
+# Limitation: membership is checked through the tile's product-count pattern, not an exact count.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^(?s)QA-MAESTRO-GROUP\s+[0-9]+ منتج.*$'
+    label: 'Prerequisite: the QA group fixture is listed'
+- tapOn: '^(?s)QA-MAESTRO-GROUP\s+[0-9]+ منتج.*$'
+- assertVisible:
+    text: '^QA-MAESTRO-GROUP$'
+    label: 'Prerequisite: the QA group opens'
+# Step 1: the group menu icon is unlabelled; E581/E582 place it at [45,145][145,245] on the
+# Samsung, and its menu offers add / rename / delete.
+- tapOn:
+    point: '9%,8%'
+    label: Open the unlabelled group menu on the Samsung viewport
+- assertVisible:
+    text: '^اعادة تسمية$'
+    label: 'Prerequisite: group menu is open'
+- tapOn: '^حذف$'
+# Step 2: inspect the warning (E583).
+- assertVisible:
+    text: '^حذف المجموعة؟$'
+    label: Delete asks for confirmation
+- assertVisible:
+    text: '^ستُحذف المجموعة أيضاً لدى كل من شاركتها معهم\.$'
+    label: Warning explains that shared copies are deleted too
+- assertVisible:
+    text: '^إلغاء$'
+    label: Warning offers Cancel
+# Step 3: Cancel.
+- tapOn: '^إلغاء$'
+- assertNotVisible:
+    text: '^حذف المجموعة؟$'
+    label: Cancel closes the warning
+- assertVisible:
+    text: '^QA-MAESTRO-GROUP$'
+    label: The group stays open after cancelling
+# Step 4: reopen from Favorites (E585/E586).
+- pressKey: back
+- assertVisible:
+    text: '^(?s)QA-MAESTRO-GROUP\s+[0-9]+ منتج.*$'
+    label: The group remains in Favorites with its product count
+- tapOn: '^(?s)QA-MAESTRO-GROUP\s+[0-9]+ منتج.*$'
+- assertVisible:
+    text: '^QA-MAESTRO-GROUP$'
+    label: The group reopens intact
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

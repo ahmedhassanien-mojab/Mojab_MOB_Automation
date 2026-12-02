@@ -1,0 +1,61 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-228
+tags: [draft, orders, account-required]
+properties:
+  testCaseId: MOJ-TC-228
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E4032, E4034, E4035, E4036'
+---
+# Manual expected result: Requested quantity stays within remaining eligible quantity; totals use selected quantity.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الطلبات.*$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)الطلبات.*$'
+- assertVisible:
+    text: '^طلباتي$'
+    label: 'Prerequisite: My orders opens'
+- tapOn: '^(?s)سجل الطلبات.*$'
+- tapOn: '^(?s)تم التوصيل.*تيشيرت جرافيك ولادي - فضي - XS.*$'
+- tapOn: '^ارجاع او استبدال$'
+- tapOn: '^ارجاع هذا المنتج$'
+- assertVisible:
+    text: '^كم قطعة تريد إرجاعها؟$'
+    label: 'Prerequisite: return quantity step opens'
+- assertVisible:
+    text: '^لديك 2 قطع من هذا المنتج$'
+    label: The step states the purchased quantity 2
+- assertVisible:
+    text: '^1$'
+    label: Quantity 1 is offered
+- assertVisible:
+    text: '^2$'
+    label: Quantity 2 is offered
+- assertNotVisible:
+    text: '^(?:0|3)$'
+    label: Quantities 0 and 3 are not offered
+- tapOn: '^2$'
+- tapOn: '^متابعة$'
+- assertVisible:
+    text: '^لماذا تريد ارجاع هذا المنتج؟$'
+    label: Continue with quantity 2 advances to the reason step
+- assertVisible:
+    text: '^متابعة$'
+    enabled: false
+    label: The reason step requires a reason before continuing
+# Leave the wizard without submitting.
+- pressKey: back
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

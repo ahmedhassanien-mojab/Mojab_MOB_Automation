@@ -1,0 +1,97 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-170
+tags: [draft, checkout, account-required]
+properties:
+  testCaseId: MOJ-TC-170
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1395, E1396, E1397, E1398, E1399, E1400'
+---
+# Manual expected result: Chosen address is retained and charges/ETA recalculate according to configured delivery rules.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty account cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'Casio'
+- pressKey: ENTER
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+    label: 'Prerequisite: Casio A168WA PDP opens'
+- tapOn: '^(?s)أضف إلى السلة\s+2,600 ج\.م$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- tapOn: '^متابعة للدفع$'
+- extendedWaitUntil:
+    visible: '^الدفع$'
+    timeout: 15000
+- assertVisible:
+    text: '^الدفع$'
+    label: 'Prerequisite: authenticated checkout opens'
+- assertVisible:
+    text: '^(?s)التوصيل الي شقة.*$'
+    label: 'Prerequisite: Apartment is the current checkout address'
+- tapOn: '^(?s)التوصيل الي شقة.*$'
+- assertVisible:
+    text: '^عنوان التوصيل$'
+    label: Address chooser opens from Checkout
+- tapOn: '^(?s)عمل\s+.+$'
+- runFlow:
+    when:
+      visible: '^عنوان التوصيل$'
+    commands:
+      - pressKey: back
+- assertVisible:
+    text: '^(?s)التوصيل الي عمل.*$'
+    label: Checkout uses the chosen Work address
+- tapOn: '^(?s)التوصيل الي عمل.*$'
+- assertVisible:
+    text: '^(?s)شقة\s+.+$'
+    label: The Apartment address remains available in the chooser
+# Restore the original Apartment selection.
+- tapOn: '^(?s)شقة\s+.+$'
+- runFlow:
+    when:
+      visible: '^عنوان التوصيل$'
+    commands:
+      - pressKey: back
+- assertVisible:
+    text: '^(?s)التوصيل الي شقة.*$'
+    label: The original Apartment selection is restored
+- runFlow:
+    when:
+      visible: '^الدفع$'
+    commands:
+      - pressKey: back
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

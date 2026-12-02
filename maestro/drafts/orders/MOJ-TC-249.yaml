@@ -1,0 +1,45 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-249
+tags: [draft, orders, account-required]
+properties:
+  testCaseId: MOJ-TC-249
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E4088, E889, E893'
+---
+# Manual expected result: Pending is not presented as completed; completion is supported by authoritative fixture.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المرتجعات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: 'Prerequisite: Returns list opens'
+- tapOn: '^(?s).*#R1000011.*$'
+- assertVisible:
+    text: '^طلبك قيد المراجعة$'
+    label: Pending return shows the under-review headline
+- assertVisible:
+    text: '^يُحدد المبلغ بعد المراجعة$'
+    label: Pending refund amount is to be determined
+- assertNotVisible:
+    text: '^تم رد المبلغ$'
+    label: Pending return is not shown as refunded
+- pressKey: back
+- tapOn: '^(?s).*#R1000001.*$'
+- assertVisible:
+    text: '^تم رد المبلغ$'
+    label: Refunded return shows the refunded headline
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,126 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-295
+tags: [draft, multi-country, account-required]
+properties:
+  testCaseId: MOJ-TC-295
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E2002, E2006, E2009, E2010, E2011, E2012, E2013, E2014, E2015, E2016, E2017, E2018, E2019, E2020, E2021, E2022, E2023, E2024, E2026, E2027'
+onFlowComplete:
+  # Always return the app to Egypt (guest "البلد" or account "البلد⏎<country>" row).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - scrollUntilVisible:
+      element:
+        text: '^(?s)البلد(?:\s+.*)?$'
+      direction: DOWN
+      timeout: 15000
+  - tapOn: '^(?s)البلد(?:\s+.*)?$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Final country determines all current catalog/currency state; late response cannot overwrite it.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)البلد(?:\s+.*)?$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)البلد(?:\s+.*)?$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^مصر$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)البلد(?:\s+.*)?$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)البلد(?:\s+.*)?$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^مصر$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)البلد\s+مصر$'
+    label: The final country is Egypt
+- assertVisible:
+    text: '^(?s)المحفظة\s+[0-9,.]+ ج\.م$'
+    label: The wallet is shown in EGP
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'Casio'
+- pressKey: ENTER
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^2,600 ج\.م$'
+    label: 'Casio A168WA loads at the Egypt price 2,600 EGP'
+- assertNotVisible:
+    text: '^190 $'
+    label: No late Saudi price overwrites the Egypt price
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,59 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-224
+tags: [draft, orders, account-required]
+properties:
+  testCaseId: MOJ-TC-224
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E843, E844, E845, E847, E848'
+---
+# Manual expected result: No feedback is submitted merely by dismissing; draft retention follows approved behavior.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الطلبات.*$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)الطلبات.*$'
+- assertVisible:
+    text: '^طلباتي$'
+    label: 'Prerequisite: My orders opens'
+- tapOn: '^(?s)سجل الطلبات.*$'
+- tapOn: '^(?s)تم التوصيل.*x2\s+نايكي\s+حذاء سنيكرز نسائي - أسود - M.*$'
+- assertVisible:
+    text: '^رقم الطلب: 9904838$'
+    label: 'Prerequisite: delivered order 9904838 details open'
+- tapOn: '^(?s)تقييم الطلب\s+كيف كانت تجربتك؟$'
+- assertVisible:
+    text: '^كيف كانت تجربتك؟$'
+    label: 'Prerequisite: rating form opens'
+- tapOn:
+    point: '80%,57%'
+    label: Choose one star (right-most RTL star, E848; inferred)
+- assertVisible:
+    text: '^كارثية$'
+    label: 'One star shows the "كارثية" label'
+- assertVisible:
+    text: '^ما الذي لم يعجبك في طلبك؟$'
+    label: One star opens the negative reasons
+- pressKey: back
+- assertVisible:
+    text: '^(?s)تقييم الطلب\s+كيف كانت تجربتك؟$'
+    label: Back returns to the order with the rating entry still offered
+- assertNotVisible:
+    text: '^شكرا لتقييمك تجربتك$'
+    label: 'No thank-you message: nothing was submitted'
+- tapOn: '^(?s)تقييم الطلب\s+كيف كانت تجربتك؟$'
+- assertNotVisible:
+    text: '^كارثية$'
+    label: Reopening shows a fresh empty form
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

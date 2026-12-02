@@ -1,0 +1,57 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-078
+tags: [draft, catalog, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-078
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E102, E105, E107-0, E107-3, E112, E114-3'
+---
+# Manual expected result: Current comparable prices are monotonic across loaded pages; currency remains constant.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: 'Prerequisite: full catalog opens'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الترتيب(?:\s+[0-9]+)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)الترتيب(?:\s+[0-9]+)?$'
+- extendedWaitUntil:
+    visible: '^تطبيق$'
+    timeout: 10000
+- assertVisible:
+    text: '^تطبيق$'
+    label: 'Prerequisite: consolidated filter sheet opens with Apply'
+- tapOn: '^السعر \(الأقل أولاً\)$'
+- tapOn: '^تطبيق$'
+- assertVisible:
+    text: '^(?s)ماكس فاشن\s+تيشيرت يومي كاجوال - أبيض - M\s+320 ج\.م$'
+    label: Ascending sort starts with the cheapest recorded product
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الترتيب(?:\s+[0-9]+)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)الترتيب(?:\s+[0-9]+)?$'
+- extendedWaitUntil:
+    visible: '^تطبيق$'
+    timeout: 10000
+- assertVisible:
+    text: '^تطبيق$'
+    label: 'Prerequisite: consolidated filter sheet opens with Apply'
+- tapOn: '^السعر \(الأعلى أولاً\)$'
+- tapOn: '^تطبيق$'
+- assertVisible:
+    text: '^(?s)رولكس\s+رولكس كوزموغراف دايتونا - ذهبي - 40 مم.*\s+1,160,000 ج\.م$'
+    label: Descending sort starts with the most expensive recorded product
+- assertVisible:
+    text: '^229 منتج$'
+    label: Sorting keeps the full product count
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: monotonic order across loaded pages (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

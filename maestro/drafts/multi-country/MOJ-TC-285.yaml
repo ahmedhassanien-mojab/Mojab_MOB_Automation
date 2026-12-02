@@ -1,0 +1,143 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-285
+tags: [draft, multi-country, account-required]
+properties:
+  testCaseId: MOJ-TC-285
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E2340, E2342, E3022, E3038, E3925'
+onFlowComplete:
+  # Always return the app to Egypt (guest "البلد" or account "البلد⏎<country>" row).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - scrollUntilVisible:
+      element:
+        text: '^(?s)البلد(?:\s+.*)?$'
+      direction: DOWN
+      timeout: 15000
+  - tapOn: '^(?s)البلد(?:\s+.*)?$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Only configured supported methods are actionable and currency sent to sandbox is correct.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty account cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'Casio'
+- pressKey: ENTER
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- tapOn: '^(?s)أضف إلى السلة\s+2,600 ج\.م$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- tapOn: '^متابعة للدفع$'
+- extendedWaitUntil:
+    visible: '^الدفع$'
+    timeout: 15000
+- assertVisible:
+    text: '^الدفع$'
+    label: 'Prerequisite: authenticated checkout opens'
+- scrollUntilVisible:
+    element:
+      text: '^وسيلة الدفع$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^الدفع عند الاستلام$'
+    label: Egypt checkout offers cash on delivery
+- assertVisible:
+    text: '^ادفع بـ الدفع عند الاستلام$'
+    label: Egypt CTA matches COD (not tapped)
+- pressKey: back
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)البلد(?:\s+.*)?$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'Casio'
+- pressKey: ENTER
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- tapOn: '^(?s)أضف إلى السلة\s+190 $'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- tapOn: '^متابعة للدفع$'
+- extendedWaitUntil:
+    visible: '^الدفع$'
+    timeout: 15000
+- assertVisible:
+    text: '^الدفع$'
+    label: 'Prerequisite: authenticated checkout opens'
+- scrollUntilVisible:
+    element:
+      text: '^وسيلة الدفع$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^الدفع عند الاستلام$'
+    label: Saudi checkout offers cash on delivery
+- assertNotVisible:
+    text: '^الدفع عند الاستلام$'
+    index: 1
+    label: No additional payment method is offered
+- pressKey: back
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- runFlow: ../../reusable/start-at-home.yaml

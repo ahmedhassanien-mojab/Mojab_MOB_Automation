@@ -1,0 +1,53 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-105
+tags: [pilot, discovery, catalog]
+properties:
+  testCaseId: MOJ-TC-105
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^المشاهير$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^أديل$'
+    label: 'Prerequisite: Adele is published in the celebrity directory'
+- tapOn: '^أديل$'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: 'Prerequisite: Adele profile opened in the guest session'
+- scrollUntilVisible:
+    element: '^(?:الأكثر مبيعًا|جميع المنتجات)$'
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    text: '^(?:الأكثر مبيعًا|جميع المنتجات)$'
+    label: Adele Best Sellers collection is displayed
+- runFlow:
+    when:
+      visible: '^عرض الكل\s*$'
+    commands:
+      - tapOn:
+          text: '^عرض الكل\s*$'
+          leftOf: '^(?:الأكثر مبيعًا|جميع المنتجات)$'
+- assertVisible:
+    text: '^12 منتج$'
+    label: View All opens Adele's recorded 12-product collection
+- assertVisible:
+    text: '^(?s)تشارلز آند كيث\s+حقيبة كروس بودي صغيرة - رمادي - جلد\s+1,736 ج\.م$'
+    label: Recorded Adele product appears in the collection
+- tapOn: '^(?s)تشارلز آند كيث\s+حقيبة كروس بودي صغيرة - رمادي - جلد\s+1,736 ج\.م$'
+- assertVisible:
+    text: '^حقيبة كروس بودي صغيرة - رمادي - جلد$'
+    label: Selected collection item opens the matching product detail
+- assertVisible:
+    text: '^1,736 ج\.م$'
+    label: Product detail price matches the collection card
+- assertVisible:
+    text: '^أديل$'
+    label: Product detail retains Adele's celebrity association
+- pressKey: back
+- assertVisible:
+    text: '^12 منتج$'
+    label: Back restores Adele's View All collection
+- runFlow: ../../reusable/start-at-home.yaml

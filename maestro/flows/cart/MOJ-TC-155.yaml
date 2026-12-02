@@ -1,0 +1,71 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-155
+tags: [pilot, cart, cart-mutation]
+properties:
+  testCaseId: MOJ-TC-155
+---
+# Promoted from maestro/drafts/cart/MOJ-TC-155.yaml on 2026-11-22 after two isolated draft passes (revision 5707ccc1) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: adds one guest cart line, relaunches Mojab with data preserved, and removes the line.
+# Manual expected result: the cart persists without changed variants or duplicate lines.
+# Manual run: after force-stop/relaunch without clearing data the guest cart kept the grey XS hoodie,
+# quantity 1, 748 EGP (E177-E181). G03 lifetime is not asserted beyond this restart.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- tapOn: '^(?s)أضف إلى السلة\s+748 ج\.م$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة\s+.+$'
+    label: 'Prerequisite: one QA hoodie is added'
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 4
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: 'Prerequisite: QA hoodie line at quantity 1'
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: After restart the cart keeps the same hoodie variant, quantity 1 and 748 EGP
+- assertNotVisible:
+    text: '^(?s)[02-9]\s+إل سي وايكيكي.*$'
+    label: No duplicate or changed-quantity line appears after restart
+- tapOn:
+    point: '71%,37%'
+    label: Delete the QA cart line on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Cleanup: the QA line is removed and the cart is empty again'
+- runFlow: ../../reusable/start-at-home.yaml

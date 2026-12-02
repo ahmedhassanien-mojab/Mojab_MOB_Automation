@@ -1,0 +1,95 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-187
+tags: [draft, checkout, account-required]
+properties:
+  testCaseId: MOJ-TC-187
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E2634, E2635'
+---
+# Manual expected result: Coupon and total are revalidated; stale ineligible discount cannot persist.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty account cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- eraseText: 20
+- inputText: 'Casio'
+- pressKey: ENTER
+- extendedWaitUntil:
+    visible: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+    timeout: 20000
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+    label: 'Prerequisite: Casio A168WA PDP opens'
+- tapOn: '^(?s)أضف إلى السلة\s+2,600 ج\.م$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- tapOn:
+    point: '60%,54%'
+    label: Focus the cart coupon field (E2623 Apply row)
+- inputText: 'EG_LOYALTY5'
+- hideKeyboard
+- tapOn: '^تطبيق$'
+- assertVisible:
+    text: '^تم تطبيق كود الخصم بنجاح$'
+    label: 'Prerequisite: coupon is applied'
+- tapOn:
+    point: '86%,37%'
+    label: Increase the Casio quantity to 2
+- assertVisible:
+    text: '^(?s)2\s+كاسيو\s+كاسيو A168WA.*5,200 ج\.م.*$'
+    label: 'Quantity 2 updates the line to 5,200 EGP'
+- assertVisible:
+    text: '^EG_LOYALTY5$'
+    label: The coupon stays applied after the quantity change
+- tapOn: '^متابعة للدفع$'
+- extendedWaitUntil:
+    visible: '^الدفع$'
+    timeout: 15000
+- tapOn: '^(?s)شحنة رقم 1.*$'
+- assertVisible:
+    text: '^260 ج\.م$'
+    label: Checkout recalculates the discount to 260 EGP
+- assertNotVisible:
+    text: '^130 ج\.م$'
+    label: The stale 130 EGP discount does not persist
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^الدفع$'
+    commands:
+      - pressKey: back
+- tapOn: '^تغيير$'
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

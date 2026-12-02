@@ -1,0 +1,49 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-069
+tags: [draft, catalog, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-069
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E1156, E1157, E1158, E1161, E1162, E1163, E1164, E1165'
+---
+# Manual expected result: Input is handled safely without broken layout, stale results or crash; matching rules require specification.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'هودي'
+- pressKey: ENTER
+- assertVisible:
+    text: '^10 نتيجة$'
+    label: Arabic query returns its recorded 10 results
+- tapOn:
+    point: '9%,8%'
+    label: Clear the query with the Samsung X control
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'هودي Nike'
+- assertVisible:
+    text: '^(?s)هودي رياضي - رمادي - M\s+في قسم ال ملابس رياضية$'
+    label: Mixed Arabic and Latin query suggests the Nike hoodie
+- tapOn:
+    point: '9%,8%'
+    label: Clear the query with the Samsung X control
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'qa.test_03'
+- pressKey: ENTER
+- assertVisible:
+    text: '^لا توجد نتائج لـ qa\.test_03$'
+    label: Punctuation query shows its no-results message
+- tapOn:
+    point: '9%,8%'
+    label: Clear the query with the Samsung X control
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'Nike'
+- assertVisible:
+    text: '^(?s)نايكي\s+علامة تجارية$'
+    label: Returning to Nike shows the brand suggestion
+- assertNotVisible:
+    text: '^لا توجد نتائج لـ qa\.test_03$'
+    label: No stale no-results message remains
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: emoji partition; Maestro cannot reliably type emoji (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

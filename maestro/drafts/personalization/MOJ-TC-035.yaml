@@ -1,0 +1,45 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-035
+tags: [draft, personalization, registration-required]
+properties:
+  testCaseId: MOJ-TC-035
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E277, E279, E280, E283, E284, E285'
+---
+# Manual expected result: Chosen celebrities remain selected and onboarding advances.
+- assertVisible:
+    text: '^من هم المفضلين لك؟$'
+    label: 'Prerequisite: registration is at the celebrity step'
+- tapOn:
+    point: '50%,32%'
+    label: Focus the celebrity search field (E277 bounds [141,728][934,773])
+- inputText: 'جو'
+- assertVisible:
+    text: '^متابعة$'
+    label: Continue is shown before a celebrity is chosen
+- assertVisible:
+    text: '^متابعة$'
+    enabled: false
+    label: Continue is disabled before any celebrity is chosen
+- tapOn: '^جو روجان$'
+- assertVisible:
+    text: '^متابعة$'
+    enabled: true
+    label: Selecting Joe Rogan enables Continue
+- eraseText
+- scrollUntilVisible:
+    element:
+      text: '^ياسمين صبري$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^ياسمين صبري$'
+- assertVisible:
+    text: '^متابعة$'
+    enabled: true
+    label: Continue stays enabled with two celebrities chosen
+- tapOn: '^متابعة$'
+- extendedWaitUntil:
+    visible: '^ابحث عن منتجات، مشاهير.*$'
+    timeout: 20000
+- assertVisible:
+    text: '^ابحث عن منتجات، مشاهير.*$'
+    label: Continue completes onboarding at Home

@@ -1,0 +1,96 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-084
+tags: [draft, catalog, filter]
+properties:
+  testCaseId: MOJ-TC-084
+  draftStatus: 'Draft R2 2026-11-20 - not executed; selectors from manual UI29 evidence E1698-E1706'
+---
+# Manual expected result: controls stay reachable above the keyboard or by scrolling;
+# selected values are readable.
+# Uses the same Casio brand route as the manual run (and as MOJ-TC-085/117). The listing count is
+# captured at runtime instead of hard-coding the manual four-product scope.
+# Limitation: Maestro reads the accessibility tree and cannot prove the IME does not overlap a
+# control. The keyboard check below confirms Apply and Clear stay on screen while the field is
+# focused; confirm against the device screenshot during the first device run.
+- runFlow: ../../reusable/open-casio-brand-profile.yaml
+- scrollUntilVisible:
+    element:
+      text: '^جميع المنتجات$'
+    timeout: 12000
+- copyTextFrom:
+    text: '^[0-9]+ منتج$'
+- assertVisible:
+    text: '^[0-9]+ منتج$'
+    label: 'Prerequisite: Casio brand listing shows its product count'
+# Step 1: open the consolidated filter sheet (UI53: filter icon at x=91% on the same row as الترتيب).
+- scrollUntilVisible:
+    element:
+      text: '^الترتيب$'
+    centerElement: true
+    direction: DOWN
+    timeout: 12000
+- tapOn:
+    point: '91%,50%'
+    label: Open the consolidated filter sheet icon on the Samsung viewport
+- assertVisible:
+    text: '^تخصيص البحث$'
+    label: Consolidated filter sheet opens
+- assertVisible:
+    text: '^كاسيو$'
+    label: Selected Casio brand value is readable in the sheet
+# Step 2: scroll to the price section.
+- scrollUntilVisible:
+    element:
+      text: '^[0-9]+\.[0-9]{2}$'
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    text: '^السعر$'
+    label: Price section is reachable by scrolling
+- assertVisible:
+    text: '^[0-9]+\.[0-9]{2}$'
+    label: Price range values are readable
+- assertVisible:
+    text: '^تطبيق$'
+    label: Apply stays reachable at the price section
+- assertVisible:
+    text: '^مسح$'
+    label: Clear stays reachable at the price section
+# Step 3: open the brand sub-sheet and its search keyboard.
+- tapOn: '^الماركة$'
+- assertVisible:
+    text: '^ماركات$'
+    label: Brand section opens its searchable sub-sheet
+# Manual E1702 shows the unlabeled brand search field at [100,777][929,822] on the Samsung.
+- tapOn:
+    point: '48%,34%'
+    label: Focus the brand search field on the Samsung viewport
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: brand search field is focused with the keyboard open'
+# Step 4: inspect Apply/Clear with the keyboard open.
+- assertVisible:
+    text: '^تطبيق$'
+    label: Apply remains on screen while the brand keyboard is open
+- assertVisible:
+    text: '^مسح$'
+    label: Clear remains on screen while the brand keyboard is open
+# Step 5: dismiss keyboard, nested sheet and filter sheet with Back.
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^ماركات$'
+    commands:
+      - pressKey: back
+- runFlow:
+    when:
+      visible: '^تخصيص البحث$'
+    commands:
+      - pressKey: back
+- assertNotVisible:
+    text: '^تخصيص البحث$'
+    label: Back dismisses the filter sheet
+- assertVisible:
+    text: '^${maestro.copiedText}$'
+    label: Dismissal returns to the unchanged brand listing
+- runFlow: ../../reusable/start-at-home.yaml

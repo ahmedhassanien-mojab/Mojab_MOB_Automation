@@ -1,0 +1,73 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-115
+tags: [pilot, discovery, event]
+properties:
+  testCaseId: MOJ-TC-115
+---
+- runFlow: ../../reusable/fresh-guest-home.yaml
+- swipe:
+    start: '50%,70%'
+    end: '50%,45%'
+    duration: 300
+- swipe:
+    start: '15%,58%'
+    end: '85%,58%'
+    duration: 400
+- assertVisible:
+    text: '^موسم الرياض$'
+    label: 'Prerequisite: published Riyadh Season event is available'
+- tapOn: '^موسم الرياض$'
+- assertVisible:
+    text: '^(?s)موسم الرياض.*$'
+    label: Event page opens with the selected event identity
+- scrollUntilVisible:
+    element:
+      text: '^(?:مشاهير الحفل|تسوق حسب المشاهير)$'
+    centerElement: true
+    timeout: 12000
+- assertVisible:
+    text: '^محمد رمضان$'
+    label: 'Prerequisite: Mohammed Ramadan is published in the event'
+- tapOn: '^محمد رمضان$'
+- assertVisible:
+    text: '^(?s)محمد رمضان\s+.*$'
+    label: Selected event celebrity profile opens
+- tapOn: '^\s*(?:ا|إ)طلالات\s*$'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)ملك ستايل الشارع.*$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)ملك ستايل الشارع.*$'
+    label: Celebrity looks include the recorded event look
+- tapOn: '^(?s)ملك ستايل الشارع.*$'
+- assertVisible:
+    text: '^(?s)موسم الرياض.*(?:20-10-2025|2025-10-20).*$'
+    label: Selected look retains its recorded event and date
+- assertVisible:
+    text: '^6 منتج$'
+    label: Event look exposes its recorded six-product scope
+- scrollUntilVisible:
+    element:
+      text: '^(?s)ديور\s+ديور سوفاج إكسير - إكسير - 60 مل - خشبي.*10,600 ج\.م$'
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    text: '^(?s)ديور\s+ديور سوفاج إكسير - إكسير - 60 مل - خشبي.*10,600 ج\.م$'
+    label: 'Prerequisite: recorded Dior event product is available'
+- tapOn: '^(?s)ديور\s+ديور سوفاج إكسير - إكسير - 60 مل - خشبي.*10,600 ج\.م$'
+- assertVisible:
+    text: '^ديور سوفاج إكسير - إكسير - 60 مل - خشبي$'
+    label: Event look opens its matching Dior product
+- assertVisible:
+    text: '^10,600 ج\.م$'
+    label: Event product detail matches the recorded price
+- pressKey: back
+- assertVisible:
+    text: '^6 منتج$'
+    label: Back restores the selected event look
+- pressKey: back
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

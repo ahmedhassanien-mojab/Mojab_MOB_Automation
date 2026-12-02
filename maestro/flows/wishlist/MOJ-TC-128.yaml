@@ -1,0 +1,111 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-128
+tags: [pilot, wishlist, account-required]
+properties:
+  testCaseId: MOJ-TC-128
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1626, E1635, E1639, E1640, E1644'
+onFlowComplete:
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - runFlow:
+      when:
+        visible: '^المفضلة$'
+      commands:
+        - tapOn: '^المفضلة$'
+        - runFlow:
+            when:
+              visible: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+            commands:
+              - tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+              - extendedWaitUntil:
+                  visible: '^كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+                  timeout: 15000
+              - tapOn:
+                  point: '20%,60%'
+  - runFlow: ../../reusable/start-at-home.yaml
+---
+# Manual expected result: Only one favorite record is presented; UI matches final state.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- assertVisible:
+    text: '^لا توجد منتجات مفضلة$'
+    label: 'Prerequisite: Products favorites starts empty'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- eraseText: 20
+- inputText: 'Casio'
+- pressKey: ENTER
+- extendedWaitUntil:
+    visible: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+    timeout: 20000
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+    label: 'Prerequisite: Casio A168WA PDP opens'
+- tapOn:
+    point: '20%,60%'
+    repeat: 2
+    delay: 50
+    label: Tap the favorite heart twice quickly
+- extendedWaitUntil:
+    visible: '^(?s)تم الإضافة الى المفضلة.*$'
+    timeout: 10000
+- assertVisible:
+    text: '^(?s)تم الإضافة الى المفضلة.*$'
+    label: Favoriting shows the added-to-favorites confirmation
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- assertVisible:
+    text: '^(?s)كاسيو\s+كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل\s+2,600 ج\.م$'
+    label: Favorites shows the Casio card
+- assertNotVisible:
+    text: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+    index: 1
+    label: Favorites shows no duplicate Casio card
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+    label: The favorite opens the same product
+# Cleanup: unfavorite the product.
+- tapOn:
+    point: '20%,60%'
+    label: Remove the favorite (heart)
+- pressKey: back
+- runFlow:
+    when:
+      notVisible: '^مفضلتي$'
+    commands:
+      - runFlow: ../../reusable/start-at-home.yaml
+      - tapOn:
+          text: '^حسابـي$'
+          height: 116
+          tolerance: 12
+      - tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^لا توجد منتجات مفضلة$'
+    label: Cleanup returns Products favorites to empty
+- runFlow: ../../reusable/start-at-home.yaml

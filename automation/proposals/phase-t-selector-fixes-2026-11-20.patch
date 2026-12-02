@@ -1,0 +1,105 @@
+--- a/maestro/flows/home/MOJ-TC-042.yaml
++++ b/maestro/flows/home/MOJ-TC-042.yaml
+@@ -19,21 +19,21 @@
+     label: Shahid products section is readable
+ - scrollUntilVisible:
+     element:
+-      text: '^التصنيفات$'
++      text: '^التصنيفات\s+عرض الكل$'
+     centerElement: true
+     timeout: 12000
+     optional: true
+ - assertVisible:
+-    text: '^التصنيفات$'
++    text: '^التصنيفات\s+عرض الكل$'
+     label: Categories section is readable
+ - scrollUntilVisible:
+     element:
+-      text: '^العلامات التجارية المميزة$'
++      text: '^العلامات التجارية المميزة\s+عرض الكل$'
+     centerElement: true
+     timeout: 12000
+     optional: true
+ - assertVisible:
+-    text: '^العلامات التجارية المميزة$'
++    text: '^العلامات التجارية المميزة\s+عرض الكل$'
+     label: Featured brands section is readable
+ - scrollUntilVisible:
+     element:
+@@ -46,12 +46,12 @@
+     label: Adele campaign section is readable
+ - scrollUntilVisible:
+     element:
+-      text: '^تسوق عالم العطور$'
++      text: '^تسوق\s+عالم العطور$'
+     centerElement: true
+     timeout: 12000
+     optional: true
+ - assertVisible:
+-    text: '^تسوق عالم العطور$'
++    text: '^تسوق\s+عالم العطور$'
+     label: Perfume section is readable
+ - scrollUntilVisible:
+     element:
+@@ -64,12 +64,12 @@
+     label: Bimbo campaign section is readable
+ - scrollUntilVisible:
+     element:
+-      text: '^اكتشف الاطلالات الساحرة$'
++      text: '^اكتشف الاطلالات الساحرة\s+عرض الكل$'
+     centerElement: true
+     timeout: 12000
+     optional: true
+ - assertVisible:
+-    text: '^اكتشف الاطلالات الساحرة$'
++    text: '^اكتشف الاطلالات الساحرة\s+عرض الكل$'
+     label: Looks section is readable
+ - assertVisible:
+     text: '^الرئيسية$'
+--- a/maestro/flows/catalog/MOJ-TC-111.yaml
++++ b/maestro/flows/catalog/MOJ-TC-111.yaml
+@@ -6,13 +6,13 @@
+ ---
+ - runFlow: ../../reusable/open-nike-brand-profile.yaml
+ - assertVisible:
+-    text: '^مجموعات نايكي$'
++    text: '^مجموعات\s+نايكي$'
+     label: Nike profile displays its collection section
+ - assertVisible:
+     text: '^جميع المنتجات$'
+     label: Nike profile exposes its all-products section
+ - assertVisible:
+-    text: '^14 منتجات$'
++    text: '^14 منتج$'
+     label: Nike profile retains its recorded product count
+ - scrollUntilVisible:
+     element:
+@@ -23,7 +23,7 @@
+     point: '76%,38%'
+     label: Open the visible Nike collection card verified on Samsung
+ - assertVisible:
+-    text: '^مختارات نايكي$'
++    text: '^مختارات نايكي(?:\s+مختارات نايكي)?$'
+     label: Nike collection opens with its selected identity
+ - assertVisible:
+     text: '^(?s)نايكي\s+.*$'
+@@ -38,7 +38,7 @@
+     centerElement: true
+     timeout: 12000
+ - assertVisible:
+-    text: '^14 منتجات$'
++    text: '^14 منتج$'
+     label: Inline all-products listing retains the brand product count
+ - assertVisible:
+     text: '^(?s)نايكي\s+.*$'
+--- a/maestro/flows/catalog/MOJ-TC-117.yaml
++++ b/maestro/flows/catalog/MOJ-TC-117.yaml
+@@ -6,7 +6,7 @@
+ ---
+ - runFlow: ../../reusable/open-casio-brand-profile.yaml
+ - assertVisible:
+-    text: '^مجموعات كاسيو$'
++    text: '^مجموعات\s+كاسيو$'
+     label: Casio profile displays its collection section
+ - assertVisible:
+     text: '^مختارات كاسيو$'

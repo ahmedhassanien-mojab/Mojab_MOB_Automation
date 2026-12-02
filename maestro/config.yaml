@@ -1,0 +1,2 @@
+flows:
+  - 'flows/*/MOJ-TC-*.yaml'

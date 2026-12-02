@@ -1,0 +1,52 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-036
+tags: [pilot, personalization, registration-required]
+properties:
+  testCaseId: MOJ-TC-036
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a fresh dedicated registration paused at the celebrity step (2 of 2); selectors from manual E260, E337, E4226'
+---
+# Manual expected result: the optional follow step can be skipped.
+# Manual run: fresh onboarding completed with no celebrity follows; the account then showed no
+# followed celebrities (E4226; the same Account card as E337).
+# Prerequisite: a fresh dedicated QA registration is open at the celebrity step (2 of 2) with no
+# celebrity selected, for example right after MOJ-TC-031. Nothing is followed.
+- assertVisible:
+    text: '^2/2$'
+    label: 'Prerequisite: personalization celebrity step (2 of 2) is open'
+- assertVisible:
+    text: '^من هم المفضلين لك؟$'
+    label: 'Prerequisite: celebrity follow step is shown'
+# Step 2: Skip.
+- tapOn: '^تخطي$'
+# Dismiss UI48 post-onboarding notification invite ("ليس الآن") if shown without enabling OS permissions.
+- extendedWaitUntil:
+    visible: '^ليس الآن$|^الرئيسية$'
+    timeout: 20000
+- runFlow:
+    when:
+      visible: '^ليس الآن$'
+    commands:
+      - tapOn: '^ليس الآن$'
+# Step 3: Home opens.
+- extendedWaitUntil:
+    visible:
+      text: '^الرئيسية$'
+      height: 159
+      tolerance: 48
+    timeout: 20000
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 159
+    tolerance: 48
+    label: Skipping the follow step reaches Home
+- assertNotVisible:
+    text: '^من هم المفضلين لك؟$'
+    label: The follow step is closed
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)المفضلين\s+لا يوجد مشاهير مفضلون$'
+    label: Account shows no followed celebrities
+- runFlow: ../../reusable/start-at-home.yaml

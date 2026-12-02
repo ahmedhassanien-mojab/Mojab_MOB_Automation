@@ -1,0 +1,123 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-283
+tags: [draft, multi-country]
+properties:
+  testCaseId: MOJ-TC-283
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E2330, E2331, E2320, E2323, E2347, E2348, E2339, E2342, E2896, E2897, E2900, E2905, E2989, E2990, E2992'
+onFlowComplete:
+  # Always return the app to Egypt (guest "البلد" or account "البلد⏎<country>" row).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - scrollUntilVisible:
+      element:
+        text: '^(?s)البلد(?:\s+.*)?$'
+      direction: DOWN
+      timeout: 15000
+  - tapOn: '^(?s)البلد(?:\s+.*)?$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Symbols, decimal precision, grouping and rounding follow approved currency configuration consistently.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'Casio'
+- pressKey: ENTER
+- extendedWaitUntil:
+    visible: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*2,600 ج\.م$'
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)كاسيو\s+كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل\s+2,600 ج\.م$'
+    label: 'Egypt listing shows 2,600 EGP with grouping'
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^2,600 ج\.م$'
+    label: 'Egypt PDP shows 2,600 EGP'
+- tapOn: '^(?s)أضف إلى السلة\s+2,600 ج\.م$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)1\s+كاسيو\s+كاسيو A168WA.*2,600 ج\.م.*$'
+    label: 'Egypt cart line shows 2,600 EGP'
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: guest Account'
+- tapOn: '^البلد$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- extendedWaitUntil:
+    notVisible: '^اختر الدولة الخاصة بك$'
+    timeout: 15000
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- eraseText: 20
+- inputText: 'Casio'
+- pressKey: ENTER
+- extendedWaitUntil:
+    visible: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*190 .*$'
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)كاسيو\s+كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل\s+190 (?:\s.*)?$'
+    label: Saudi listing shows 190 with the riyal glyph
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^190 (?:\s.*)?$'
+    label: Saudi PDP shows 190 with the riyal glyph
+- tapOn: '^(?s)أضف إلى السلة\s+190 (?:\s.*)?$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)1\s+كاسيو\s+كاسيو A168WA.*190 .*$'
+    label: Saudi cart line shows 190 with the riyal glyph
+- assertNotVisible:
+    text: '^(?s).*ج\.م.*$'
+    label: No Egyptian-pound label remains in the Saudi cart
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- runFlow: ../../reusable/start-at-home.yaml

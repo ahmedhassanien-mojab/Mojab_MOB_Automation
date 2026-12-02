@@ -1,0 +1,101 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-284
+tags: [draft, multi-country, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-284
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E2896, E2900, E2905, E2989, E2992, E2323, E2342'
+onFlowComplete:
+  # Always return the app to Egypt (guest "البلد" or account "البلد⏎<country>" row).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - scrollUntilVisible:
+      element:
+        text: '^(?s)البلد(?:\s+.*)?$'
+      direction: DOWN
+      timeout: 15000
+  - tapOn: '^(?s)البلد(?:\s+.*)?$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Country-specific calculations use approved rules; no invented exchange rate or tax rule.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'تيشيرت جرافيك ولادي'
+- pressKey: ENTER
+- tapOn: '^(?s)إتش آند إم\s+تيشيرت جرافيك ولادي - فضي - XS\s+374 ج\.م$'
+- tapOn: '^(?s)أضف إلى السلة\s+374 ج\.م$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+    text: '^426\.36 ج\.م$'
+    label: 'Egypt cart total is 426.36 EGP (374 plus 14% VAT)'
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: guest Account'
+- tapOn: '^البلد$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'تيشيرت جرافيك ولادي'
+- pressKey: ENTER
+- tapOn: '^(?s)إتش آند إم\s+تيشيرت جرافيك ولادي - فضي - XS\s+53 $'
+- tapOn: '^(?s)أضف إلى السلة\s+53 $'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^60\.95 $'
+    label: 'Saudi cart total is 60.95 SAR (53 plus 15% VAT)'
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: read the checkout invoice totals 426.36 EGP and 60.95 SAR in a signed-in checkout (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

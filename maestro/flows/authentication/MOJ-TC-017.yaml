@@ -1,0 +1,57 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-017
+tags: [pilot, authentication, registration-required]
+properties:
+  testCaseId: MOJ-TC-017
+  draftStatus: 'Draft 2026-11-25 - completed using runtime QA_PHONE_NATIONAL; selectors from manual evidence E1206, E1207'
+---
+# Manual expected result: Correct phone and challenge context remain coherent; no unintended login or duplicate request.
+- runFlow:
+    when:
+      visible: '^تسجيل دخول$'
+      notVisible: '^متابعة كزائر$'
+    commands:
+      - tapOn: '^تسجيل دخول$'
+      - extendedWaitUntil:
+          visible: '^متابعة عبر الجوال$'
+          timeout: 10000
+- runFlow: ../../reusable/open-egypt-phone-form.yaml
+- assertVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Phone entry form opens from the signed-out entry
+- assertVisible:
+    text: '^\+20$'
+    label: Egypt dial code is preselected
+- tapOn:
+    point: '63%,39%'
+    label: Focus the Egypt phone field
+- eraseText
+- inputText: ${QA_PHONE_NATIONAL}
+- hideKeyboard
+- tapOn: '^متابعة$'
+- extendedWaitUntil:
+    visible: '^ادخل الكود$'
+    timeout: 20000
+- assertVisible:
+    text: '^ادخل الكود$'
+    label: OTP verification screen opens before backgrounding
+- assertVisible:
+    text: '^إرسال الرمز مرة أخرى: \d{2}:\d{2}$'
+    label: Resend countdown timer is visible before backgrounding
+- pressKey: home
+- launchApp:
+    stopApp: false
+    clearState: false
+    permissions: {}
+- extendedWaitUntil:
+    visible: '^ادخل الكود$'
+    timeout: 15000
+- assertVisible:
+    text: '^ادخل الكود$'
+    label: Resuming from background keeps the OTP verification screen
+- assertVisible:
+    text: '^إرسال الرمز مرة أخرى: \d{2}:\d{2}$|^إرسال الرمز مرة أخرى$'
+    label: Resend challenge context remains coherent after resume
+- assertNotVisible:
+    text: '^أهلاً بك!$|^ابحث عن منتجات، مشاهير.*$'
+    label: Backgrounding does not grant an unintended login

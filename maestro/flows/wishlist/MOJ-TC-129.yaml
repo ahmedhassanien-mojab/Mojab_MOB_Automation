@@ -1,0 +1,46 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-129
+tags: [pilot, wishlist, account-required]
+properties:
+  testCaseId: MOJ-TC-129
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account with no product favorites; selectors from manual E337-E340'
+---
+# Manual expected result: an accurate empty state opens a usable catalog route.
+# Prerequisite (not available to the guest pilot): the device is signed in to the dedicated QA
+# account, which has no product favorites. The flow never signs in or out.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+# Steps 1-2: open the Products favorites tab (the default tab, E338) and inspect the empty copy.
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- assertVisible:
+    text: '^لا توجد منتجات مفضلة$'
+    label: Products favorites shows its empty-state title
+- assertVisible:
+    text: '^اضغط على القلب لأي منتج يعجبك واحفظه عندك$'
+    label: Empty Products copy explains how to save a favorite
+# Step 3: Shop products (E339 shows the populated All products catalog).
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: Shop products opens the All products catalog
+- assertVisible:
+    text: '^[0-9]+ منتج$'
+    label: Catalog shows its product count
+- assertVisible:
+    text: '^(?s)[^\n]+\n[^\n]+\n[0-9,]+ ج\.م$'
+    label: Catalog is populated with product cards
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

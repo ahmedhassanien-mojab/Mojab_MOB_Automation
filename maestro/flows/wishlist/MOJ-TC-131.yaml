@@ -1,0 +1,47 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-131
+tags: [pilot, wishlist, account-required]
+properties:
+  testCaseId: MOJ-TC-131
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account with no followed brands; selectors from manual E383-E386'
+---
+# Manual expected result: the empty state and its destination match brand discovery.
+# Prerequisite: the device is signed in to the dedicated QA account, which follows no brands.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+# Step 1: the Brands favorites tab (E383).
+- tapOn: '^ماركات تجارية$'
+- assertVisible:
+    text: '^لا يوجد ماركات مفضلة$'
+    label: Brands favorites shows its empty-state title
+- assertVisible:
+    text: '^اضغط على القلب لأي ماركة مفضلة لك لمتابعة اجدد المنتجات الخاصة بها$'
+    label: Empty Brands copy explains how to follow a brand
+# Step 2: Browse brands opens Categories with the Brands segment (E385; the same merged label the
+# pilot uses for the active Categories segment).
+- tapOn: '^تصفح الماركات التجارية$'
+- assertVisible:
+    text: '^الفئات\s+علامات تجارية$'
+    label: Browse brands opens Categories with Brands selected
+- assertVisible:
+    text: '^الفئات$'
+    height: 201
+    tolerance: 12
+    label: The main Categories tab is the active destination
+- assertVisible:
+    text: '^نايكي$'
+    label: The brand grid is populated
+- runFlow: ../../reusable/start-at-home.yaml

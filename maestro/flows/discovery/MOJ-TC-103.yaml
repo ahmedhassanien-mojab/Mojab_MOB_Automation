@@ -1,0 +1,36 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-103
+tags: [pilot, discovery, search]
+properties:
+  testCaseId: MOJ-TC-103
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^المشاهير$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^جميع المشاهير$'
+    label: Celebrity directory opens for a guest
+- tapOn:
+    point: '9%,8%'
+    label: Open the directory search control verified on Samsung
+- tapOn:
+    point: '40%,8%'
+    label: Focus the directory search field verified on Samsung
+- inputText: 'جو'
+- assertVisible:
+    focused: true
+    label: Arabic directory prefix is entered
+# The directory result row is visible in the Samsung screenshot but omitted from its accessibility tree.
+- tapOn:
+    point: '82%,18%'
+    label: Open the visible Joe Rogan directory suggestion
+- assertVisible:
+    text: '^(?s)جو روجان\s+مقدم بودكاست ومعلق UFC.*$'
+    label: Selected celebrity profile shows the matching name and description
+- assertScreenshot:
+    path: ../../fixtures/discovery/joe-rogan-profile.png
+    thresholdPercentage: 95
+    label: Selected celebrity profile portrait matches the directory entry
+- runFlow: ../../reusable/start-at-home.yaml

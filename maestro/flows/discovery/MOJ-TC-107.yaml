@@ -1,0 +1,50 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-107
+tags: [pilot, discovery, looks]
+properties:
+  testCaseId: MOJ-TC-107
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^المشاهير$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^أديل$'
+    label: 'Prerequisite: Adele is published in the celebrity directory'
+- tapOn: '^أديل$'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: 'Prerequisite: Adele profile opened in the guest session'
+- tapOn: '^\s*(?:ا|إ)طلالات\s*$'
+- swipe:
+    direction: UP
+- tapOn:
+    point: '50%,62%'
+    label: Open the visible Adele look card on the Samsung viewport
+- assertVisible:
+    text: '^ليلة الحفل$'
+    label: 'Prerequisite: recorded Night Show work is published in Development'
+- assertVisible:
+    text: '^ليلة الحفل$'
+    label: Adele Looks includes the recorded Night Show work
+- assertVisible:
+    text: '^أديل$'
+    label: Night Show detail identifies Adele
+- assertVisible:
+    text: '^ليلة الحفل$'
+    label: Night Show detail shows the selected work identity
+- assertVisible:
+    text: '^6 منتج$'
+    label: Night Show detail displays its recorded six products
+- assertVisible:
+    text: '^منتجات هذه الاطلالة$'
+    label: Night Show product list is displayed
+- assertVisible:
+    text: '^(?s)(?:ا|أ)ضف المنتجات للسلة.*$'
+    label: Add-all action is visible and remains untouched
+- pressKey: back
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: Back restores Adele profile context
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,48 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-059
+tags: [draft, catalog]
+properties:
+  testCaseId: MOJ-TC-059
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E2215, E2216, E2217, E2220, E2222, E2223'
+---
+# Manual expected result: Current price is clear; original price and discount are meaningful and agree with fixture rules.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'LCW-KTSH-001'
+- pressKey: ENTER
+- assertVisible:
+    text: '^1 نتيجة$'
+    label: 'Prerequisite: discount fixture search returns one result'
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+تيشيرت قطن أطفال - أبيض - S\s+360 ج\.م\s+400 ج\.م\s+10%$'
+    label: 'Discount card shows current 360, original 400 and 10%'
+- tapOn: '^(?s)إل سي وايكيكي\s+تيشيرت قطن أطفال - أبيض - S.*$'
+- assertVisible:
+    text: '^360 ج\.م$'
+    label: Discount PDP shows the current price 360 EGP
+- assertVisible:
+    text: '^400 ج\.م$'
+    label: Discount PDP shows the original price 400 EGP
+- assertVisible:
+    text: '^10 %$'
+    label: 'Discount PDP shows the 10% badge'
+- assertVisible:
+    text: '^(?s)أضف إلى السلة\s+360 ج\.م$'
+    label: Discount PDP add CTA uses the current price
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'Casio'
+- pressKey: ENTER
+- assertVisible:
+    text: '^(?s)كاسيو\s+كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل\s+2,600 ج\.م$'
+    label: 'Full-price Casio card shows 2,600 EGP with no original price or badge'
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^2,600 ج\.م$'
+    label: 'Full-price PDP shows 2,600 EGP'
+- assertNotVisible:
+    text: '^[0-9]+ %$'
+    label: Full-price PDP shows no discount badge
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,74 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-133
+tags: [draft, wishlist, account-required, network-change]
+properties:
+  testCaseId: MOJ-TC-133
+  draftStatus: 'Draft R11 2026-11-21 - not executed; APPROVAL REQUIRED (temporarily enables airplane mode); needs a signed-in dedicated QA account with no product favorites; selectors from manual E1616-E1626'
+onFlowComplete:
+  # Always restore connectivity, including after a failed step.
+  - setAirplaneMode: disabled
+---
+# Manual expected result: a failed update is not falsely presented as persisted; the final heart and
+# list state reconcile.
+# Manual run: offline, the favorite tap showed "خطأ في الشبكة، يرجى التحقق من الاتصال" (E1618); after
+# reconnecting the heart stayed outlined and Favorites > Products was empty (E1621, E1626).
+# Deviation (disclosed): the manual product was Casio A168WA; this draft uses the grey XS hoodie,
+# whose unlabelled heart already has a verified visual fixture (fixtures/wishlist/empty-heart.png,
+# used by pilot MOJ-TC-124). The expected behaviour does not depend on the product.
+# Airplane mode replaces the manual Wi-Fi/data toggles and is always disabled again on completion.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^لا توجد منتجات مفضلة$'
+    label: 'Prerequisite: no product favorites before the test'
+- pressKey: back
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- assertScreenshot:
+    path: ../../fixtures/wishlist/empty-heart.png
+    cropOn:
+      width: 90
+      height: 89
+      tolerance: 2
+      leftOf: '^إل سي وايكيكي$'
+    thresholdPercentage: 98
+    label: 'Prerequisite: product heart is visibly unfilled'
+# Steps 1-3: disconnect, toggle the favorite and inspect the feedback.
+- setAirplaneMode: enabled
+- tapOn:
+    width: 90
+    height: 89
+    tolerance: 2
+    leftOf: '^إل سي وايكيكي$'
+- assertVisible:
+    text: '^خطأ في الشبكة، يرجى التحقق من الاتصال$'
+    label: Offline favorite attempt shows a network error
+# Steps 4-5: reconnect and reload the product.
+- setAirplaneMode: disabled
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- assertScreenshot:
+    path: ../../fixtures/wishlist/empty-heart.png
+    cropOn:
+      width: 90
+      height: 89
+      tolerance: 2
+      leftOf: '^إل سي وايكيكي$'
+    thresholdPercentage: 98
+    label: After reconnecting the product heart is still unfilled
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^لا توجد منتجات مفضلة$'
+    label: The failed toggle did not persist a product favorite
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

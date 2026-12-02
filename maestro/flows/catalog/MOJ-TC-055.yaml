@@ -1,0 +1,53 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-055
+tags: [pilot, catalog]
+properties:
+  testCaseId: MOJ-TC-055
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^الفئات$'
+    height: 116
+    tolerance: 12
+- runFlow:
+    when:
+      visible: '^رجال$'
+    commands:
+      - tapOn: '^رجال$'
+- assertVisible:
+    text: '^ملابس$'
+    label: 'Prerequisite: clothing category is available'
+- runFlow:
+    when:
+      visible: '^فساتين$'
+    commands:
+      - tapOn: '^ملابس$'
+- tapOn: '^ملابس$'
+- assertVisible:
+    text: '^فساتين$'
+    label: Clothing expansion shows Dresses
+- assertVisible:
+    text: '^قمصان$'
+    label: Clothing expansion shows Shirts
+- tapOn: '^فساتين$'
+- assertNotVisible:
+    text: '^الفئات\s+رجال$'
+    label: Dresses opens a separate listing
+- assertVisible:
+    text: '^فساتين$'
+    label: Listing is for Dresses
+- pressKey: back
+- assertVisible:
+    text: '^الفئات\s+رجال$'
+    label: Back returns to Men categories
+- assertVisible:
+    text: '^فساتين$'
+    label: Clothing stays expanded on return
+- tapOn: '^ملابس$'
+- assertNotVisible:
+    text: '^فساتين$'
+    label: Closing Clothing hides Dresses
+- assertNotVisible:
+    text: '^قمصان$'
+    label: Closing Clothing hides Shirts
+- runFlow: ../../reusable/start-at-home.yaml

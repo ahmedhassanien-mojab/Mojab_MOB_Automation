@@ -1,0 +1,79 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-090
+tags: [draft, catalog]
+properties:
+  testCaseId: MOJ-TC-090
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E3578, E3580, E3585, E3604, E3610'
+onFlowComplete:
+  # Always return the app to Egypt (pilot MOJ-TC-280 hook; harmless if already Egypt).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - tapOn: '^البلد$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Product can be added without irrelevant selector requirements.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: guest Account'
+- tapOn: '^البلد$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused'
+- inputText: 'QA-MOJ-TC090-1112'
+- tapOn: '^(?s)إكسسوار اختبار بنسخة واحدة\s+في قسم ال إكسسوارات$'
+- assertVisible:
+    text: '^إكسسوار اختبار بنسخة واحدة$'
+    label: 'Prerequisite: single-SKU QA accessory PDP opens'
+- assertNotVisible:
+    text: '^اللون:.*$'
+    label: PDP shows no colour selector
+- assertNotVisible:
+    text: '^المقاس:.*$'
+    label: PDP shows no size selector
+- assertVisible:
+    text: '^(?s)أضف إلى السلة\s+10 .*$'
+    label: Add CTA is available at 10 SAR without a selection
+- tapOn: '^(?s)أضف إلى السلة\s+10 .*$'
+- assertVisible:
+    text: '^تم الإضافة الى السلة$'
+    label: Adding once confirms the addition
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)1\s+أوناس\s+إكسسوار اختبار بنسخة واحدة\s+10 .*$'
+    label: Cart has one matching unit at 10 SAR
+- tapOn:
+    point: '71%,37%'
+    label: Delete the QA cart line on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

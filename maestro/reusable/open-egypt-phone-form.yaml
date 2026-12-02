@@ -1,0 +1,12 @@
+appId: com.mojab.mojab_app
+---
+- assertVisible:
+    text: '^متابعة كزائر$'
+    label: 'Prerequisite: signed-out entry'
+- tapOn: '^متابعة عبر الجوال$'
+- assertVisible:
+    text: '^ادخل رقم الجوال$'
+    label: 'Prerequisite: phone form is open'
+- assertVisible:
+    text: '^\+20$'
+    label: 'Prerequisite: Egypt phone form'

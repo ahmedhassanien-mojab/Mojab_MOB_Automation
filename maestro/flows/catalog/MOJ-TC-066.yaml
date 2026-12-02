@@ -1,0 +1,26 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-066
+tags: [pilot, catalog, search]
+properties:
+  testCaseId: MOJ-TC-066
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'QA-NOV03-NOMATCH'
+- assertVisible:
+    text: '^لا توجد نتائج لـ QA-NOV03-NOMATCH$'
+    label: The exact nonexistent query is shown in the no-results message
+- assertVisible:
+    text: '^برجاء التأكد من كلمة البحث و المحاولة مره اخرى$'
+    label: Search empty state displays correction guidance
+- eraseText: 16
+- inputText: 'هودي'
+- pressKey: ENTER
+- assertVisible:
+    text: '^10 نتيجة$'
+    label: Known indexed hoodie query recovers its recorded results
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: Search recovery shows the recorded hoodie identity
+- runFlow: ../../reusable/start-at-home.yaml

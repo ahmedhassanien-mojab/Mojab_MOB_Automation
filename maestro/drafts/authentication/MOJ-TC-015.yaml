@@ -1,0 +1,28 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-015
+tags: [draft, authentication, registration-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-015
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E4149, E4150, E4153'
+---
+# Manual expected result: Expired challenge is rejected and a supported recovery route is offered.
+- runFlow:
+    when:
+      visible: '^تسجيل دخول$'
+      notVisible: '^متابعة كزائر$'
+    commands:
+      - tapOn: '^تسجيل دخول$'
+      - extendedWaitUntil:
+          visible: '^متابعة عبر الجوال$'
+          timeout: 10000
+- runFlow: ../../reusable/open-egypt-phone-form.yaml
+- assertVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Phone entry form opens from the signed-out entry
+- assertVisible:
+    text: '^\+20$'
+    label: Egypt dial code is preselected
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: a person obtains the expired challenge and enters the static code; then assert "انتهت صلاحية رمز التحقق." and "إرسال الرمز مرة أخرى" (E4153).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

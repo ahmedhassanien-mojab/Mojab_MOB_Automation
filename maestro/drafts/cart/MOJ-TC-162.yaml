@@ -1,0 +1,49 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-162
+tags: [draft, cart, account-required]
+properties:
+  testCaseId: MOJ-TC-162
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E725, E726, E727, E728, E729'
+---
+# Manual expected result: Selected delivery address is displayed and any recalculated charges are explained.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)توصيل الي: .+$'
+    label: 'Prerequisite: cart shows a delivery address'
+- copyTextFrom:
+    text: '^(?s)توصيل الي: .+$'
+- tapOn: '^(?s)توصيل الي: .+$'
+- assertVisible:
+    text: '^عنوان التوصيل$'
+    label: Delivery address selector opens from the cart
+- assertVisible:
+    text: '^(?s)عمل\s+.+$'
+    label: The saved Work address is offered
+- assertVisible:
+    text: '^المنزل$'
+    label: The saved Home address is offered
+- tapOn: '^(?s)عمل\s+.+$'
+- runFlow:
+    when:
+      visible: '^عنوان التوصيل$'
+    commands:
+      - pressKey: back
+- assertVisible:
+    text: '^${maestro.copiedText}$'
+    label: Cart shows the same selected delivery address
+- assertVisible:
+    text: '^متابعة للدفع$'
+    label: Cart remains ready to continue
+- runFlow: ../../reusable/start-at-home.yaml

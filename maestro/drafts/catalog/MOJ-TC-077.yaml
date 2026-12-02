@@ -1,0 +1,23 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-077
+tags: [draft, catalog, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-077
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E1709, E1710, E1711, E1712, E1714'
+---
+# Manual expected result: Preset label and applied numerical range agree; results obey the configured range.
+- runFlow: ../../reusable/start-at-home.yaml
+- runFlow: ../../reusable/open-casio-brand-profile.yaml
+- assertVisible:
+    text: '^(?s)الترتيب$'
+    label: Casio listing offers the sort chip
+- assertVisible:
+    text: '^التصنيفات$'
+    label: Casio listing offers the categories chip
+- assertVisible:
+    text: '^ماركات$'
+    label: Casio listing offers the brands chip
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: open the price presets (no UI36 control found) and apply 2,538-3,626 EGP.
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

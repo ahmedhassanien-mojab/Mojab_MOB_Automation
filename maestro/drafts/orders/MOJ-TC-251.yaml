@@ -1,0 +1,56 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-251
+tags: [draft, orders, account-required, fixture-required]
+properties:
+  testCaseId: MOJ-TC-251
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account with no returns and one delivered return-eligible order; selectors from manual E3185, E3186, E3173, E3177'
+---
+# Manual expected result: the empty state is accurate and the entry offers only authorized eligible
+# purchases.
+# Prerequisite fixture: the signed-in dedicated QA account has no return requests and at least one
+# delivered, return-eligible sandbox order. No return is submitted: the draft is ended.
+# The purchased item's name and price are fixture data and are not asserted.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+# Steps 1-2: open Returns and inspect the empty state (E3185).
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^لا يوجد مرتجعات$'
+    label: Return history shows its empty-state title
+- assertVisible:
+    text: '^في حالة لديك مشكلة في منتج، يمكنك طلب مرتجع من هنا او من تفاصيل الطلب$'
+    label: Empty copy explains where returns are requested
+- assertVisible:
+    text: '^طلب استرجاع جديد$'
+    label: Empty history offers a new return request
+# Step 3: the entry lists the eligible purchased item (E3186).
+- tapOn: '^طلب استرجاع جديد$'
+- assertVisible:
+    text: '^اختر المنتج الذي تريد ارجاعه؟$'
+    label: New return request opens purchased-item selection
+- assertVisible:
+    text: '^ارجاع هذا المنتج$'
+    label: An eligible purchased item can be selected
+# End the draft without submitting (E3173 warning, if shown).
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^انهاء طلب الارجاع؟$'
+    commands:
+      - tapOn: '^انهاء$'
+- runFlow:
+    when:
+      visible: '^اختر المنتج الذي تريد ارجاعه؟$'
+    commands:
+      - pressKey: back
+- assertVisible:
+    text: '^لا يوجد مرتجعات$'
+    label: Leaving the request keeps return history empty
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

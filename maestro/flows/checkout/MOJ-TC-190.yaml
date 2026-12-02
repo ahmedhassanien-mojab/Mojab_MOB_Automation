@@ -1,0 +1,83 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-190
+tags: [pilot, checkout, account-required]
+properties:
+  testCaseId: MOJ-TC-190
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1410, E1411, E1412, E1413, E1414, E1415'
+onFlowComplete:
+  # Always restore connectivity (pilot MOJ-TC-049 pattern).
+  - setAirplaneMode: disabled
+---
+# Manual expected result: No unverified discount is falsely confirmed; current persisted summary is recovered.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty account cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused'
+- inputText: 'Nike'
+- tapOn: '^(?s)هودي رياضي - رمادي - M\s+في قسم ال ملابس رياضية$'
+- assertVisible:
+    text: '^هودي رياضي - رمادي - M$'
+    label: 'Prerequisite: Nike hoodie M opens'
+- tapOn: '^(?s)أضف إلى السلة\s+2,300 ج\.م$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- setAirplaneMode: enabled
+- tapOn:
+    point: '60%,54%'
+    label: Focus the cart coupon field (E2623 Apply row)
+- inputText: 'QA-R14-OFFLINE'
+- hideKeyboard
+- tapOn: '^تطبيق$'
+- assertVisible:
+    text: '^خطأ في الشبكة، يرجى التحقق من الاتصال$'
+    label: Offline coupon apply shows a network error
+- assertNotVisible:
+    text: '^تم تطبيق كود الخصم بنجاح$'
+    label: No discount is confirmed offline
+- setAirplaneMode: disabled
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+هودي رياضي\s+رمادي، M\s+2,300 ج\.م.*$'
+    label: After reconnecting the cart line is unchanged
+- assertNotVisible:
+    text: '^QA-R14-OFFLINE$'
+    label: The unsaved offline code is cleared
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

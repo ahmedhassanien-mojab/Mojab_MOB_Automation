@@ -1,0 +1,27 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-030
+tags: [draft, personalization, registration-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-030
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E249, E251, E253, E255, E256'
+---
+# Manual expected result: Selected styling follows each action and only intended choices are retained.
+# Manual run: selected Cinema and Sports, deselected Cinema, Continue opened the celebrity step, Back showed only Sports.
+- assertVisible:
+    text: '^(?s)2/1\s+ما هي اهتماماتك؟.*$'
+    label: 'Prerequisite: registration is at the interests step'
+- tapOn: '^سينما و مسرح$'
+- tapOn: '^رياضة$'
+- tapOn: '^سينما و مسرح$'
+- tapOn: '^متابعة$'
+- assertVisible:
+    text: '^من هم المفضلين لك؟$'
+    label: Continue opens the celebrity step
+- pressKey: back
+- assertVisible:
+    text: '^(?s)2/1\s+ما هي اهتماماتك؟.*$'
+    label: Back returns to the interests step
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: assert that only "رياضة" is selected; selection state is not exposed (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

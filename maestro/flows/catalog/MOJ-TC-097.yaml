@@ -1,0 +1,30 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-097
+tags: [pilot, catalog, share]
+properties:
+  testCaseId: MOJ-TC-097
+---
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- tapOn:
+    point: '9%,60%'
+    label: Open the visible share control on the current product detail
+- assertVisible:
+    text: '^شارك المنتج$'
+    label: Product share sheet opens
+- assertVisible:
+    text: '^هودي كاجوال ولادي$'
+    label: Share preview identifies the current hoodie
+- assertVisible:
+    text: '^748 ج\.م$'
+    label: Share preview retains the current product price
+- assertVisible:
+    text: '^نسخ الرابط$'
+    label: Copy-link option is visible and remains untouched
+- pressKey: back
+- assertVisible:
+    text: '^هودي كاجوال ولادي - رمادي - XS - قطن$'
+    label: Cancelling share returns to the same product detail
+- assertVisible:
+    text: '^748 ج\.م$'
+    label: Product price remains unchanged after cancelling share
+- runFlow: ../../reusable/start-at-home.yaml

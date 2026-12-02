@@ -1,0 +1,84 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-152
+tags: [pilot, cart, cart-mutation]
+properties:
+  testCaseId: MOJ-TC-152
+---
+# Promoted from maestro/drafts/cart/MOJ-TC-152.yaml on 2026-11-21 after two isolated draft passes (revision a91fa2f5) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: adds one guest cart line and removes it; the removal is the behaviour under test (cart mutation).
+# Manual expected result: the empty state is shown without a stale summary, badge or enabled payment
+# action.
+# The only line is a QA-added grey XS hoodie; the delete control at quantity 1 is unlabelled and
+# E181 places it at [711,814][834,937] on the Samsung.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- tapOn: '^(?s)أضف إلى السلة\s+748 ج\.م$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة\s+.+$'
+    label: 'Prerequisite: one hoodie is added'
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 4
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+.*$'
+    label: 'Prerequisite: the cart holds only the dedicated hoodie line'
+- assertVisible:
+    text: '^(?s)1\s+السلة$'
+    label: 'Prerequisite: cart badge shows one item'
+# Steps 1-2: remove the line and inspect the empty state (E182).
+- tapOn:
+    point: '71%,37%'
+    label: Delete the only cart line on the Samsung viewport
+# UI36 asks to confirm a line removal (reported by the user after the 2026-11-21 MOJ-TC-148 run:
+# the delete tap opened a popup whose confirm button reads "حذف").
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Removing the last line shows the empty cart
+- assertNotVisible:
+    text: '^(?s)ملخص الفاتورة.*$'
+    label: No stale invoice summary remains
+- assertNotVisible:
+    text: '^متابعة للدفع$'
+    label: No payment action remains
+- assertNotVisible:
+    text: '^(?s)[0-9]+\s+السلة$'
+    label: The cart badge disappears
+# Step 3: leave via Home and reopen Cart (E183/E184).
+- tapOn:
+    text: '^الرئيسية$'
+    height: 116
+    tolerance: 12
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Reopening Cart keeps it empty
+- runFlow: ../../reusable/start-at-home.yaml

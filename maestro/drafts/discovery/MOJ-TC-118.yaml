@@ -1,0 +1,35 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-118
+tags: [draft, discovery, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-118
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E2597, E2598, E2599, E2600, E2601, E2602, E2603'
+---
+# Manual expected result: Complete caption is readable without obscuring product actions or losing context.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused'
+- inputText: 'هاني'
+- tapOn: '^(?s)هاني شنوده\s+مشهور$'
+- assertVisible:
+    text: '^(?s)هاني شنوده\s+.*'
+    label: 'Prerequisite: Hany Shenouda profile is published'
+- tapOn: '^\s*اطلالات$'
+- assertVisible:
+    text: '^QA اختبار وصف طويل$'
+    label: 'Prerequisite: QA long-description look fixture is published'
+- tapOn: '^QA اختبار وصف طويل$'
+- tapOn: '^QA بداية الوصف.*$'
+- assertVisible:
+    text: '^(?s)اضف المنتجات للسلة\s+.*$'
+    label: Add all stays accessible with the description expanded
+- assertVisible:
+    text: '^منتجات هذه الاطلالة$'
+    label: Look products section stays visible
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: assert expanded/collapsed caption states; not observable (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

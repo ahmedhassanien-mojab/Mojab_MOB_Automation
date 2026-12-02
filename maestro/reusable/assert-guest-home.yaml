@@ -1,0 +1,19 @@
+appId: com.mojab.mojab_app
+---
+- runFlow: fresh-guest-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account confirms a signed-out guest session'
+- tapOn:
+    text: '^الرئيسية$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: 'Prerequisite: guest Home is selected'

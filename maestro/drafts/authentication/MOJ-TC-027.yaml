@@ -1,0 +1,42 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-027
+tags: [draft, authentication, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-027
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E2503, E2514, E2515, E2516, E2517, E2518, E2521'
+---
+# Manual expected result: Selected location and confirmed address agree; unrelated account data is not changed.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^العناوين$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^العناوين$'
+- assertVisible:
+    text: '^اختر عنوان التوصيل الأساسي$'
+    label: 'Prerequisite: saved addresses open'
+- tapOn:
+    text: '^عرض$'
+    index: 0
+- assertVisible:
+    text: '^QA-NOV10-DEFAULT-TEMP-PUBLIC$'
+    label: 'Prerequisite: QA address details open'
+- assertVisible:
+    text: '^4323$'
+    label: QA address shows its building number before editing
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: grant location (OS), open "تعديل العنوان", pan the map, confirm and assert "تم تعديل العنوان بنجاح" and the details (E2514-E2518); restore permission.
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

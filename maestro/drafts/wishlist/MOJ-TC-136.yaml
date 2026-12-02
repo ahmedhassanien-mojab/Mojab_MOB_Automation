@@ -1,0 +1,90 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-136
+tags: [draft, wishlist, account-required]
+properties:
+  testCaseId: MOJ-TC-136
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E3317, E3318, E3319, E3326, E3358, E3359, E3360, E3366, E3377, E3382'
+---
+# Manual expected result: Approved limits and Unicode text are respected without corruption or clipping.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- tapOn: '^(?s)أنشئ مجموعة\s+إضافة مجموعة جديدة$'
+- tapOn:
+    point: '50%,81%'
+    label: Focus the group name field (E526 EditText bounds)
+- inputText: 'QA-R14-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab'
+- assertVisible:
+    text: '^(?s)ما اسم المجموعة.*50/50$'
+    label: Latin input stops at the 50-character limit
+- assertVisible:
+    text: '^QA-R14-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$'
+    label: The 51st Latin character is refused
+- hideKeyboard
+- tapOn: '^انشاء$'
+- assertVisible:
+    text: '^QA-R14-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$'
+    label: The 50-character Latin name is saved unchanged
+- pressKey: back
+- tapOn: '^(?s)أنشئ مجموعة\s+إضافة مجموعة جديدة$'
+- tapOn:
+    point: '50%,81%'
+    label: Focus the group name field (E526 EditText bounds)
+- inputText: 'تمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمب'
+- assertVisible:
+    text: '^(?s)ما اسم المجموعة.*50/50$'
+    label: Arabic input stops at the 50-character limit
+- assertVisible:
+    text: '^تمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتم$'
+    label: The 51st Arabic character is refused
+- hideKeyboard
+- tapOn: '^انشاء$'
+- assertVisible:
+    text: '^تمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتم$'
+    label: The 50-character Arabic name is saved and shown in full
+- pressKey: back
+# Cleanup: delete only the QA group created by this run.
+- tapOn: '^(?s)QA-R14-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\s+[0-9]+ منتج.*$'
+- tapOn:
+    point: '9%,8%'
+    label: Open the unlabelled group menu (E535; R11 draft MOJ-TC-144)
+- assertVisible:
+    text: '^اعادة تسمية$'
+    label: 'Prerequisite: group menu is open'
+- tapOn: '^حذف$'
+- extendedWaitUntil:
+    visible: '^حذف المجموعة؟$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertNotVisible:
+    text: '^(?s)QA-R14-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\s+[0-9]+ منتج.*$'
+    label: Cleanup removes the 50-character Latin QA group
+# Cleanup: delete only the QA group created by this run.
+- tapOn: '^(?s)تمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتم\s+[0-9]+ منتج.*$'
+- tapOn:
+    point: '9%,8%'
+    label: Open the unlabelled group menu (E535; R11 draft MOJ-TC-144)
+- assertVisible:
+    text: '^اعادة تسمية$'
+    label: 'Prerequisite: group menu is open'
+- tapOn: '^حذف$'
+- extendedWaitUntil:
+    visible: '^حذف المجموعة؟$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertNotVisible:
+    text: '^(?s)تمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتمتم\s+[0-9]+ منتج.*$'
+    label: Cleanup removes the 50-character Arabic QA group
+- runFlow: ../../reusable/start-at-home.yaml

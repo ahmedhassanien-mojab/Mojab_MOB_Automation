@@ -1,0 +1,27 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-046
+tags: [pilot, home, catalog]
+properties:
+  testCaseId: MOJ-TC-046
+---
+- runFlow: ../../reusable/fresh-guest-home.yaml
+- scrollUntilVisible:
+    element:
+      text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    centerElement: true
+    timeout: 12000
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: Bestseller product and price are shown
+- tapOn: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+- assertVisible:
+    text: '^هودي كاجوال ولادي - رمادي - XS - قطن$'
+    label: Matching bestseller opens its product detail
+- assertVisible:
+    text: '^748 ج\.م$'
+    label: Product detail shows the listed price
+- pressKey: back
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: Back returns to the same Home bestseller card
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,64 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-053
+tags: [pilot, home]
+properties:
+  testCaseId: MOJ-TC-053
+---
+# Promoted from maestro/drafts/home/MOJ-TC-053.yaml in Phase R6 (2026-11-20) after two isolated
+# draft passes (8/8) on UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Limitation: "Refresh progress clears" proves the indicator is not stuck after the pull; it does
+# not prove the indicator appeared (it is transient).
+# Manual expected result: refresh completes without duplicate sections, stuck progress
+# or mismatched navigation targets.
+# Deviation in test data only: the navigation-target check uses the Home bestseller hoodie that
+# MOJ-TC-046 verified on UI36, instead of the UI29 Charles & Keith sandal from the manual run.
+- runFlow: ../../reusable/fresh-guest-home.yaml
+- assertVisible:
+    text: '^(?s)مشاهير (?:أ|ا)كثر رواج[^\n]*\s+عرض الكل$'
+    label: 'Prerequisite: Home shows its trending section before refresh'
+# Step 2: pull down from the top of Home.
+- swipe:
+    direction: DOWN
+    duration: 600
+- extendedWaitUntil:
+    notVisible: '^إعادة تحميل$'
+    timeout: 15000
+- assertNotVisible:
+    text: '^إعادة تحميل$'
+    label: Refresh progress clears instead of remaining stuck
+- assertVisible:
+    text: '^(?s)مشاهير (?:أ|ا)كثر رواج[^\n]*\s+عرض الكل$'
+    label: Home sections render again after refresh
+- assertNotVisible:
+    text: '^(?s)مشاهير (?:أ|ا)كثر رواج[^\n]*\s+عرض الكل$'
+    index: 1
+    label: Refresh does not duplicate the trending section
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الأكثر مبيع(?:ًا|اً|ا)\s+عرض الكل$'
+    timeout: 12000
+- assertVisible:
+    text: '^(?s)الأكثر مبيع(?:ًا|اً|ا)\s+عرض الكل$'
+    label: Bestseller section is present after refresh
+- assertNotVisible:
+    text: '^(?s)الأكثر مبيع(?:ًا|اً|ا)\s+عرض الكل$'
+    index: 1
+    label: Refresh does not duplicate the bestseller section
+# Step 3: a refreshed card still opens its matching destination.
+- scrollUntilVisible:
+    element:
+      text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    centerElement: true
+    timeout: 12000
+- tapOn: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+- assertVisible:
+    text: '^هودي كاجوال ولادي - رمادي - XS - قطن$'
+    label: Refreshed card opens its matching product detail
+- assertVisible:
+    text: '^748 ج\.م$'
+    label: Product detail price matches the refreshed card
+- pressKey: back
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: Back returns to the same refreshed Home position
+- runFlow: ../../reusable/start-at-home.yaml

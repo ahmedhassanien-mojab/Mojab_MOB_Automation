@@ -1,0 +1,48 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-274
+tags: [draft, account, account-required]
+properties:
+  testCaseId: MOJ-TC-274
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E738, E740, E744, E745, E748, E749, E758'
+---
+# Manual expected result: App distinguishes OS permission from in-app consent and offers clear supported recovery.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^الإعدادات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^الإعدادات$'
+- assertVisible:
+    text: '^السماح باستلام الإشعارات$'
+    label: 'Prerequisite: notification settings open'
+- tapOn:
+    point: '13%,29%'
+    label: Enable the app notification preference (E733 switch)
+- assertVisible:
+    text: '^تابع كل جديد$'
+    label: Enabling with the OS permission denied shows the in-app invitation
+- assertVisible:
+    text: '^تفعيل الاشعارات$'
+    label: Invitation offers enabling notifications
+- tapOn: '^ليس الآن$'
+- assertNotVisible:
+    text: '^تابع كل جديد$'
+    label: Not now closes the invitation
+- assertNotVisible:
+    id: 'com.android.permissioncontroller:id/permission_allow_button'
+    label: Not now does not raise the system permission dialog
+- assertVisible:
+    text: '^السماح باستلام الإشعارات$'
+    label: Notification settings remain usable
+- runFlow: ../../reusable/start-at-home.yaml

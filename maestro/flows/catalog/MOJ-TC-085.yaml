@@ -1,0 +1,72 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-085
+tags: [pilot, catalog, gallery]
+properties:
+  testCaseId: MOJ-TC-085
+---
+- runFlow: ../../reusable/open-casio-brand-profile.yaml
+- scrollUntilVisible:
+    element:
+      text: '^جميع المنتجات$'
+    timeout: 12000
+- assertVisible:
+    text: '^[45] منتج$'
+    label: 'Prerequisite: recorded Casio product gallery fixture is available'
+- assertVisible:
+    text: '^(?s).*كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل.*$'
+    label: 'Prerequisite: Casio A168WA is visible in the brand listing'
+- tapOn: '^(?s).*كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل.*$'
+- assertVisible:
+    text: '^(?s)كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+    label: 'Prerequisite: Casio A168WA product detail opens'
+- assertVisible:
+    text: '^2,600 ج\.م$'
+    label: Product gallery remains on the recorded A168WA detail
+- assertScreenshot:
+    path: ../../fixtures/catalog/gallery/a168wa-close.png
+    thresholdPercentage: 95
+    label: First A168WA gallery image matches its verified visual baseline
+- swipe:
+    start: 82%,40%
+    end: 18%,40%
+    duration: 1200
+- assertScreenshot:
+    path: ../../fixtures/catalog/gallery/a168wa-angle-one.png
+    thresholdPercentage: 95
+    label: Second A168WA gallery image matches its verified visual baseline
+- swipe:
+    start: 82%,40%
+    end: 18%,40%
+    duration: 1200
+- assertScreenshot:
+    path: ../../fixtures/catalog/gallery/a168wa-angle-two.png
+    thresholdPercentage: 95
+    label: Third A168WA gallery image matches its verified visual baseline
+- swipe:
+    start: 82%,40%
+    end: 18%,40%
+    duration: 1200
+- assertScreenshot:
+    path: ../../fixtures/catalog/gallery/a168wa-full.png
+    thresholdPercentage: 95
+    label: Fourth A168WA gallery image matches its verified visual baseline
+- swipe:
+    start: 18%,40%
+    end: 82%,40%
+    duration: 1200
+- swipe:
+    start: 18%,40%
+    end: 82%,40%
+    duration: 1200
+- swipe:
+    start: 18%,40%
+    end: 82%,40%
+    duration: 1200
+- assertScreenshot:
+    path: ../../fixtures/catalog/gallery/a168wa-close.png
+    thresholdPercentage: 95
+    label: Reverse gallery traversal returns to the first A168WA image
+- assertVisible:
+    text: '^2,600 ج\.م$'
+    label: Sticky Add remains available throughout image navigation
+- runFlow: ../../reusable/start-at-home.yaml

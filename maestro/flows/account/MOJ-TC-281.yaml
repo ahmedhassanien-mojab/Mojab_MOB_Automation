@@ -1,0 +1,67 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-281
+tags: [pilot, account, multi-country]
+properties:
+  testCaseId: MOJ-TC-281
+onFlowComplete:
+  # Always return the app to Egypt (harmless if it is already Egypt).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - tapOn: '^البلد$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Promoted from maestro/drafts/account/MOJ-TC-281.yaml on 2026-11-22 after two isolated draft passes (revision 4cde9bf9) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: taps Saudi Arabia without Save; onFlowComplete re-selects Egypt.
+# Manual expected result: the displayed country and the applied catalog/currency agree with commit
+# semantics. Manual run: with Egypt selected, chose Saudi Arabia in the sheet and dismissed with Back
+# without Save; Egypt remained (E136-E139). The selected radio is not exposed, so the applied country
+# is checked through catalog prices (EGP "ج.م" vs the riyal glyph). onFlowComplete re-selects Egypt.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: 'Prerequisite: full catalog opens'
+- assertVisible:
+    text: '^(?s)[^\n]+\n[^\n]+\n[0-9,.]+ ج\.م(?:\n.*)?$'
+    label: 'Prerequisite: the catalog shows Egyptian-pound prices before the test'
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: guest Account'
+- tapOn: '^البلد$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- pressKey: back
+- assertNotVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: Back dismisses the picker without Save
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: 'Prerequisite: full catalog opens'
+- assertVisible:
+    text: '^(?s)[^\n]+\n[^\n]+\n[0-9,.]+ ج\.م(?:\n.*)?$'
+    label: Cancelling keeps the applied Egyptian catalog and currency
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

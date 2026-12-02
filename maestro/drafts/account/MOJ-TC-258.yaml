@@ -1,0 +1,45 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-258
+tags: [draft, account, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-258
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E717, E719, E720, E721, E722, E724, E725'
+---
+# Manual expected result: Selected preference persists coherently without resetting unrelated settings.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^الوضع$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^الوضع$'
+    label: 'Prerequisite: Appearance row is offered'
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد\s+مصر$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)البلد\s+مصر$'
+    label: Country stays Egypt after relaunch
+- assertVisible:
+    text: '^العربية$'
+    label: Arabic language option stays available after relaunch
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: change the theme before relaunch and assert it persisted; theme state is not observable (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

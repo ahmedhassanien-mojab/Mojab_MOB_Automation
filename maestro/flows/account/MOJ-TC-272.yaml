@@ -1,0 +1,39 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-272
+tags: [pilot, account, account-required]
+properties:
+  testCaseId: MOJ-TC-272
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account with no notifications; selectors from manual E710-E712'
+---
+# Manual expected result: an accurate empty message without a stale badge, list or permanent loader.
+# Prerequisite: the device is signed in to a dedicated QA account with no notifications.
+# Limitation: a permanent loader has no accessibility label; the empty message itself shows that
+# loading finished.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertVisible:
+    text: '^الإشعارات$'
+    label: Account Notifications row shows no unread badge
+# Steps 1-2: open Notifications and inspect the empty state (E711).
+- tapOn: '^الإشعارات$'
+- assertVisible:
+    text: '^لا توجد إشعارات$'
+    label: Notifications shows its empty-state title
+- assertVisible:
+    text: '^سنخبرك هنا بحالة طلباتك والعروض الجديدة\.$'
+    label: Empty copy explains order and promotion notifications
+# Step 3: Back returns to the authenticated Account (E712).
+- pressKey: back
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: Back returns to the authenticated Account
+- assertNotVisible:
+    text: '^لا توجد إشعارات$'
+    label: The notifications screen is closed
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,59 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-100
+tags: [pilot, catalog]
+properties:
+  testCaseId: MOJ-TC-100
+---
+# Promoted from maestro/drafts/catalog/MOJ-TC-100.yaml on 2026-11-22 after two isolated draft passes (revision 80f69eb0) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: adds one QA hoodie line to the guest cart and removes it in the flow (reversible QA cart change).
+# Manual expected result: Final quantity follows defined action semantics and confirmations; no unaccounted duplicate line or charge.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- tapOn:
+    text: '^(?s)أضف إلى السلة\s+748 ج\.م$'
+    repeat: 2
+    delay: 300
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة\s+.+$'
+    label: Rapid taps end in a single success state
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 4
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: Cart has one hoodie line of quantity 1
+- assertNotVisible:
+    text: '^(?s)2\s+إل سي وايكيكي\s+هودي كاجوال ولادي.*$'
+    label: No quantity-2 hoodie line was created
+- tapOn:
+    point: '71%,37%'
+    label: Delete the QA cart line on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

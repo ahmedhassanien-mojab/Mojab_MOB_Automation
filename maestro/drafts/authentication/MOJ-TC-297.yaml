@@ -1,0 +1,46 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-297
+tags: [draft, authentication, account-required]
+properties:
+  testCaseId: MOJ-TC-297
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E2305, E2306, E2307, E2380, E2381, E2382, E2383'
+---
+# Manual expected result: App remains stable and usable; denied optional permission does not cause repeated system-permission activity launches or uncontrolled focus changes.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- extendedWaitUntil:
+    visible: '^ابحث عن منتجات، مشاهير.*$'
+    timeout: 20000
+- assertVisible:
+    text: '^ابحث عن منتجات، مشاهير.*$'
+    label: Cold relaunch opens a usable Home
+- assertNotVisible:
+    id: 'com.android.permissioncontroller:id/permission_deny_button'
+    label: No location permission request appears after relaunch
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: Account remains usable and signed in
+- pressKey: home
+- launchApp:
+    stopApp: false
+- assertNotVisible:
+    id: 'com.android.permissioncontroller:id/permission_deny_button'
+    label: Warm return shows no permission request
+- runFlow: ../../reusable/start-at-home.yaml

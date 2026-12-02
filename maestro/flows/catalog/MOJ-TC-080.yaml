@@ -1,0 +1,52 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-080
+tags: [pilot, catalog, filter]
+properties:
+  testCaseId: MOJ-TC-080
+---
+# Promoted from maestro/drafts/catalog/MOJ-TC-080.yaml on 2026-11-22 after two isolated draft passes (revision 9394051c) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Manual expected result: the applied state follows commit semantics; the UI never claims a selection
+# the results do not use. Manual run: selected Adidas in Brands without Apply, Android Back dismissed
+# to the unchanged count with no brand badge (E783-E787). Route and sheet as pilot MOJ-TC-073.
+# Limitation: the checkbox state is not exposed in the accessibility tree, so "unchecked on reopen" is
+# not asserted; the applied state (count and badge) is.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: 'Prerequisite: full catalog opens'
+- copyTextFrom:
+    text: '^[0-9]+ منتج$'
+- assertVisible:
+    text: '^[0-9]+ منتج$'
+    label: 'Prerequisite: unfiltered product count is shown'
+- tapOn: '^ماركات$'
+- extendedWaitUntil:
+    visible: '^تطبيق$'
+    timeout: 10000
+- tapOn: '^(?s)أديداس\s+[0-9]+ منتج$'
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^تطبيق$'
+    commands:
+      - pressKey: back
+- assertNotVisible:
+    text: '^تطبيق$'
+    label: Back dismisses the brand sheet without applying
+- assertVisible:
+    text: '^${maestro.copiedText}$'
+    label: The product count is unchanged after dismissing without Apply
+- assertVisible:
+    text: '^ماركات$'
+    label: The Brands chip shows no active brand badge
+- assertNotVisible:
+    text: '^ماركات\s+[0-9]+$'
+    label: No brand count is claimed after dismissing
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

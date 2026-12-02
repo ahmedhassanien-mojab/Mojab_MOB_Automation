@@ -1,0 +1,136 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-151
+tags: [pilot, cart, cart-mutation]
+properties:
+  testCaseId: MOJ-TC-151
+---
+# Promoted from maestro/drafts/cart/MOJ-TC-151.yaml on 2026-11-21 after two isolated draft passes (revision f2bdd02e) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: adds two guest cart lines and removes both in the flow (cart mutation).
+# Manual expected result: only the chosen line disappears; the remaining line and the summary are
+# correct.
+# Manual run: with white/S qty 1 and black/M qty 2, removing white/S left black/M (4,800 EGP) and a
+# 4,800 EGP purchase value; leaving and reopening Cart kept the single line (E500-E505).
+# Here both lines are quantity 1, so the remaining black/M line and purchase value are 2,400 EGP.
+# The summary check relies on Maestro matching the invoice EditText hint (as in MOJ-TC-149).
+# Unlabelled controls (Samsung): black swatch centred at (91%,24%) after the scroll anchor (device screenshot 2026-11-21); line 1 delete at
+# [711,814][834,937], line 2 delete at [711,1325][834,1449] (E500). The newest line is listed first
+# (E500), and the flow asserts that order before using the line-2 coordinate.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/open-nike-brand-profile.yaml
+- scrollUntilVisible:
+    element:
+      text: '^جميع المنتجات$'
+    timeout: 12000
+- scrollUntilVisible:
+    element:
+      text: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+.*$'
+    timeout: 12000
+- tapOn: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+.*$'
+- scrollUntilVisible:
+    element:
+      text: '^الأكثر شعبية$'
+    timeout: 12000
+- assertVisible:
+    text: '^اللون:\s+أبيض$'
+    label: 'Prerequisite: the sneaker opens in white'
+- assertVisible:
+    text: '^المقاس:\s+S$'
+    label: 'Prerequisite: the sneaker opens in size S'
+- tapOn: '^(?s)أضف إلى السلة\s+.+$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة.*$'
+    label: 'Prerequisite: white size S is added'
+- tapOn:
+    point: '91%,24%'
+    label: Select the black colour swatch on the Samsung viewport
+- assertVisible:
+    text: '^اللون:\s+أسود$'
+    label: 'Prerequisite: black is selected'
+- tapOn: '^M$'
+- assertVisible:
+    text: '^المقاس:\s+M$'
+    label: 'Prerequisite: size M is selected'
+- tapOn: '^(?s)أضف إلى السلة\s+.+$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة.*$'
+    label: 'Prerequisite: black size M is added'
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 5
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أسود، M\s+2,400 ج\.م(?:\s.*)?$'
+    label: 'Prerequisite: the black size M line is in the cart'
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+.*$'
+    below: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أسود، M\s+.*$'
+    label: 'Prerequisite: the white size S line is listed second'
+# Step 1: remove the white/S line (line 2) only.
+- tapOn:
+    point: '71%,59%'
+    label: Delete the white size S line on the Samsung viewport
+# UI36 asks to confirm a line removal (reported by the user after the 2026-11-21 MOJ-TC-148 run:
+# the delete tap opened a popup whose confirm button reads "حذف").
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+# Step 2: the remaining line and the summary (E503).
+- extendedWaitUntil:
+    notVisible: '^(?s)[0-9]+\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+.*$'
+    timeout: 15000
+- assertNotVisible:
+    text: '^(?s)[0-9]+\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+.*$'
+    label: Only the chosen white size S line disappears
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أسود، M\s+2,400 ج\.م(?:\s.*)?$'
+    label: The black size M line remains with quantity 1 and 2,400 EGP
+- assertVisible:
+    text: '^(?s)ملخص الفاتورة.*قيمة المشتريات\s+2,400 ج\.م.*$'
+    label: The summary purchase value matches the remaining line
+# Step 3: leave and reopen Cart (E504, E505).
+- tapOn:
+    text: '^الرئيسية$'
+    height: 116
+    tolerance: 12
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أسود، M\s+2,400 ج\.م(?:\s.*)?$'
+    label: Reopening Cart keeps the single remaining black size M line
+- assertNotVisible:
+    text: '^(?s)[0-9]+\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+.*$'
+    label: The removed white size S line does not return
+# Cleanup.
+- tapOn:
+    point: '71%,37%'
+    label: Delete the remaining test line on the Samsung viewport
+# UI36 asks to confirm a line removal (reported by the user after the 2026-11-21 MOJ-TC-148 run:
+# the delete tap opened a popup whose confirm button reads "حذف").
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Cleanup: the test line is removed and the cart is empty again'
+- runFlow: ../../reusable/start-at-home.yaml

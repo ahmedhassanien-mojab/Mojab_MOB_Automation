@@ -1,0 +1,1214 @@
+[
+  {
+    "id": "MOJ-TC-004",
+    "reason": "Guest sign-in navigation and Android Back with no phone entry or OTP request.",
+    "flow": "maestro/flows/authentication/MOJ-TC-004.yaml",
+    "checks": [
+      "Phone form opens",
+      "Phone form describes sign-in",
+      "Egypt dial code is displayed",
+      "Phone sign-in choice returns",
+      "Guest choice returns",
+      "Phone form closes"
+    ]
+  },
+  {
+    "id": "MOJ-TC-006",
+    "reason": "Empty phone validation. Cover both a disabled action and an enabled action that rejects empty input.",
+    "flow": "maestro/flows/authentication/MOJ-TC-006.yaml",
+    "checks": [
+      "Empty phone is rejected",
+      "Empty phone stays on phone entry"
+    ]
+  },
+  {
+    "id": "MOJ-TC-009",
+    "reason": "Input filtering with synthetic invalid text. Keep all attempts free of other identities.",
+    "flow": "maestro/flows/authentication/MOJ-TC-009.yaml",
+    "checks": [
+      "Alphabetic input is rejected",
+      "Symbol input is rejected",
+      "Spaced incomplete phone is rejected",
+      "Invalid input stays on phone entry"
+    ]
+  },
+  {
+    "id": "MOJ-TC-011",
+    "reason": "Change dial country after entering synthetic incomplete digits: prefix switches EG to SA and back, digits retained, Continue stays disabled; no code requested.",
+    "flow": "maestro/flows/authentication/MOJ-TC-011.yaml",
+    "checks": [
+      "Country picker opens from the prefix",
+      "Saudi prefix replaces the Egypt prefix",
+      "Egypt prefix is no longer shown",
+      "Entered digits are retained unchanged after switching to Saudi Arabia",
+      "Continue stays disabled for the incomplete Saudi number",
+      "Returning to Egypt restores the +20 prefix",
+      "Saudi prefix is no longer shown after returning",
+      "Digits stay unchanged without a duplicated country code",
+      "Continue stays disabled for the incomplete Egypt number"
+    ]
+  },
+  {
+    "id": "MOJ-TC-002",
+    "reason": "Guest entry from a fresh Welcome screen reaches Home without an OTP request and Account stays guest.",
+    "flow": "maestro/flows/authentication/MOJ-TC-002.yaml",
+    "checks": [
+      "Guest entry opens Home",
+      "Guest entry does not request a phone number or OTP",
+      "Account shows the guest sign-in or create-account invitation",
+      "Account offers sign-in instead of an authenticated profile"
+    ]
+  },
+  {
+    "id": "MOJ-TC-005",
+    "reason": "Guest cold launch with app data preserved. Verify a usable path to shopping.",
+    "flow": "maestro/flows/authentication/MOJ-TC-005.yaml",
+    "checks": [
+      "Guest relaunch exposes Home",
+      "Guest can browse categories after relaunch"
+    ]
+  },
+  {
+    "id": "MOJ-TC-048",
+    "reason": "Guest navigation across all five tabs. Check the screen and selected state for each tab.",
+    "flow": "maestro/flows/home/MOJ-TC-048.yaml",
+    "checks": [
+      "Celebrities directory opens",
+      "Celebrities tab is selected",
+      "Categories opens",
+      "Categories tab is selected",
+      "Cart screen opens",
+      "Cart tab is selected",
+      "Guest Account opens",
+      "Account tab is selected",
+      "Home tab is selected again",
+      "Home shopping content returns"
+    ]
+  },
+  {
+    "id": "MOJ-TC-050",
+    "reason": "Guest Home resume after backgrounding without changing settings or backend data.",
+    "flow": "maestro/flows/home/MOJ-TC-050.yaml",
+    "checks": [
+      "Home resumes at the same content",
+      "Home navigation remains selected",
+      "Home navigation remains usable after scrolling"
+    ]
+  },
+  {
+    "id": "MOJ-TC-054",
+    "reason": "Read-only department switching. Verify each department's content and selected state.",
+    "flow": "maestro/flows/catalog/MOJ-TC-054.yaml",
+    "checks": [
+      "Women is the active department",
+      "Women displays the clothing category",
+      "Men is the active department",
+      "Men displays the clothing category",
+      "Brands is the active department",
+      "Brands displays a brand tile"
+    ]
+  },
+  {
+    "id": "MOJ-TC-055",
+    "reason": "Read-only category expansion and return. Confirm a parent and child are present in the storefront.",
+    "flow": "maestro/flows/catalog/MOJ-TC-055.yaml",
+    "checks": [
+      "Clothing expansion shows Dresses",
+      "Clothing expansion shows Shirts",
+      "Dresses opens a separate listing",
+      "Listing is for Dresses",
+      "Back returns to Men categories",
+      "Clothing stays expanded on return",
+      "Closing Clothing hides Dresses",
+      "Closing Clothing hides Shirts"
+    ]
+  },
+  {
+    "id": "MOJ-TC-045",
+    "reason": "Read-only trending discovery. Verify the selected celebrity's identity from listing to profile.",
+    "flow": "maestro/flows/home/MOJ-TC-045.yaml",
+    "checks": [
+      "Trending View All opens celebrities directory",
+      "Selected celebrity profile has the correct identity",
+      "Celebrity profile displays its collection tabs"
+    ]
+  },
+  {
+    "id": "MOJ-TC-104",
+    "reason": "Read-only profile tabs. Confirm a published celebrity with Picks, Products and Looks.",
+    "flow": "maestro/flows/discovery/MOJ-TC-104.yaml",
+    "checks": [
+      "Profile identifies Adele",
+      "Picks displays curated products",
+      "Picks indicator is selected",
+      "Products displays its catalog",
+      "Products remains on the Adele profile",
+      "Products indicator is selected",
+      "Looks displays a card attributed to Adele",
+      "Looks indicator is selected",
+      "Picks displays curated products again",
+      "Picks indicator is selected again"
+    ]
+  },
+  {
+    "id": "MOJ-TC-124",
+    "reason": "Favorite sign-in gate from a guest product. Dismiss the gate and verify the unchanged heart.",
+    "flow": "maestro/flows/wishlist/MOJ-TC-124.yaml",
+    "checks": [
+      "Favorite requests sign-in for guest",
+      "Authentication sheet exposes phone sign-in",
+      "Guest auth sheet dismisses",
+      "Guest returns to the same product",
+      "Product heart remains unfilled"
+    ]
+  },
+  {
+    "id": "MOJ-TC-147",
+    "reason": "Empty guest cart and catalog return. Verify a dedicated empty starting cart without clearing lines.",
+    "flow": "maestro/flows/cart/MOJ-TC-147.yaml",
+    "checks": [
+      "Empty cart has no order summary",
+      "Empty cart has no active checkout",
+      "Shop products opens the catalog",
+      "Catalog displays its product count"
+    ]
+  },
+  {
+    "id": "MOJ-TC-042",
+    "reason": "Read-only Home content and portrait readability. Check representative sections from hero through the final looks carousel.",
+    "flow": "maestro/flows/home/MOJ-TC-042.yaml",
+    "checks": [
+      "Home hero is readable",
+      "Shahid products section is readable",
+      "Categories section is readable",
+      "Featured brands section is readable",
+      "Adele campaign section is readable",
+      "Perfume section is readable",
+      "Bimbo campaign section is readable",
+      "Looks section is readable",
+      "Home navigation remains usable after scrolling"
+    ]
+  },
+  {
+    "id": "MOJ-TC-046",
+    "reason": "Read-only bestseller-to-product navigation. Compare the recorded product identity and current EGP price across the card and detail.",
+    "flow": "maestro/flows/home/MOJ-TC-046.yaml",
+    "checks": [
+      "Bestseller product and price are shown",
+      "Matching bestseller opens its product detail",
+      "Product detail shows the listed price",
+      "Back returns to the same Home bestseller card"
+    ]
+  },
+  {
+    "id": "MOJ-TC-047",
+    "reason": "Read-only Home carousel boundaries and vertical scrolling. Reset to a carousel edge before checking both directions.",
+    "flow": "maestro/flows/home/MOJ-TC-047.yaml",
+    "checks": [
+      "First reachable look card is present",
+      "Carousel stays at its first boundary",
+      "Last reachable look card opens its matching profile",
+      "Open look page keeps the selected card identity",
+      "Back returns to the look carousel boundary",
+      "Repeated outward swipe stays at the first boundary",
+      "Reverse traversal reaches the opposite look card",
+      "Carousel stays at its opposite boundary",
+      "Vertical Home scrolling remains usable"
+    ]
+  },
+  {
+    "id": "MOJ-TC-051",
+    "reason": "Guest tab changes from Categories to Cart to Home. Verify the selected tab and actionable final Home state.",
+    "flow": "maestro/flows/home/MOJ-TC-051.yaml",
+    "checks": [
+      "Categories content opens during rapid navigation",
+      "Cart content opens during rapid navigation",
+      "Final Home tab is selected",
+      "Final Home screen content agrees with selected tab",
+      "Home remains responsive after rapid tab changes"
+    ]
+  },
+  {
+    "id": "MOJ-TC-056",
+    "reason": "Read-only Women Clothing Dresses listing. Compare the documented product identity and EGP price with its detail and Back result.",
+    "flow": "maestro/flows/catalog/MOJ-TC-056.yaml",
+    "checks": [
+      "Dresses category is available under Clothing",
+      "Dresses listing shows its recorded product count",
+      "Recorded dress appears with its current listing price",
+      "Correct dress product detail opens",
+      "Product detail price matches the listing",
+      "Back restores the Dresses listing"
+    ]
+  },
+  {
+    "id": "MOJ-TC-061",
+    "reason": "Read-only Adele collection with two brand filters. Verify the recorded three-item result, Adidas detail and retained filter state on Back.",
+    "flow": "maestro/flows/catalog/MOJ-TC-061.yaml",
+    "checks": [
+      "Two-brand filter returns the recorded three products",
+      "Filtered listing contains the recorded Adidas abaya",
+      "Filtered Adidas product opens its matching detail",
+      "Adidas detail price matches the filtered listing",
+      "Back retains the filtered result count",
+      "Back retains both selected brand filters"
+    ]
+  },
+  {
+    "id": "MOJ-TC-062",
+    "reason": "Search known Arabic indexed product. Compare the recorded result count, hoodie identity and price at the result and product detail.",
+    "flow": "maestro/flows/catalog/MOJ-TC-062.yaml",
+    "checks": [
+      "Known Arabic product query returns its recorded result count",
+      "Matching indexed hoodie appears in search results",
+      "Search result opens the matching product detail",
+      "Product detail price matches the indexed result",
+      "Back restores the same search result scope",
+      "Matching indexed hoodie remains in the result list"
+    ]
+  },
+  {
+    "id": "MOJ-TC-063",
+    "reason": "Search Latin aliases and route the known Brand, Product and Celebrity suggestions to their matching destinations.",
+    "flow": "maestro/flows/catalog/MOJ-TC-063.yaml",
+    "checks": [
+      "Brand suggestion is identified as a brand",
+      "Brand suggestion opens Nike profile",
+      "Back restores the Nike suggestion query",
+      "Product suggestion is available for Nike",
+      "Product suggestion opens the matching hoodie detail",
+      "Nike hoodie detail shows the recorded current price",
+      "Back restores the second Nike suggestion query",
+      "Celebrity suggestion is identified as a celebrity",
+      "Celebrity suggestion opens Adele profile"
+    ]
+  },
+  {
+    "id": "MOJ-TC-103",
+    "reason": "Verify the selected Joe Rogan profile portrait as well as its name and description; accessibility alone does not expose the matching image.",
+    "flow": "maestro/flows/discovery/MOJ-TC-103.yaml",
+    "checks": [
+      "Celebrity directory opens for a guest",
+      "Arabic directory prefix is entered",
+      "Selected celebrity profile shows the matching name and description",
+      "Selected celebrity profile portrait matches the directory entry"
+    ]
+  },
+  {
+    "id": "MOJ-TC-105",
+    "reason": "Open Adele Best Sellers View All. Verify collection count, product identity, price and celebrity association at the detail.",
+    "flow": "maestro/flows/discovery/MOJ-TC-105.yaml",
+    "checks": [
+      "Adele Best Sellers collection is displayed",
+      "View All opens Adele's recorded 12-product collection",
+      "Recorded Adele product appears in the collection",
+      "Selected collection item opens the matching product detail",
+      "Product detail price matches the collection card",
+      "Product detail retains Adele's celebrity association",
+      "Back restores Adele's View All collection"
+    ]
+  },
+  {
+    "id": "MOJ-TC-106",
+    "reason": "Read-only Amr Diab favorite-brand navigation to Massimo Dutti and return to the original profile context.",
+    "flow": "maestro/flows/discovery/MOJ-TC-106.yaml",
+    "checks": [
+      "Amr Diab profile opens from the directory",
+      "Massimo Dutti appears in Amr Diab's favorite brands",
+      "Favorite brand opens the matching brand profile",
+      "Massimo Dutti brand profile displays its recorded product count",
+      "Back restores the Amr Diab profile",
+      "Back restores the favorite-brand context"
+    ]
+  },
+  {
+    "id": "MOJ-TC-107",
+    "reason": "Read-only Adele Night Show work detail. Verify celebrity/work identity, six products and visible untouched Add All action.",
+    "flow": "maestro/flows/discovery/MOJ-TC-107.yaml",
+    "checks": [
+      "Adele Looks includes the recorded Night Show work",
+      "Night Show detail identifies Adele",
+      "Night Show detail shows the selected work identity",
+      "Night Show detail displays its recorded six products",
+      "Night Show product list is displayed",
+      "Add-all action is visible and remains untouched",
+      "Back restores Adele profile context"
+    ]
+  },
+  {
+    "id": "MOJ-TC-254",
+    "reason": "Read-only guest Account and protected Settings route. Verify the sign-in gate can be dismissed without changing the guest state.",
+    "flow": "maestro/flows/account/MOJ-TC-254.yaml",
+    "checks": [
+      "Guest account identity and sign-in invitation are clear",
+      "Guest account settings route is available",
+      "Protected settings route requires sign-in",
+      "Guest settings gate exposes phone sign-in",
+      "Authentication sheet closes without signing in",
+      "Dismissal returns to the unchanged guest account"
+    ]
+  },
+  {
+    "id": "MOJ-TC-259",
+    "reason": "Read-only Help FAQ expansion and collapse. Verify the recorded order-tracking answer and return to guest Account.",
+    "flow": "maestro/flows/account/MOJ-TC-259.yaml",
+    "checks": [
+      "Guest account exposes the Help Center",
+      "Help Center displays the FAQ section",
+      "Full FAQ list shows the collapsed order-tracking question",
+      "Expanded question shows its recorded answer",
+      "Tapping the question collapses its answer",
+      "Back returns to the guest Account screen"
+    ]
+  },
+  {
+    "id": "MOJ-TC-261",
+    "reason": "Read-only Arabic Terms and Privacy documents. Verify readable content before and after scrolling and safe Back navigation.",
+    "flow": "maestro/flows/account/MOJ-TC-261.yaml",
+    "checks": [
+      "Guest account exposes Terms",
+      "Arabic Terms document opens",
+      "Terms document begins with readable Arabic content",
+      "Terms document remains readable after scrolling",
+      "Back from Terms returns to guest Account",
+      "Arabic Privacy document opens",
+      "Privacy document begins with readable Arabic content",
+      "Privacy document remains readable after scrolling",
+      "Back from Privacy returns to guest Account"
+    ]
+  },
+  {
+    "id": "MOJ-TC-021",
+    "reason": "P0 logout from the user-confirmed QA account; verify that the guest entry and account invitation persist after an app restart.",
+    "flow": "maestro/flows/authentication/MOJ-TC-021.yaml",
+    "checks": [
+      "Logout returns to a usable guest storefront",
+      "Guest account invitation replaces the authenticated profile",
+      "Authenticated account route is unavailable after logout",
+      "Relaunched app remains in the guest storefront",
+      "Guest state persists after app restart"
+    ]
+  },
+  {
+    "id": "MOJ-TC-040",
+    "reason": "P1 guest follow gate; verify the sign-in prompt is dismissible and does not create a follow state.",
+    "flow": "maestro/flows/personalization/MOJ-TC-040.yaml",
+    "checks": [
+      "Guest follow requests authentication",
+      "Authentication prompt offers phone sign-in",
+      "Dismissing the prompt leaves the guest profile",
+      "Guest returns to the same celebrity profile",
+      "Guest session remains unauthenticated after dismissing the follow gate"
+    ]
+  },
+  {
+    "id": "MOJ-TC-043",
+    "reason": "P1 Home hero campaign destination. Verify the named destination and usable Back navigation from the signed-out guest Home.",
+    "flow": "maestro/flows/home/MOJ-TC-043.yaml",
+    "checks": [
+      "Shop now opens the selected Summer campaign",
+      "Campaign destination provides a product-list route",
+      "Back restores the selected Home tab",
+      "Home search remains usable after returning from the campaign"
+    ]
+  },
+  {
+    "id": "MOJ-TC-044",
+    "reason": "P1 Home circular shortcut. Verify the Zara shortcut opens the same brand and that Back restores usable Home.",
+    "flow": "maestro/flows/home/MOJ-TC-044.yaml",
+    "checks": [
+      "Selected Zara shortcut opens its matching brand profile",
+      "Back returns to the Home tab",
+      "Home search remains usable after returning from the shortcut"
+    ]
+  },
+  {
+    "id": "MOJ-TC-057",
+    "reason": "P1 read-only catalog pagination. Assert the source count, an initial product and a recorded final product after additional pages load.",
+    "flow": "maestro/flows/catalog/MOJ-TC-057.yaml",
+    "checks": [
+      "Women filter returns the recorded 76-product listing",
+      "Listing begins with a recorded product identity and price",
+      "Product count remains stable after additional pages load",
+      "Recorded final product is reachable at the listing end",
+      "Back returns to the Home tab"
+    ]
+  },
+  {
+    "id": "MOJ-TC-066",
+    "reason": "P1 online search no-results state with exact query echo and a known indexed hoodie positive control.",
+    "flow": "maestro/flows/catalog/MOJ-TC-066.yaml",
+    "checks": [
+      "The exact nonexistent query is shown in the no-results message",
+      "Search empty state displays correction guidance",
+      "Known indexed hoodie query recovers its recorded results",
+      "Search recovery shows the recorded hoodie identity"
+    ]
+  },
+  {
+    "id": "MOJ-TC-071",
+    "reason": "P1 rapid live-search edit from Nike to Adele; verify the final query and celebrity suggestions belong to Adele without submitting or delaying between edits.",
+    "flow": "maestro/flows/catalog/MOJ-TC-071.yaml",
+    "checks": [
+      "The search field is focused before rapid edits",
+      "The final live-search query is Adele",
+      "The final celebrity suggestion belongs to Adele",
+      "Adele is categorized as a celebrity suggestion",
+      "The superseded Nike suggestion is absent"
+    ]
+  },
+  {
+    "id": "MOJ-TC-108",
+    "reason": "P1 read-only Joe Rogan golden ticket detail, recorded price and final benefit; leave the purchase control untouched.",
+    "flow": "maestro/flows/discovery/MOJ-TC-108.yaml",
+    "checks": [
+      "Golden ticket details show the recorded price",
+      "Golden ticket benefits are readable",
+      "Final golden ticket benefit is reachable",
+      "Sticky purchase control remains visible and untouched",
+      "Back returns to the same celebrity profile"
+    ]
+  },
+  {
+    "id": "MOJ-TC-113",
+    "reason": "P2 cancel the Joe Rogan profile share preview and verify the same profile returns without choosing an external destination.",
+    "flow": "maestro/flows/discovery/MOJ-TC-113.yaml",
+    "checks": [
+      "Profile share sheet opens",
+      "Share preview identifies Joe Rogan",
+      "Share preview exposes Copy link without selecting it",
+      "Cancelling share returns to the same profile",
+      "Share preview is dismissed after Back without choosing an external destination"
+    ]
+  },
+  {
+    "id": "MOJ-TC-095",
+    "reason": "P1 scroll the recorded Stradivarius dress detail and verify the sticky quantity and Add total update without adding the item.",
+    "flow": "maestro/flows/catalog/MOJ-TC-095.yaml",
+    "checks": [
+      "Sticky add control begins at the recorded single-item price",
+      "Sticky quantity begins at one",
+      "Product detail scroll reaches the delivery section",
+      "Sticky add price remains visible at the bottom of the detail",
+      "Sticky quantity remains visible at the bottom of the detail",
+      "Sticky quantity increases to two without adding to cart",
+      "Sticky add total recalculates to two items"
+    ]
+  },
+  {
+    "id": "MOJ-TC-111",
+    "reason": "P1 verify the Nike profile collection and all-products context remain scoped to Nike.",
+    "flow": "maestro/flows/catalog/MOJ-TC-111.yaml",
+    "checks": [
+      "Nike profile displays its collection section",
+      "Nike profile exposes its all-products section",
+      "Nike profile retains its recorded product count",
+      "Nike collection opens with its selected identity",
+      "Nike collection remains scoped to the selected brand",
+      "Back restores the Nike brand profile and product count",
+      "Inline all-products listing retains the brand product count",
+      "Inline listing remains associated with Nike"
+    ]
+  },
+  {
+    "id": "MOJ-TC-114",
+    "reason": "P1 traverse the published Shahid work and its recorded Adidas product; verify the Selena association and Back context.",
+    "flow": "maestro/flows/discovery/MOJ-TC-114.yaml",
+    "checks": [
+      "Selected Shahid work opens with its matching title",
+      "Shahid work shows its recorded twelve-product scope",
+      "Shahid work retains its recorded celebrity association",
+      "Shahid work product opens its matching detail",
+      "Shahid work product detail retains its recorded price",
+      "Product detail retains the recorded Selena association",
+      "Back restores the Shahid work product scope"
+    ]
+  },
+  {
+    "id": "MOJ-TC-115",
+    "reason": "P1 verify the manual Riyadh Season event, Mohammed Ramadan look and Dior product route without changing cart state.",
+    "flow": "maestro/flows/discovery/MOJ-TC-115.yaml",
+    "checks": [
+      "Event page opens with the selected event identity",
+      "Celebrity looks include the recorded event look",
+      "Selected look retains its recorded event and date",
+      "Event look exposes its recorded six-product scope",
+      "Event look opens its matching Dior product",
+      "Event product detail matches the recorded price",
+      "Back restores the selected event look"
+    ]
+  },
+  {
+    "id": "MOJ-TC-117",
+    "reason": "P1 verify the Casio campaign collection, its recorded price filter and retained product scope through product detail and Back.",
+    "flow": "maestro/flows/catalog/MOJ-TC-117.yaml",
+    "checks": [
+      "Casio profile displays its collection section",
+      "Selected Casio campaign collection opens",
+      "Casio campaign opens at its recorded four-product scope",
+      "Collection filter sheet opens",
+      "Minimum price is set to the recorded filter value",
+      "Maximum price is set to the recorded filter value",
+      "Recorded price filter narrows the campaign to two products",
+      "Filtered Casio campaign retains its recorded A168WA product",
+      "Filtered Casio campaign retains its recorded Vintage product",
+      "Filtered A168WA opens its matching detail",
+      "Product detail price matches its filtered campaign card",
+      "Back restores the same filtered campaign scope",
+      "Back restores the selected Casio campaign identity"
+    ]
+  },
+  {
+    "id": "MOJ-TC-158",
+    "reason": "P0 guest checkout gate: the flow seeds one QA hoodie line, taps Continue to payment, verifies the sign-in gate and phone form without typing, cancels back to the unchanged cart, and removes its line; no order or payment.",
+    "flow": "maestro/flows/cart/MOJ-TC-158.yaml",
+    "checks": [
+      "Guest checkout requests authentication before protected checkout",
+      "Guest checkout gate exposes the phone form",
+      "Cancelling authentication returns to the same checkout-ready cart",
+      "The cart line is unchanged after cancelling sign-in",
+      "No order or electronic payment was submitted"
+    ]
+  },
+  {
+    "id": "MOJ-TC-065",
+    "reason": "P2 clear the known hoodie search using the visible clear control and verify a replacement query replaces prior content.",
+    "flow": "maestro/flows/catalog/MOJ-TC-065.yaml",
+    "checks": [
+      "Clear returns the search page to popular queries",
+      "Cleared search restores the default bestseller content",
+      "Cleared search removes the previous result heading",
+      "Replacement query is entered after clearing",
+      "New query replaces the previous result context"
+    ]
+  },
+  {
+    "id": "MOJ-TC-072",
+    "reason": "P2 open the known indexed hoodie result and verify Back restores its same query and result scope.",
+    "flow": "maestro/flows/catalog/MOJ-TC-072.yaml",
+    "checks": [
+      "Back restores the known hoodie query result count",
+      "Back restores the matching hoodie result"
+    ]
+  },
+  {
+    "id": "MOJ-TC-085",
+    "reason": "P2 compare all four recorded Casio A168WA gallery images and return to the first without touching Add to cart.",
+    "flow": "maestro/flows/catalog/MOJ-TC-085.yaml",
+    "checks": [
+      "Product gallery remains on the recorded A168WA detail",
+      "First A168WA gallery image matches its verified visual baseline",
+      "Second A168WA gallery image matches its verified visual baseline",
+      "Third A168WA gallery image matches its verified visual baseline",
+      "Fourth A168WA gallery image matches its verified visual baseline",
+      "Reverse gallery traversal returns to the first A168WA image",
+      "Sticky Add remains available throughout image navigation"
+    ]
+  },
+  {
+    "id": "MOJ-TC-097",
+    "reason": "P2 open the recorded hoodie share preview and cancel without choosing Copy link or any external destination.",
+    "flow": "maestro/flows/catalog/MOJ-TC-097.yaml",
+    "checks": [
+      "Product share sheet opens",
+      "Share preview identifies the current hoodie",
+      "Share preview retains the current product price",
+      "Copy-link option is visible and remains untouched",
+      "Cancelling share returns to the same product detail",
+      "Product price remains unchanged after cancelling share"
+    ]
+  },
+  {
+    "id": "MOJ-TC-116",
+    "reason": "P2 verify the 2020 Golden Era artifact, Amr Diab association, Montblanc product and Back navigation.",
+    "flow": "maestro/flows/home/MOJ-TC-116.yaml",
+    "checks": [
+      "Selected Golden Era page retains its title",
+      "Golden Era page exposes its recorded artifact",
+      "Golden Era artifact opens its matching look",
+      "Look remains associated with Amr Diab and Golden Era 2020",
+      "Golden Era look shows its recorded six-product scope",
+      "Golden Era product opens its matching Montblanc detail",
+      "Golden Era product detail matches its recorded price",
+      "Back restores the Golden Era look product scope",
+      "Back restores the selected Golden Era"
+    ]
+  },
+  {
+    "id": "MOJ-TC-053",
+    "reason": "Guest Home pull-to-refresh: no stuck progress, no duplicated sections, refreshed card opens its matching product.",
+    "flow": "maestro/flows/home/MOJ-TC-053.yaml",
+    "checks": [
+      "Refresh progress clears instead of remaining stuck",
+      "Home sections render again after refresh",
+      "Refresh does not duplicate the trending section",
+      "Bestseller section is present after refresh",
+      "Refresh does not duplicate the bestseller section",
+      "Refreshed card opens its matching product detail",
+      "Product detail price matches the refreshed card",
+      "Back returns to the same refreshed Home position"
+    ]
+  },
+  {
+    "id": "MOJ-TC-093",
+    "reason": "Size guide on a product detail: labels and guidance readable, closing keeps the chosen size and colour.",
+    "flow": "maestro/flows/catalog/MOJ-TC-093.yaml",
+    "checks": [
+      "Size guide opens with its European size column",
+      "Size guide shows its US size column",
+      "Size guide shows its UK size column",
+      "Size guide shows the foot-length column with its unit",
+      "Size guide guidance text is readable after scrolling",
+      "Size guide closes",
+      "Closing the guide preserves the selected size S",
+      "Closing the guide preserves the selected white colour"
+    ]
+  },
+  {
+    "id": "MOJ-TC-099",
+    "reason": "Related recommendation on a product detail opens the matching product, and Back returns to the originating product.",
+    "flow": "maestro/flows/catalog/MOJ-TC-099.yaml",
+    "checks": [
+      "Product detail shows its most-popular recommendations",
+      "Recommendation card shows the hoodie identity and price",
+      "Recommendation opens the matching product detail",
+      "Opened product price matches its recommendation card",
+      "Back returns to the originating sneaker detail",
+      "Back restores the recommendations position"
+    ]
+  },
+  {
+    "id": "MOJ-TC-073",
+    "reason": "Single brand filter on the full catalog: results and chip reflect Nike, and clearing restores the unfiltered scope.",
+    "flow": "maestro/flows/catalog/MOJ-TC-073.yaml",
+    "checks": [
+      "Brand filter chip shows one active brand",
+      "Filtered results show the Nike product count",
+      "Filtered result cards belong to Nike",
+      "No non-Nike card is visible in the filtered results",
+      "No non-Nike card appears further down the filtered results",
+      "No non-Nike card appears at the end of the filtered results",
+      "Clearing restores the unfiltered product count",
+      "Clearing removes the active brand badge",
+      "No active brand count remains after clearing"
+    ]
+  },
+  {
+    "id": "MOJ-TC-148",
+    "reason": "Add the selected grey XS hoodie SKU once from an empty guest cart; the cart line matches identity, variant, quantity 1 and EGP price; the flow removes its line (confirming the UI36 removal popup).",
+    "flow": "maestro/flows/cart/MOJ-TC-148.yaml",
+    "checks": [
+      "Add to cart confirms the addition",
+      "Cart line matches the chosen hoodie and its grey XS cotton variant",
+      "Cart line quantity is 1",
+      "Cart line price matches the product price in Egyptian pounds",
+      "Cart badge counts exactly one item"
+    ]
+  },
+  {
+    "id": "MOJ-TC-149",
+    "reason": "Increase and decrease the dedicated hoodie line 1 -> 2 -> 1 and check the line amount and purchase-value summary update each time.",
+    "flow": "maestro/flows/cart/MOJ-TC-149.yaml",
+    "checks": [
+      "Increasing to 2 updates the line to 1,496 EGP",
+      "Purchase value in the summary updates to 1,496 EGP",
+      "Decreasing to 1 restores the line to 748 EGP",
+      "Purchase value in the summary returns to 748 EGP"
+    ]
+  },
+  {
+    "id": "MOJ-TC-152",
+    "reason": "Remove the only cart line: empty state without stale summary, badge or payment action; reopening keeps it empty.",
+    "flow": "maestro/flows/cart/MOJ-TC-152.yaml",
+    "checks": [
+      "Removing the last line shows the empty cart",
+      "No stale invoice summary remains",
+      "No payment action remains",
+      "The cart badge disappears",
+      "Reopening Cart keeps it empty"
+    ]
+  },
+  {
+    "id": "MOJ-TC-086",
+    "reason": "Colour change white -> black with an explicit size state, then size M; the cart line matches the displayed black/M selection.",
+    "flow": "maestro/flows/catalog/MOJ-TC-086.yaml",
+    "checks": [
+      "Selecting the second colour shows black as the chosen colour",
+      "A chosen size is still shown explicitly after the colour change",
+      "Choosing M shows M as the selected size",
+      "Add to cart confirms the addition",
+      "Cart line shows the black size M sneaker once at 2,400 EGP",
+      "No line for the earlier white selection was added"
+    ]
+  },
+  {
+    "id": "MOJ-TC-151",
+    "reason": "With white/S and black/M lines, removing white/S leaves only black/M with a matching summary; reopening Cart keeps it.",
+    "flow": "maestro/flows/cart/MOJ-TC-151.yaml",
+    "checks": [
+      "Only the chosen white size S line disappears",
+      "The black size M line remains with quantity 1 and 2,400 EGP",
+      "The summary purchase value matches the remaining line",
+      "Reopening Cart keeps the single remaining black size M line",
+      "The removed white size S line does not return"
+    ]
+  },
+  {
+    "id": "MOJ-TC-154",
+    "reason": "White/S and black/M stay separate lines; changing the white/S quantity 1 -> 2 -> 1 never alters the black/M line.",
+    "flow": "maestro/flows/cart/MOJ-TC-154.yaml",
+    "checks": [
+      "The black size M variant has its own line",
+      "The white size S variant has its own line",
+      "Increasing white size S changes only its line to 2 and 4,800 EGP",
+      "The black size M line is unchanged after the increase",
+      "Decreasing white size S restores its line to 1 and 2,400 EGP",
+      "The black size M line is unchanged after the decrease"
+    ]
+  },
+  {
+    "id": "MOJ-TC-049",
+    "reason": "Offline cold start keeps a usable cached Home; after reconnecting Home loads readable content.",
+    "flow": "maestro/flows/home/MOJ-TC-049.yaml",
+    "checks": [
+      "Offline cold start shows the previously loaded Home",
+      "Home navigation remains available offline",
+      "After reconnecting Home is readable",
+      "After reconnecting Home sections load"
+    ]
+  },
+  {
+    "id": "MOJ-TC-068",
+    "reason": "Whitespace-only search keeps the default state; leading/trailing spaces give the same Nike brand suggestion.",
+    "flow": "maestro/flows/catalog/MOJ-TC-068.yaml",
+    "checks": [
+      "Whitespace-only input keeps the default search state",
+      "Whitespace-only input does not show a misleading no-results page",
+      "The plain Nike query shows the Nike brand suggestion",
+      "Leading and trailing spaces return the same Nike brand suggestion"
+    ]
+  },
+  {
+    "id": "MOJ-TC-080",
+    "reason": "Selecting a brand without Apply and dismissing leaves the count and Brands chip unchanged.",
+    "flow": "maestro/flows/catalog/MOJ-TC-080.yaml",
+    "checks": [
+      "Back dismisses the brand sheet without applying",
+      "The product count is unchanged after dismissing without Apply",
+      "The Brands chip shows no active brand badge",
+      "No brand count is claimed after dismissing"
+    ]
+  },
+  {
+    "id": "MOJ-TC-096",
+    "reason": "PDP sticky CTA shows unit price at quantity 1 and the total at quantity 2; the product price stays the unit price.",
+    "flow": "maestro/flows/catalog/MOJ-TC-096.yaml",
+    "checks": [
+      "At quantity 1 the sticky CTA shows the unit price 748 EGP",
+      "At quantity 2 the sticky CTA shows the total 1,496 EGP",
+      "The product price itself stays at the unit price 748 EGP"
+    ]
+  },
+  {
+    "id": "MOJ-TC-279",
+    "reason": "The guest country picker offers only Egypt and Saudi Arabia; dismissing keeps EGP catalog prices.",
+    "flow": "maestro/flows/account/MOJ-TC-279.yaml",
+    "checks": [
+      "The country picker offers Egypt",
+      "The country picker offers Saudi Arabia",
+      "Inactive rollout countries are not offered",
+      "Back dismisses the country picker without saving",
+      "The catalog still shows Egyptian-pound prices after dismissing"
+    ]
+  },
+  {
+    "id": "MOJ-TC-281",
+    "reason": "Choosing Saudi Arabia without Save and dismissing keeps the Egyptian catalog and currency.",
+    "flow": "maestro/flows/account/MOJ-TC-281.yaml",
+    "checks": [
+      "Back dismisses the picker without Save",
+      "Cancelling keeps the applied Egyptian catalog and currency"
+    ]
+  },
+  {
+    "id": "MOJ-TC-150",
+    "reason": "At quantity 1 the decrease position removes the line after explicit confirmation; no zero-quantity line remains.",
+    "flow": "maestro/flows/cart/MOJ-TC-150.yaml",
+    "checks": [
+      "Decreasing at quantity 1 is a removal that asks for explicit confirmation",
+      "No zero-quantity line is shown",
+      "Confirming removes the line instead of leaving a zero-quantity line"
+    ]
+  },
+  {
+    "id": "MOJ-TC-153",
+    "reason": "Adding the same SKU twice merges into one quantity-2 line; no duplicate line.",
+    "flow": "maestro/flows/cart/MOJ-TC-153.yaml",
+    "checks": [
+      "Repeated addition merges into one line with quantity 2 and 1,496 EGP",
+      "No separate quantity-1 duplicate line is shown",
+      "The cart badge reflects two units"
+    ]
+  },
+  {
+    "id": "MOJ-TC-155",
+    "reason": "The guest cart keeps the same line after an app restart.",
+    "flow": "maestro/flows/cart/MOJ-TC-155.yaml",
+    "checks": [
+      "After restart the cart keeps the same hoodie variant, quantity 1 and 748 EGP",
+      "No duplicate or changed-quantity line appears after restart"
+    ]
+  },
+  {
+    "id": "MOJ-TC-156",
+    "reason": "The cart badge follows total quantity (1 -> 2 -> 1) and disappears when empty.",
+    "flow": "maestro/flows/cart/MOJ-TC-156.yaml",
+    "checks": [
+      "The badge shows 1 for one unit",
+      "The badge follows total quantity and shows 2 for two units in one line",
+      "The badge reconciles back to 1 after decreasing",
+      "The badge disappears once the cart is empty"
+    ]
+  },
+  {
+    "id": "MOJ-TC-161",
+    "reason": "The purchase value equals quantity x unit price at quantity 1 and 2.",
+    "flow": "maestro/flows/cart/MOJ-TC-161.yaml",
+    "checks": [
+      "At quantity 1 the purchase value equals 1 x 748 EGP",
+      "At quantity 2 the purchase value equals 2 x 748 EGP"
+    ]
+  },
+  {
+    "id": "MOJ-TC-100",
+    "reason": "Two rapid Add taps on the LC Waikiki hoodie XS (748 EGP) produce one success state and one cart line of quantity 1; the QA line is removed afterwards.",
+    "flow": "maestro/flows/catalog/MOJ-TC-100.yaml",
+    "checks": [
+      "Rapid taps end in a single success state",
+      "Cart has one hoodie line of quantity 1",
+      "No quantity-2 hoodie line was created",
+      "Cleanup leaves the cart empty"
+    ]
+  },
+  {
+    "id": "MOJ-TC-168",
+    "reason": "Two quick plus taps on the LC Waikiki hoodie cart line settle at quantity 2 (1,496 EGP) and the quantity persists after reopening Cart; the QA line is removed afterwards.",
+    "flow": "maestro/flows/cart/MOJ-TC-168.yaml",
+    "checks": [
+      "Add to cart confirms the addition",
+      "Rapid taps settle at quantity 2 with the 1,496 EGP line value",
+      "Quantity 2 persists after reopening Cart",
+      "Cleanup leaves the cart empty"
+    ]
+  },
+  {
+    "id": "MOJ-TC-280",
+    "reason": "Saving Saudi Arabia switches catalog prices to riyals and persists after restart; restoring Egypt returns EGP.",
+    "flow": "maestro/flows/account/MOJ-TC-280.yaml",
+    "checks": [
+      "Saving closes the country picker",
+      "After switching to Saudi Arabia no Egyptian-pound prices remain",
+      "After switching the catalog shows riyal-denominated prices",
+      "The Saudi selection persists after restart",
+      "Restoring Egypt returns Egyptian-pound prices"
+    ]
+  },
+  {
+    "id": "MOJ-TC-052",
+    "flow": "maestro/flows/home/MOJ-TC-052.yaml",
+    "reason": "With a temporarily larger system font, Home hero, section headings and the empty Cart stay readable and reachable. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Home search is readable at the larger font",
+      "Best sellers heading is reachable by scrolling at the larger font",
+      "Empty cart title is readable at the larger font",
+      "Empty cart Shop products button is reachable at the larger font",
+      "Account settings row is reachable at the larger font"
+    ],
+    "sessionType": "Guest",
+    "deviceSettings": {
+      "fontScale": "1.3"
+    }
+  },
+  {
+    "id": "MOJ-TC-007",
+    "flow": "maestro/flows/authentication/MOJ-TC-007.yaml",
+    "reason": "Authorized Egyptian identity signs in or registers through the in-app code; the resulting session belongs to that identity. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Phone entry form opens from the signed-out entry",
+      "Egypt dial code is preselected",
+      "OTP verification screen opens for the Egyptian test number",
+      "Valid Egyptian OTP authenticates and opens the next onboarding or home step",
+      "OTP screen closes after valid verification"
+    ],
+    "sessionType": "Registration"
+  },
+  {
+    "id": "MOJ-TC-008",
+    "flow": "maestro/flows/authentication/MOJ-TC-008.yaml",
+    "reason": "Saudi Arabia prefix (+966) maps the approved Saudi number to the intended identity and verification creates the session. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Phone entry form opens from the signed-out entry",
+      "Egypt dial code is preselected",
+      "Country picker explains it is used to send the code",
+      "Saudi Arabia selects the +966 prefix",
+      "OTP verification screen opens for the Saudi test number",
+      "Valid Saudi OTP authenticates and opens the next onboarding or home step",
+      "OTP screen closes after valid Saudi verification"
+    ],
+    "sessionType": "Registration"
+  },
+  {
+    "id": "MOJ-TC-012",
+    "flow": "maestro/flows/authentication/MOJ-TC-012.yaml",
+    "reason": "One deliberately invalid code on an authorized challenge is rejected with validation and no session. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Phone entry form opens from the signed-out entry",
+      "Egypt dial code is preselected",
+      "OTP verification screen opens",
+      "Invalid verification code shows the Arabic error message",
+      "User remains on the OTP screen without an authenticated session"
+    ],
+    "sessionType": "Registration"
+  },
+  {
+    "id": "MOJ-TC-013",
+    "flow": "maestro/flows/authentication/MOJ-TC-013.yaml",
+    "reason": "Empty and one-digit-short codes stay on verification without a session. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Phone entry form opens from the signed-out entry",
+      "Egypt dial code is preselected",
+      "OTP verification screen opens",
+      "Five-digit incomplete code stays on the OTP screen without granting a session",
+      "Incomplete code does not advance to onboarding or home"
+    ],
+    "sessionType": "Registration"
+  },
+  {
+    "id": "MOJ-TC-014",
+    "flow": "maestro/flows/authentication/MOJ-TC-014.yaml",
+    "reason": "After one rejected code, the approved code authenticates the same QA account without a duplicate. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Phone entry form opens from the signed-out entry",
+      "Egypt dial code is preselected",
+      "Invalid code is rejected first",
+      "Corrected OTP recovers verification and advances",
+      "Previous invalid-code error is cleared after recovery"
+    ],
+    "sessionType": "Registration"
+  },
+  {
+    "id": "MOJ-TC-017",
+    "flow": "maestro/flows/authentication/MOJ-TC-017.yaml",
+    "reason": "Backgrounding during code entry resumes the same challenge with the countdown still running. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Phone entry form opens from the signed-out entry",
+      "Egypt dial code is preselected",
+      "OTP verification screen opens before backgrounding",
+      "Resend countdown timer is visible before backgrounding",
+      "Resuming from background keeps the OTP verification screen",
+      "Resend challenge context remains coherent after resume",
+      "Backgrounding does not grant an unintended login"
+    ],
+    "sessionType": "Registration"
+  },
+  {
+    "id": "MOJ-TC-018",
+    "flow": "maestro/flows/authentication/MOJ-TC-018.yaml",
+    "reason": "Two Continue taps during one pending request open one coherent code screen with one countdown. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Phone entry form opens from the signed-out entry",
+      "Egypt dial code is preselected",
+      "Repeated Continue opens one coherent OTP verification screen",
+      "One coherent resend countdown is shown without conflicting errors",
+      "No conflicting verification error appears on repeated Continue"
+    ],
+    "sessionType": "Registration"
+  },
+  {
+    "id": "MOJ-TC-031",
+    "flow": "maestro/flows/personalization/MOJ-TC-031.yaml",
+    "reason": "Skip on the Interests step advances to the celebrity step without a selection. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Interests step offers Skip",
+      "Skip advances to personalization step 2 of 2",
+      "The celebrity step opens",
+      "The Interests step is left without a selection"
+    ],
+    "sessionType": "Registration"
+  },
+  {
+    "id": "MOJ-TC-129",
+    "flow": "maestro/flows/wishlist/MOJ-TC-129.yaml",
+    "reason": "Empty Products favorites shows accurate copy and Shop products opens the populated catalog. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Products favorites shows its empty-state title",
+      "Empty Products copy explains how to save a favorite",
+      "Shop products opens the All products catalog",
+      "Catalog shows its product count",
+      "Catalog is populated with product cards"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-130",
+    "flow": "maestro/flows/wishlist/MOJ-TC-130.yaml",
+    "reason": "Empty Celebrities favorites shows accurate copy and Browse celebrities opens the celebrity directory tab. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Celebrities favorites shows its empty-state title",
+      "Empty Celebrities copy explains how to follow a celebrity",
+      "Browse celebrities opens the celebrity directory",
+      "The main Celebrities tab is the active destination"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-131",
+    "flow": "maestro/flows/wishlist/MOJ-TC-131.yaml",
+    "reason": "Empty Brands favorites shows accurate copy and Browse brands opens Categories with Brands selected. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Brands favorites shows its empty-state title",
+      "Empty Brands copy explains how to follow a brand",
+      "Browse brands opens Categories with Brands selected",
+      "The main Categories tab is the active destination",
+      "The brand grid is populated"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-204",
+    "flow": "maestro/flows/orders/MOJ-TC-204.yaml",
+    "reason": "Empty My orders shows accurate copy and no order entries; Shop products opens the catalog. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "My orders opens",
+      "My orders shows its empty-state title",
+      "Empty copy explains orders appear after the first purchase",
+      "No order status entries are listed",
+      "Shop products opens the All products catalog",
+      "Catalog shows its product count"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-272",
+    "flow": "maestro/flows/account/MOJ-TC-272.yaml",
+    "reason": "Empty Notifications shows accurate copy and Back returns to the authenticated Account. Promoted 2026-11-25 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Account Notifications row shows no unread badge",
+      "Notifications shows its empty-state title",
+      "Empty copy explains order and promotion notifications",
+      "Back returns to the authenticated Account",
+      "The notifications screen is closed"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-266",
+    "flow": "maestro/flows/account/MOJ-TC-266.yaml",
+    "reason": "An unsaved name edit is discarded on Back; reopening shows the previously saved name. Promoted 2026-11-26 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Reopened form shows the previously saved name",
+      "The unsaved value is not retained"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-190",
+    "flow": "maestro/flows/checkout/MOJ-TC-190.yaml",
+    "reason": "Applying a coupon offline shows a network error and no discount; after reconnecting the cart summary is unchanged and the code is cleared. Promoted 2026-11-26 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Offline coupon apply shows a network error",
+      "No discount is confirmed offline",
+      "After reconnecting the cart line is unchanged",
+      "The unsaved offline code is cleared",
+      "Cleanup leaves the cart empty"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-191",
+    "flow": "maestro/flows/checkout/MOJ-TC-191.yaml",
+    "reason": "Checkout offers cash on delivery as the only configured method with its matching CTA; nothing is submitted. Promoted 2026-11-26 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Checkout shows the payment method section",
+      "Cash on delivery is offered",
+      "The CTA matches the COD method (not tapped)",
+      "Cleanup leaves the cart empty"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-036",
+    "flow": "maestro/flows/personalization/MOJ-TC-036.yaml",
+    "reason": "Skip on the celebrity step reaches Home; the account then shows no followed celebrities. Promoted 2026-11-26 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Skipping the follow step reaches Home",
+      "The follow step is closed",
+      "Account shows no followed celebrities"
+    ],
+    "sessionType": "Registration"
+  },
+  {
+    "id": "MOJ-TC-184",
+    "flow": "maestro/flows/checkout/MOJ-TC-184.yaml",
+    "reason": "A nonexistent coupon is rejected with \"رمز الخصم غير موجود\" and no discount is applied. Promoted 2026-11-26 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Nonexistent coupon is rejected",
+      "No false success is shown",
+      "The cart line value is unchanged",
+      "Cleanup leaves the cart empty"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-128",
+    "flow": "maestro/flows/wishlist/MOJ-TC-128.yaml",
+    "reason": "Two rapid heart taps on Casio A168WA create exactly one favorite card; cleanup removes it. Promoted 2026-11-26 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Favoriting shows the added-to-favorites confirmation",
+      "Favorites shows the Casio card",
+      "Favorites shows no duplicate Casio card",
+      "The favorite opens the same product",
+      "Cleanup returns Products favorites to empty"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-135",
+    "flow": "maestro/flows/wishlist/MOJ-TC-135.yaml",
+    "reason": "Group creation rejects empty and whitespace-only names with the required-name message; no group is created. Promoted 2026-11-26 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Empty name shows the required-name validation",
+      "No group is created for an empty name",
+      "Whitespace-only name shows the same validation",
+      "No group is created for a whitespace-only name",
+      "No blank-named group appears in Favorites"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-138",
+    "flow": "maestro/flows/wishlist/MOJ-TC-138.yaml",
+    "reason": "Typing a group name and closing the sheet creates no group; reopening Create returns to the intro. Promoted 2026-11-26 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Name sheet closes without saving",
+      "No cancelled group appears in Favorites",
+      "The Create group tile remains available",
+      "Reopening Create returns to the creation intro"
+    ],
+    "sessionType": "DedicatedAccount"
+  },
+  {
+    "id": "MOJ-TC-134",
+    "flow": "maestro/flows/wishlist/MOJ-TC-134.yaml",
+    "reason": "Create the uniquely named group QA-R14-GROUP: success opens the empty group; Back shows one tile with 0 products; reopening keeps the name; cleanup deletes it. Promoted 2026-11-26 after 2/2 same-revision draft passes on UI48-2026-11-24.",
+    "checks": [
+      "Creation shows the success message",
+      "The new group opens with its saved name",
+      "Favorites shows the new group tile with 0 products",
+      "Only one QA-R14-GROUP tile exists",
+      "Reopening shows the same group name",
+      "Cleanup removes the QA group QA-R14-GROUP"
+    ],
+    "sessionType": "DedicatedAccount"
+  }
+]

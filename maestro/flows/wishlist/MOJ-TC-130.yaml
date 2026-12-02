@@ -1,0 +1,43 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-130
+tags: [pilot, wishlist, account-required]
+properties:
+  testCaseId: MOJ-TC-130
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account with no followed celebrities; selectors from manual E342-E344'
+---
+# Manual expected result: the empty state and its destination match celebrity discovery.
+# Prerequisite: the device is signed in to the dedicated QA account, which follows no celebrities.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+# Step 1: the Celebrities favorites tab (E342).
+- tapOn: '^مشاهير$'
+- assertVisible:
+    text: '^لا يوجد مشاهير مفضلون$'
+    label: Celebrities favorites shows its empty-state title
+- assertVisible:
+    text: '^اضغط على القلب لأي مشهور مفضل لك لمتابعته ومعرفة اجدد المنتجات الخاصة به$'
+    label: Empty Celebrities copy explains how to follow a celebrity
+# Step 2: Browse celebrities opens the main Celebrities tab directory (E343).
+- tapOn: '^تصفح المشاهير$'
+- assertVisible:
+    text: '^جميع المشاهير$'
+    label: Browse celebrities opens the celebrity directory
+- assertVisible:
+    text: '^المشاهير$'
+    height: 201
+    tolerance: 12
+    label: The main Celebrities tab is the active destination
+- runFlow: ../../reusable/start-at-home.yaml

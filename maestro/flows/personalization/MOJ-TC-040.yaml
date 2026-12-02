@@ -1,0 +1,45 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-040
+tags: [pilot, personalization, guest]
+properties:
+  testCaseId: MOJ-TC-040
+---
+- runFlow: ../../reusable/assert-guest-home.yaml
+- tapOn:
+    text: '^المشاهير$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^أديل$'
+    label: 'Prerequisite: Adele is available in guest discovery'
+- tapOn: '^أديل$'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: 'Prerequisite: Adele profile opens in the guest session'
+# The guest-facing Like control is visible at the top of the verified Adele profile
+# but is absent from this screen's Maestro accessibility hierarchy. Keep the tap
+# relative to the device viewport and cover it with the post-tap auth-gate checks.
+- tapOn:
+    point: '26%,8%'
+    label: Tap the visible guest-facing Like control on the Adele profile
+- assertVisible:
+    text: '^(?:سجّل|سجل) الدخول للمتابعة$'
+    label: 'Guest follow requests authentication'
+- assertVisible:
+    text: '^متابعة عبر الجوال$'
+    label: 'Authentication prompt offers phone sign-in'
+- pressKey: back
+- assertNotVisible:
+    text: '^(?:سجّل|سجل) الدخول للمتابعة$'
+    label: 'Dismissing the prompt leaves the guest profile'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: 'Guest returns to the same celebrity profile'
+- runFlow: ../../reusable/fresh-guest-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Guest session remains unauthenticated after dismissing the follow gate'

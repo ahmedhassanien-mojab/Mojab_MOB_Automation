@@ -1,0 +1,30 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-147
+tags: [pilot, cart]
+properties:
+  testCaseId: MOJ-TC-147
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- assertNotVisible:
+    text: '^(?:ملخص الطلب|ملخص السلة)(?:\s.*)?$'
+    label: Empty cart has no order summary
+- assertNotVisible:
+    text: '^(?:متابعة|المتابعة|تابع|استمر)\s+(?:إلى|الى|للدفع|الدفع).*'
+    enabled: true
+    label: Empty cart has no active checkout
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: Shop products opens the catalog
+- assertVisible:
+    text: '^[0-9٠-٩]+\s+منتج(?:ات)?$'
+    label: Catalog displays its product count
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

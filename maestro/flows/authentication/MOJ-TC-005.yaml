@@ -1,0 +1,25 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-005
+tags: [pilot, authentication]
+properties:
+  testCaseId: MOJ-TC-005
+---
+- pressKey: home
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- runFlow: ../../reusable/enter-guest-storefront.yaml
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: Guest relaunch exposes Home
+- tapOn:
+    text: '^الفئات$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^الفئات\s+(?:نساء|رجال|علامات تجارية)$'
+    label: Guest can browse categories after relaunch
+- runFlow: ../../reusable/start-at-home.yaml

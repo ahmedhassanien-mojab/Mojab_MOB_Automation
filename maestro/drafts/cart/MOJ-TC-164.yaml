@@ -1,0 +1,46 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-164
+tags: [draft, cart]
+properties:
+  testCaseId: MOJ-TC-164
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E3829, E3832, E3833, E3834, E3835, E3836, E3837'
+onFlowComplete:
+  # Always return the app to Egypt (pilot MOJ-TC-280 hook; harmless if already Egypt).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - tapOn: '^البلد$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Unavailable item is labeled and cannot be purchased; supported remove/save actions remain available.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)هذا المنتج غير متوفر حالياً.*إكسسوار اختبار بنسخة واحدة.*$'
+    label: 'Prerequisite: QA line is unavailable'
+- assertVisible:
+    text: '^(?s)ازل المنتجات الغير متوفرة للمتابعة.*$'
+    label: Cart asks to remove unavailable items to continue
+- assertVisible:
+    text: '^متابعة للدفع$'
+    enabled: false
+    label: Continue to checkout is disabled
+- assertVisible:
+    text: '^حفظ في المفضلة$'
+    label: Save to favorites stays available
+- assertVisible:
+    text: '^إزالة$'
+    label: Remove stays available
+- tapOn: '^إزالة$'
+- assertVisible:
+    text: '^(?s)مسح من السلة.*$'
+    label: Remove asks for confirmation
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Remove empties the cart
+- runFlow: ../../reusable/start-at-home.yaml

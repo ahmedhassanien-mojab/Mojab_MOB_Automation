@@ -1,0 +1,30 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-032
+tags: [draft, personalization, registration-required]
+properties:
+  testCaseId: MOJ-TC-032
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E250, E251, E255'
+---
+# Manual expected result: Final items and Continue are reachable without overlap.
+- assertVisible:
+    text: '^(?s)2/1\s+ما هي اهتماماتك؟.*$'
+    label: 'Prerequisite: registration is at the interests step'
+- scrollUntilVisible:
+    element:
+      text: '^رياضة$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^رياضة$'
+    label: The final interest tile is reachable by scrolling
+- tapOn: '^رياضة$'
+- assertVisible:
+    text: '^متابعة$'
+    label: Continue stays reachable after selecting the final tile
+- tapOn: '^متابعة$'
+- extendedWaitUntil:
+    visible: '^من هم المفضلين لك؟$'
+    timeout: 15000
+- assertVisible:
+    text: '^من هم المفضلين لك؟$'
+    label: Continue advances to the celebrity step

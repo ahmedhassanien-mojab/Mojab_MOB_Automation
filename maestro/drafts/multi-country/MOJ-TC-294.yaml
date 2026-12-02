@@ -1,0 +1,70 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-294
+tags: [draft, multi-country, account-required]
+properties:
+  testCaseId: MOJ-TC-294
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1025, E1026, E1027, E1028, E1029, E1030'
+onFlowComplete:
+  - setAirplaneMode: disabled
+  # Always return the app to Egypt (guest "البلد" or account "البلد⏎<country>" row).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - scrollUntilVisible:
+      element:
+        text: '^(?s)البلد(?:\s+.*)?$'
+      direction: DOWN
+      timeout: 15000
+  - tapOn: '^(?s)البلد(?:\s+.*)?$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: App does not display contradictory country/catalog/currency state; final selection reconciles with fresh data.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)البلد\s+مصر$'
+    label: 'Prerequisite: account country is Egypt'
+- setAirplaneMode: enabled
+- tapOn: '^(?s)البلد(?:\s+.*)?$'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- runFlow:
+    when:
+      visible: '^اختر الدولة الخاصة بك$'
+    commands:
+      - pressKey: back
+- setAirplaneMode: disabled
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)البلد\s+مصر$'
+    label: After reconnecting the account country is still Egypt
+- assertVisible:
+    text: '^(?s)المحفظة\s+[0-9,.]+ ج\.م$'
+    label: The wallet summary stays in EGP
+- runFlow: ../../reusable/start-at-home.yaml

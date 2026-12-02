@@ -1,0 +1,48 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-013
+tags: [pilot, authentication, registration-required]
+properties:
+  testCaseId: MOJ-TC-013
+  draftStatus: 'Draft 2026-11-25 - completed using runtime QA_PHONE_NATIONAL and incomplete 5-digit code; selectors from manual evidence E1206'
+---
+# Manual expected result: Incomplete verification does not grant a session; validation or disabled state is clear.
+- runFlow:
+    when:
+      visible: '^تسجيل دخول$'
+      notVisible: '^متابعة كزائر$'
+    commands:
+      - tapOn: '^تسجيل دخول$'
+      - extendedWaitUntil:
+          visible: '^متابعة عبر الجوال$'
+          timeout: 10000
+- runFlow: ../../reusable/open-egypt-phone-form.yaml
+- assertVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Phone entry form opens from the signed-out entry
+- assertVisible:
+    text: '^\+20$'
+    label: Egypt dial code is preselected
+- tapOn:
+    point: '63%,39%'
+    label: Focus the Egypt phone field
+- eraseText
+- inputText: ${QA_PHONE_NATIONAL}
+- hideKeyboard
+- tapOn: '^متابعة$'
+- extendedWaitUntil:
+    visible: '^ادخل الكود$'
+    timeout: 20000
+- assertVisible:
+    text: '^ادخل الكود$'
+    label: OTP verification screen opens
+- tapOn:
+    point: '50%,40%'
+    label: Focus OTP input field
+- inputText: '98765'
+- hideKeyboard
+- assertVisible:
+    text: '^ادخل الكود$'
+    label: Five-digit incomplete code stays on the OTP screen without granting a session
+- assertNotVisible:
+    text: '^أهلاً بك!$|^ابحث عن منتجات، مشاهير.*$'
+    label: Incomplete code does not advance to onboarding or home

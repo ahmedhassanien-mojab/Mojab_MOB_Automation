@@ -1,0 +1,21 @@
+appId: com.mojab.mojab_app
+---
+- runFlow: start-at-home.yaml
+- tapOn:
+    text: '^المشاهير$'
+    height: 116
+    tolerance: 12
+- tapOn:
+    point: '9%,8%'
+    label: Open the directory search control verified on Samsung
+- tapOn:
+    point: '40%,8%'
+    label: Focus the directory search field verified on Samsung
+- inputText: 'Joe'
+- assertVisible:
+    focused: true
+    label: Arabic Joe Rogan query is entered
+- tapOn: '^(?s)جو روجان\s+مشهور$'
+- assertVisible:
+    text: '^(?s)جو روجان\s+مقدم بودكاست ومعلق UFC.*$'
+    label: 'Prerequisite: Joe Rogan profile is published'

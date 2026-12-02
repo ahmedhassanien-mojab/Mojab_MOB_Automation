@@ -1,0 +1,35 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-006
+tags: [pilot, authentication]
+properties:
+  testCaseId: MOJ-TC-006
+---
+# Remediation 2026-11-22: on UI36 a signed-out start shows the Welcome screen ("تسجيل دخول" / "اكتشف معجب",
+# manual E085/E086); the sign-in choices (E1074) open from its "تسجيل دخول" button. Tap it only when shown.
+- runFlow:
+    when:
+      visible: '^تسجيل دخول$'
+      notVisible: '^متابعة كزائر$'
+    commands:
+      - tapOn: '^تسجيل دخول$'
+      - extendedWaitUntil:
+          visible: '^متابعة عبر الجوال$'
+          timeout: 10000
+- runFlow: ../../reusable/open-egypt-phone-form.yaml
+- tapOn:
+    point: '63%,39%'
+    label: Focus the Egypt phone field on the Samsung
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: phone field has focus'
+- eraseText
+- hideKeyboard
+- runFlow: ../../reusable/check-phone-rejection.yaml
+- assertTrue:
+    condition: ${output.phoneRejected}
+    label: Empty phone is rejected
+- assertVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Empty phone stays on phone entry
+- pressKey: back
+- runFlow: ../../reusable/assert-signed-out-entry.yaml

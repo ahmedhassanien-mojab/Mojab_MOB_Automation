@@ -1,0 +1,37 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-054
+tags: [pilot, catalog]
+properties:
+  testCaseId: MOJ-TC-054
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^الفئات$'
+    height: 116
+    tolerance: 12
+- runFlow:
+    when:
+      visible: '^نساء$'
+    commands:
+      - tapOn: '^نساء$'
+- assertVisible:
+    text: '^الفئات\s+نساء$'
+    label: Women is the active department
+- assertVisible:
+    text: '^ملابس$'
+    label: Women displays the clothing category
+- tapOn: '^رجال$'
+- assertVisible:
+    text: '^الفئات\s+رجال$'
+    label: Men is the active department
+- assertVisible:
+    text: '^ملابس$'
+    label: Men displays the clothing category
+- tapOn: '^علامات تجارية$'
+- assertVisible:
+    text: '^الفئات\s+علامات تجارية$'
+    label: Brands is the active department
+- assertVisible:
+    text: '^(?:كاسيو|رولكس|شانيل|ديور|سبلاش|ديفاكتو|زارا)$'
+    label: Brands displays a brand tile
+- runFlow: ../../reusable/start-at-home.yaml

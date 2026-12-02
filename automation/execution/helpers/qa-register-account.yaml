@@ -1,0 +1,221 @@
+appId: com.mojab.mojab_app
+name: qa-register-account
+# Reusable setup helper: registers a fresh isolated QA account on Development using runtime-only
+# variables QA_PHONE_NATIONAL and QA_OTP (never stored in flows, logs, or reports).
+# Optional env vars:
+#   QA_COUNTRY: 'Egypt' (default) or 'Saudi'
+#   QA_NAME: 'QA Mojab EG' (default)
+#   QA_EMAIL: 'qa.mojab.eg@example.com' (default)
+#   QA_STOP_AT: 'home' (default), 'interests', 'celebrities', or 'otp'
+---
+- launchApp:
+    clearState: false
+    permissions: {}
+- extendedWaitUntil:
+    visible: '^ابحث عن منتجات، مشاهير.*$|^تسجيل دخول$|^متابعة عبر الجوال$|^أهلاً بك!$|^فعّل الموقع لتجربة أدق$|^Don''t allow$|^إضافة عنوان جديد$|^(?s)2/1\s+ما هي اهتماماتك؟.*$|^من هم المفضلين لك؟$'
+    timeout: 20000
+- runFlow:
+    when:
+      visible: '^تسجيل دخول$|^متابعة عبر الجوال$'
+    commands:
+      - runFlow:
+          when:
+            visible: '^تسجيل دخول$'
+            notVisible: '^متابعة كزائر$'
+          commands:
+            - tapOn: '^تسجيل دخول$'
+            - extendedWaitUntil:
+                visible: '^متابعة عبر الجوال$'
+                timeout: 10000
+      - runFlow:
+          when:
+            visible: '^متابعة عبر الجوال$'
+          commands:
+            - tapOn: '^متابعة عبر الجوال$'
+      - extendedWaitUntil:
+          visible: '^ادخل رقم الجوال$'
+          timeout: 15000
+      - runFlow:
+          when:
+            true: ${QA_COUNTRY == 'Saudi'}
+          commands:
+            - tapOn: '^\+20$'
+            - extendedWaitUntil:
+                visible: '^(?s)المملكة العربية السعودية\s+966\+$'
+                timeout: 10000
+            - tapOn: '^(?s)المملكة العربية السعودية\s+966\+$'
+            - assertVisible: '^\+966$'
+      - tapOn:
+          point: '63%,39%'
+      - eraseText
+      - inputText: ${QA_PHONE_NATIONAL}
+      - hideKeyboard
+      - tapOn: '^متابعة$'
+      - extendedWaitUntil:
+          visible: '^ادخل الكود$'
+          timeout: 20000
+      - runFlow:
+          when:
+            true: ${QA_STOP_AT != 'otp'}
+          commands:
+            - tapOn:
+                point: '50%,40%'
+            - inputText: ${QA_OTP}
+            - extendedWaitUntil:
+                visible: '^أهلاً بك!$|^ابحث عن منتجات، مشاهير.*$|^(?s)2/1.*$'
+                timeout: 20000
+- runFlow:
+    when:
+      true: ${QA_STOP_AT != 'otp'}
+    commands:
+      # Profile onboarding step (shown for brand-new accounts)
+      - runFlow:
+          when:
+            visible: '^أهلاً بك!$'
+          commands:
+            - runFlow:
+                when:
+                  notVisible: '^QA Mojab EG$'
+                commands:
+                  - tapOn: '^الاسم$'
+                  - inputText: ${QA_NAME}
+                  - hideKeyboard
+            - runFlow:
+                when:
+                  notVisible: '^qa\.mojab\..*@example\.com$'
+                commands:
+                  - tapOn: '^الإيميل\*?$'
+                  - eraseText: 40
+                  - inputText: ${QA_EMAIL}
+                  - hideKeyboard
+            - runFlow:
+                when:
+                  notVisible: '^\d{4}-\d{2}-\d{2}$'
+                commands:
+                  - tapOn:
+                      point: '50%,46%'
+                  - tapOn:
+                      point: '17%,79%'
+            - tapOn: '^ذكر$'
+            - tapOn:
+                point: '93%,78%'
+            - scrollUntilVisible:
+                element:
+                  text: '^متابعة$'
+                direction: DOWN
+                timeout: 10000
+            - tapOn: '^متابعة$'
+            - extendedWaitUntil:
+                visible: '^فعّل الموقع لتجربة أدق$|^(?s)2/1.*$|^ابحث عن منتجات، مشاهير.*$'
+                timeout: 15000
+      # Location prompt: NEVER enable OS location permission; always choose manual address entry and tap Don't allow
+      - runFlow:
+          when:
+            visible: '^فعّل الموقع لتجربة أدق$'
+          commands:
+            - tapOn: '^ادخل العنوان يدويا$'
+            - extendedWaitUntil:
+                visible: '^Don''t allow$|^إضافة عنوان جديد$'
+                timeout: 15000
+      - runFlow:
+          when:
+            visible: '^Don''t allow$'
+          commands:
+            - tapOn: '^Don''t allow$'
+            - launchApp:
+                clearState: false
+                permissions: {}
+            - extendedWaitUntil:
+                visible: '^إضافة عنوان جديد$|^فعّل الموقع لتجربة أدق$|^(?s)2/1\s+ما هي اهتماماتك؟.*$|^ابحث عن منتجات، مشاهير.*$'
+                timeout: 15000
+      - runFlow:
+          when:
+            visible: '^فعّل الموقع لتجربة أدق$'
+          commands:
+            - tapOn: '^ادخل العنوان يدويا$'
+            - runFlow:
+                when:
+                  visible: '^Don''t allow$'
+                commands:
+                  - tapOn: '^Don''t allow$'
+                  - launchApp:
+                      clearState: false
+                      permissions: {}
+            - extendedWaitUntil:
+                visible: '^إضافة عنوان جديد$|^فعّل الموقع لتجربة أدق$|^(?s)2/1\s+ما هي اهتماماتك؟.*$|^ابحث عن منتجات، مشاهير.*$'
+                timeout: 15000
+      - runFlow:
+          when:
+            visible: '^فعّل الموقع لتجربة أدق$'
+          commands:
+            - tapOn: '^ادخل العنوان يدويا$'
+            - runFlow:
+                when:
+                  visible: '^Don''t allow$'
+                commands:
+                  - tapOn: '^Don''t allow$'
+                  - launchApp:
+                      clearState: false
+                      permissions: {}
+            - extendedWaitUntil:
+                visible: '^إضافة عنوان جديد$|^(?s)2/1\s+ما هي اهتماماتك؟.*$|^ابحث عن منتجات، مشاهير.*$'
+                timeout: 15000
+      - runFlow:
+          when:
+            visible: '^إضافة عنوان جديد$'
+          commands:
+            - tapOn:
+                point: '50%,16%'
+            - inputText: ${QA_CITY}
+            - pressKey: ENTER
+            - extendedWaitUntil:
+                visible: '^رقم المبني$'
+                timeout: 15000
+            - tapOn: '^رقم المبني$'
+            - inputText: '1234'
+            - hideKeyboard
+            - tapOn: '^(?s)النوع.*$'
+            - extendedWaitUntil:
+                visible: '^عمل$'
+                timeout: 10000
+            - tapOn: '^عمل$'
+            - scrollUntilVisible:
+                element:
+                  text: '^تاكيد$'
+                direction: DOWN
+                timeout: 10000
+            - tapOn: '^تاكيد$'
+            - extendedWaitUntil:
+                visible: '^(?s)2/1\s+ما هي اهتماماتك؟.*$|^ابحث عن منتجات، مشاهير.*$'
+                timeout: 20000
+      # Personalization step 1/2 (Interests)
+      - runFlow:
+          when:
+            true: ${QA_STOP_AT == 'celebrities' || QA_STOP_AT == 'home'}
+            visible: '^(?s)2/1\s+ما هي اهتماماتك؟.*$'
+          commands:
+            - tapOn: '^تخطي$'
+            - extendedWaitUntil:
+                visible: '^من هم المفضلين لك؟$'
+                timeout: 15000
+            - extendedWaitUntil:
+                visible: '^2/2$'
+                timeout: 10000
+      # Personalization step 2/2 (Celebrities)
+      - runFlow:
+          when:
+            true: ${QA_STOP_AT == 'home'}
+            visible: '^من هم المفضلين لك؟$'
+          commands:
+            - tapOn: '^تخطي$'
+            - extendedWaitUntil:
+                visible: '^ليس الآن$|^ابحث عن منتجات، مشاهير.*$'
+                timeout: 20000
+            - runFlow:
+                when:
+                  visible: '^ليس الآن$'
+                commands:
+                  - tapOn: '^ليس الآن$'
+            - extendedWaitUntil:
+                visible: '^ابحث عن منتجات، مشاهير.*$'
+                timeout: 20000

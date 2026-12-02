@@ -1,0 +1,28 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-043
+tags: [pilot, home, discovery]
+properties:
+  testCaseId: MOJ-TC-043
+---
+- runFlow: ../../reusable/assert-guest-home.yaml
+# The banner and Shop now CTA are both rendered as artwork, without accessibility
+# nodes. Use the verified Samsung-relative CTA point; the exact destination remains asserted.
+- tapOn:
+    point: '50%,70%'
+    label: Tap the visible Shop now CTA on the first Home campaign banner
+- assertVisible:
+    text: '^مجموعة الصيف$'
+    label: 'Shop now opens the selected Summer campaign'
+- assertVisible:
+    text: '^(?:عرض الكل|جميع المنتجات)$'
+    label: 'Campaign destination provides a product-list route'
+- pressKey: back
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: 'Back restores the selected Home tab'
+- assertVisible:
+    text: '^ابحث عن منتجات، مشاهير.*$'
+    label: 'Home search remains usable after returning from the campaign'
+- runFlow: ../../reusable/assert-guest-home.yaml

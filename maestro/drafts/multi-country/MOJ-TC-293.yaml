@@ -1,0 +1,68 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-293
+tags: [draft, multi-country, account-required]
+properties:
+  testCaseId: MOJ-TC-293
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1032, E1034, E3281, E3286, E3290, E3292, E3300'
+onFlowComplete:
+  # Always return the app to Egypt (guest "البلد" or account "البلد⏎<country>" row).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - scrollUntilVisible:
+      element:
+        text: '^(?s)البلد(?:\s+.*)?$'
+      direction: DOWN
+      timeout: 15000
+  - tapOn: '^(?s)البلد(?:\s+.*)?$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Visibility follows approved policy; historical amount/currency is not silently converted or relabeled.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)البلد(?:\s+.*)?$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الطلبات.*$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)الطلبات.*$'
+- tapOn: '^(?s)سجل الطلبات.*$'
+- assertVisible:
+    text: '^(?s)تم التوصيل.*x2\s+نايكي\s+حذاء سنيكرز نسائي - أسود - M\s+5,472 ج\.م$'
+    label: 'The Egypt order keeps its original 5,472 EGP after switching to Saudi Arabia'
+- assertNotVisible:
+    text: '^(?s).*حذاء سنيكرز نسائي - أسود - M.*.*$'
+    label: The historical amount is not relabeled in riyals
+- runFlow: ../../reusable/start-at-home.yaml

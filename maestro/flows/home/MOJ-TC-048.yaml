@@ -1,0 +1,67 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-048
+tags: [pilot, home]
+properties:
+  testCaseId: MOJ-TC-048
+---
+# On the Samsung, the selected nav item measures 201px tall and the others 116px.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^المشاهير$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^جميع المشاهير$'
+    label: Celebrities directory opens
+- assertVisible:
+    text: '^المشاهير$'
+    height: 201
+    tolerance: 12
+    label: Celebrities tab is selected
+- tapOn:
+    text: '^الفئات$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^الفئات\s+(?:نساء|رجال|علامات تجارية)$'
+    label: Categories opens
+- assertVisible:
+    text: '^الفئات$'
+    height: 201
+    tolerance: 12
+    label: Categories tab is selected
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^السلة$'
+    height: 2340
+    tolerance: 32
+    label: Cart screen opens
+- assertVisible:
+    text: '^السلة$'
+    height: 201
+    tolerance: 12
+    label: Cart tab is selected
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^تسجيل (?:ال)?دخول$'
+    label: Guest Account opens
+- assertVisible:
+    text: '^حسابـي$'
+    height: 201
+    tolerance: 12
+    label: Account tab is selected
+- runFlow: ../../reusable/start-at-home.yaml
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: Home tab is selected again
+- assertVisible:
+    text: '^تسوق (?:الان|الآن)$'
+    label: Home shopping content returns

@@ -1,0 +1,19 @@
+appId: com.mojab.mojab_app
+---
+- runFlow:
+    when:
+      visible: '^(?:متابعة كزائر|اكتشف معجب)$'
+    commands:
+      - tapOn: '^(?:متابعة كزائر|اكتشف معجب)$'
+- runFlow:
+    when:
+      visible: '^تابع كل جديد$'
+    commands:
+      - tapOn: '^ليس الآن$'
+- runFlow:
+    when:
+      visible:
+        id: 'com.android.permissioncontroller:id/permission_deny_button'
+    commands:
+      - tapOn:
+          id: 'com.android.permissioncontroller:id/permission_deny_button'

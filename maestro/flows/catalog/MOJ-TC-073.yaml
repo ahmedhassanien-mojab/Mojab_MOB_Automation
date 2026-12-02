@@ -1,0 +1,94 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-073
+tags: [pilot, catalog, filter]
+properties:
+  testCaseId: MOJ-TC-073
+---
+# Promoted from maestro/drafts/catalog/MOJ-TC-073.yaml on 2026-11-20 after two isolated draft passes
+# on UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Manual expected result: results match the selected brand; the chip reflects it; clearing restores
+# the unfiltered scope.
+# Route: empty guest cart -> "Shop products" -> full catalog (the route MOJ-TC-147 passes on UI36;
+# manual E037 shows the same listing). The unfiltered total is captured at runtime instead of the
+# stale UI29 "229". Nike's 14 products match the manual run and MOJ-TC-111 on UI36 (2026-11-20).
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: 'Prerequisite: Shop products opens the full catalog'
+- copyTextFrom:
+    text: '^[0-9]+ منتج$'
+- assertVisible:
+    text: '^[0-9]+ منتج$'
+    label: 'Prerequisite: full catalog shows its unfiltered product count'
+# Steps 1-2: open the brand filter and search for the brand (manual E766 typed "Nike").
+- tapOn: '^ماركات$'
+# Sync (2026-11-20 search-step probe): wait for the brand sheet to finish opening before focusing
+# and typing; event-based, not a fixed delay.
+- extendedWaitUntil:
+    visible: '^تطبيق$'
+    timeout: 10000
+# Manual E765 shows the unlabelled brand search field at [100,777][929,822] on the Samsung.
+- tapOn:
+    point: '48%,34%'
+    label: Focus the brand search field on the Samsung viewport
+- inputText: 'Nike'
+# After the search, manual E766/E768 show the brand entry labelled in Latin script: "Nike⏎14 منتج".
+- tapOn: '^Nike\s+14 منتج$'
+# Step 3: apply.
+- tapOn: '^تطبيق$'
+# Step 4: inspect the chip and results.
+- assertVisible:
+    text: '^ماركات\s+1$'
+    label: Brand filter chip shows one active brand
+- assertVisible:
+    text: '^14 منتج$'
+    label: Filtered results show the Nike product count
+- assertVisible:
+    text: '^(?s)نايكي\s+.+\s+[0-9,]+ ج\.م$'
+    label: Filtered result cards belong to Nike
+- assertNotVisible:
+    text: '^(?s)(?!نايكي\s)[^\n]+\n[^\n]+\n[0-9,]+ ج\.م$'
+    label: No non-Nike card is visible in the filtered results
+- swipe:
+    direction: UP
+- assertNotVisible:
+    text: '^(?s)(?!نايكي\s)[^\n]+\n[^\n]+\n[0-9,]+ ج\.م$'
+    label: No non-Nike card appears further down the filtered results
+# 14 cards span about three screens (manual E770-E775 scrolled through all of them).
+- swipe:
+    direction: UP
+- assertNotVisible:
+    text: '^(?s)(?!نايكي\s)[^\n]+\n[^\n]+\n[0-9,]+ ج\.م$'
+    label: No non-Nike card appears at the end of the filtered results
+# Step 5: clear the brand filter.
+- scrollUntilVisible:
+    element:
+      text: '^ماركات\s+1$'
+    direction: UP
+    timeout: 12000
+- tapOn: '^ماركات\s+1$'
+- tapOn: '^مسح$'
+# R10 sync: wait (event-based, not a fixed delay) for the filtered count to leave before comparing
+# the restored total; the 2026-11-20 probe showed Clear restores the count once the list settles.
+- extendedWaitUntil:
+    notVisible: '^14 منتج$'
+    timeout: 15000
+- assertVisible:
+    text: '^${maestro.copiedText}$'
+    label: Clearing restores the unfiltered product count
+- assertVisible:
+    text: '^ماركات$'
+    label: Clearing removes the active brand badge
+- assertNotVisible:
+    text: '^ماركات\s+1$'
+    label: No active brand count remains after clearing
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

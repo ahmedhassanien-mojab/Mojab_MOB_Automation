@@ -1,0 +1,33 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-203
+tags: [draft, checkout, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-203
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E1889, E1890, E2186, E2187'
+---
+# Manual expected result: Tracking opens intended order; Continue shopping reaches usable catalog/home without resubmitting payment.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الطلبات.*$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)الطلبات.*$'
+- assertVisible:
+    text: '^طلباتي$'
+    label: The orders list that Track order leads to is reachable
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: order confirmation "تم تاكيد طلبك بنجاح!" with "متابعة التسوق" / "تتبع طلبك" (E1889/E2186) requires placing an order.
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

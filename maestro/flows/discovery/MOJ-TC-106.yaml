@@ -1,0 +1,50 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-106
+tags: [pilot, discovery, brands]
+properties:
+  testCaseId: MOJ-TC-106
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^المشاهير$'
+    height: 116
+    tolerance: 12
+- tapOn:
+    point: '9%,8%'
+    label: Open the directory search control verified on Samsung
+- tapOn:
+    point: '40%,8%'
+    label: Focus the directory search field verified on Samsung
+- inputText: 'عمرو دياب'
+- assertVisible:
+    focused: true
+    label: Exact Arabic celebrity name is entered
+- tapOn:
+    point: '82%,18%'
+    label: Open the visible Amr Diab directory suggestion
+- assertVisible:
+    text: '^(?s)عمرو دياب\s+.*'
+    label: Amr Diab profile opens from the directory
+- scrollUntilVisible:
+    element:
+      text: '^الماركات المفضلة$'
+    centerElement: true
+    timeout: 12000
+- assertVisible:
+    text: '^ماسيمو دوتي$'
+    label: Massimo Dutti appears in Amr Diab's favorite brands
+- tapOn: '^ماسيمو دوتي$'
+- assertVisible:
+    text: '^(?s)ماسيمو دوتي\s+15 منتجات\s+\|.*$'
+    label: Favorite brand opens the matching brand profile
+- assertVisible:
+    text: '^(?s)ماسيمو دوتي\s+15 منتجات\s+\|.*$'
+    label: Massimo Dutti brand profile displays its recorded product count
+- pressKey: back
+- assertVisible:
+    text: '^(?s)عمرو دياب\s+.*'
+    label: Back restores the Amr Diab profile
+- assertVisible:
+    text: '^ماسيمو دوتي$'
+    label: Back restores the favorite-brand context
+- runFlow: ../../reusable/start-at-home.yaml

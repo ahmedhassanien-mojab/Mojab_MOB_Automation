@@ -1,0 +1,108 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-176
+tags: [draft, checkout, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-176
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E1339, E1341, E1343, E1345, E1354, E1357, E1359, E1360'
+---
+# Manual expected result: Invalid required contact details do not silently pass; country-aware validation is clear.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty account cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'Casio'
+- pressKey: ENTER
+- tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+- assertVisible:
+    text: '^كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+    label: 'Prerequisite: Casio A168WA PDP opens'
+- tapOn: '^(?s)أضف إلى السلة\s+2,600 ج\.م$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- tapOn: '^متابعة للدفع$'
+- extendedWaitUntil:
+    visible: '^الدفع$'
+    timeout: 15000
+- assertVisible:
+    text: '^الدفع$'
+    label: 'Prerequisite: authenticated checkout opens'
+- tapOn: '^(?s)بيانات المستلم.*$'
+- assertVisible:
+    text: '^بيانات المستلم$'
+    label: 'Prerequisite: recipient editor opens'
+- assertVisible:
+    text: '^حفظ$'
+    enabled: false
+    label: Save is disabled with empty recipient fields
+- tapOn:
+    point: '50%,68%'
+    label: Focus the recipient name field
+- inputText: 'QA Recipient R14'
+- tapOn:
+    point: '63%,76%'
+    label: Focus the recipient phone field
+- inputText: 'ab'
+- hideKeyboard
+- assertVisible:
+    text: '^حفظ$'
+    enabled: false
+    label: Alphabetic phone input keeps Save disabled
+- tapOn:
+    point: '63%,76%'
+    label: Refocus the recipient phone field
+- eraseText
+- inputText: '12'
+- hideKeyboard
+- assertVisible:
+    text: '^حفظ$'
+    enabled: false
+    label: A two-digit phone keeps Save disabled
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^بيانات المستلم$'
+    commands:
+      - pressKey: back
+- assertVisible:
+    text: '^(?s)بيانات المستلم\s+أضف بيانات المستلم.*$'
+    label: Cancelling leaves Checkout asking to add a recipient
+- runFlow:
+    when:
+      visible: '^الدفع$'
+    commands:
+      - pressKey: back
+# Cleanup: remove every QA line (first-line left control; confirm "حذف" when asked).
+- repeat:
+    while:
+      notVisible: '^سلتك فارغة$'
+    times: 12
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Decrease or delete the first QA cart line
+      - runFlow:
+          when:
+            visible: '^حذف$'
+          commands:
+            - tapOn: '^حذف$'
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: valid-number partition and +966/+20 switching (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

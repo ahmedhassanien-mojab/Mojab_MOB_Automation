@@ -1,0 +1,31 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-045
+tags: [pilot, home, discovery]
+properties:
+  testCaseId: MOJ-TC-045
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- scrollUntilVisible:
+    element:
+      text: '^مشاهير (?:أ|ا)كثر رواج[^\n]*\s+عرض الكل$'
+    centerElement: true
+    timeout: 12000
+# The header and carousel share a single accessibility element in the Arabic layout.
+- tapOn:
+    text: '^مشاهير (?:أ|ا)كثر رواج[^\n]*\s+عرض الكل$'
+    point: '18%,17%'
+- assertVisible:
+    text: '^جميع المشاهير$'
+    label: Trending View All opens celebrities directory
+- assertVisible:
+    text: '^ميريام فارس$'
+    label: 'Prerequisite: Miryam Fares is published in the directory'
+- tapOn: '^ميريام فارس$'
+- assertVisible:
+    text: '^(?s)ميريام فارس\s+.*مغنية.*'
+    label: Selected celebrity profile has the correct identity
+- assertVisible:
+    text: '^\s*المختارات\s*$'
+    label: Celebrity profile displays its collection tabs
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

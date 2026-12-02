@@ -1,0 +1,57 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-019
+tags: [draft, authentication, account-required]
+properties:
+  testCaseId: MOJ-TC-019
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E376, E378, E380, E382'
+---
+# Manual expected result: Session persists according to approved lifetime and belongs to the same identity.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- assertVisible:
+    text: '^QA Mojab EG$'
+    label: 'Prerequisite: dedicated identity is shown'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- tapOn: '^مشاهير$'
+- assertVisible:
+    text: '^جو روجان$'
+    label: 'Prerequisite: Joe Rogan is a celebrity favorite'
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: After relaunch Account is still signed in
+- assertVisible:
+    text: '^QA Mojab EG$'
+    label: The session belongs to the same identity
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: No re-authentication invitation is shown
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- tapOn: '^مشاهير$'
+- assertVisible:
+    text: '^جو روجان$'
+    label: The same celebrity favorite loads after relaunch
+- runFlow: ../../reusable/start-at-home.yaml

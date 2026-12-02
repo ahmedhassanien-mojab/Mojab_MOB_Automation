@@ -1,0 +1,30 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-071
+tags: [pilot, catalog, search, race]
+properties:
+  testCaseId: MOJ-TC-071
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: The search field is focused before rapid edits
+- inputText: 'Nike'
+- eraseText: 4
+- inputText: 'Adele'
+- assertVisible:
+    text: '^Adele$'
+    label: The final live-search query is Adele
+# Remediation 2026-11-22: on UI36 the suggestion name and type form one merged label
+# "أديل⏎مشهور" (asserted by pilot MOJ-TC-065, which passes); the separate-node selectors never match.
+- assertVisible:
+    text: '^(?s)أديل\s+مشهور$'
+    label: The final celebrity suggestion belongs to Adele
+- assertVisible:
+    text: '^(?s)أديل\s+مشهور$'
+    label: Adele is categorized as a celebrity suggestion
+- assertNotVisible:
+    text: '^Nike$'
+    label: The superseded Nike suggestion is absent
+- runFlow: ../../reusable/start-at-home.yaml

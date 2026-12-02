@@ -1,0 +1,67 @@
+appId: com.mojab.mojab_app
+name: qa-seed-favorite
+# Reusable idempotent favorite seeder & verified cleanup for dedicated QA accounts.
+# Pass -e QA_FAV_ACTION=add (default) or -e QA_FAV_ACTION=remove.
+---
+- runFlow: ../../../maestro/reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^المفضلة$'
+- extendedWaitUntil:
+    visible: '^مفضلتي$'
+    timeout: 15000
+- runFlow:
+    when:
+      true: ${QA_FAV_ACTION != 'remove'}
+      visible: '^لا توجد منتجات مفضلة$'
+    commands:
+      - runFlow: ../../../maestro/reusable/start-at-home.yaml
+      - tapOn: '^ابحث عن منتجات، مشاهير.*$'
+      - tapOn: '^ابحث عن منتجات، مشاهير.*$'
+      - eraseText: 20
+      - inputText: 'Casio'
+      - pressKey: ENTER
+      - extendedWaitUntil:
+          visible: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+          timeout: 20000
+      - tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+      - extendedWaitUntil:
+          visible: '^كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+          timeout: 15000
+      - tapOn:
+          point: '20%,60%'
+      - runFlow: ../../../maestro/reusable/start-at-home.yaml
+      - tapOn:
+          text: '^حسابـي$'
+          height: 116
+          tolerance: 12
+      - tapOn: '^المفضلة$'
+      - extendedWaitUntil:
+          visible: '^مجموعات$'
+          timeout: 15000
+- runFlow:
+    when:
+      true: ${QA_FAV_ACTION == 'remove'}
+      visible: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+    commands:
+      - tapOn: '^(?s)كاسيو\s+كاسيو A168WA - فضي.*$'
+      - extendedWaitUntil:
+          visible: '^كاسيو A168WA - فضي - 36 مم - كوارتز - ستانلس ستيل$'
+          timeout: 15000
+      - tapOn:
+          point: '20%,60%'
+      - runFlow: ../../../maestro/reusable/start-at-home.yaml
+      - tapOn:
+          text: '^حسابـي$'
+          height: 116
+          tolerance: 12
+      - tapOn: '^المفضلة$'
+      - extendedWaitUntil:
+          visible: '^لا توجد منتجات مفضلة$'
+          timeout: 15000
+- runFlow: ../../../maestro/reusable/start-at-home.yaml

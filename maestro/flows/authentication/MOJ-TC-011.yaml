@@ -1,0 +1,86 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-011
+tags: [pilot, authentication, signed-out-entry]
+properties:
+  testCaseId: MOJ-TC-011
+---
+# Promoted from maestro/drafts/authentication/MOJ-TC-011.yaml on 2026-11-22 after two isolated draft passes (revision 8fe6e74e) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Manual expected result: prefix and input remain consistent; stale country state cannot silently
+# target a different identity.
+# Uses only the synthetic incomplete digits 1012, which cannot be a complete phone number, and never
+# taps Continue, so no verification code is requested. The manual run's later OTP sign-in with the
+# authorized identity is outside this draft.
+# The country picker rows read "المملكة العربية السعودية⏎966+" and "مصر⏎20+" (E1200/E1203); the form
+# prefix reads "+966" or "+20" (E1201/E1204).
+# Risk: manual dumps redact the typed value, so the exact rendering of the retained digits ("1012")
+# is unverified.
+# Remediation 2026-11-22: on UI36 a signed-out start shows the Welcome screen ("تسجيل دخول" / "اكتشف معجب",
+# manual E085/E086); the sign-in choices (E1074) open from its "تسجيل دخول" button. Tap it only when shown.
+- runFlow:
+    when:
+      visible: '^تسجيل دخول$'
+      notVisible: '^متابعة كزائر$'
+    commands:
+      - tapOn: '^تسجيل دخول$'
+      - extendedWaitUntil:
+          visible: '^متابعة عبر الجوال$'
+          timeout: 10000
+- runFlow: ../../reusable/open-egypt-phone-form.yaml
+- tapOn:
+    point: '63%,39%'
+    label: Focus the Egypt phone field on the Samsung
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: phone field has focus'
+# Step 1: enter synthetic incomplete digits under Egypt.
+- eraseText
+- inputText: '1012'
+- assertVisible:
+    text: '^1012$'
+    label: 'Prerequisite: synthetic digits are entered under Egypt'
+- hideKeyboard
+# Step 2: switch to Saudi Arabia.
+- tapOn: '^\+20$'
+- assertVisible:
+    text: '^اختر الدولة$'
+    label: Country picker opens from the prefix
+- tapOn: '^(?s)المملكة العربية السعودية\s+966\+$'
+# Step 3: inspect prefix and retained digits (E1201/E1202).
+- assertVisible:
+    text: '^\+966$'
+    label: Saudi prefix replaces the Egypt prefix
+- assertNotVisible:
+    text: '^\+20$'
+    label: Egypt prefix is no longer shown
+- assertVisible:
+    text: '^1012$'
+    label: Entered digits are retained unchanged after switching to Saudi Arabia
+- assertVisible:
+    text: '^متابعة$'
+    enabled: false
+    label: Continue stays disabled for the incomplete Saudi number
+# Step 4: return to Egypt (E1203/E1204).
+- tapOn: '^\+966$'
+- tapOn: '^(?s)مصر\s+20\+$'
+- assertVisible:
+    text: '^\+20$'
+    label: Returning to Egypt restores the +20 prefix
+- assertNotVisible:
+    text: '^\+966$'
+    label: Saudi prefix is no longer shown after returning
+- assertVisible:
+    text: '^1012$'
+    label: Digits stay unchanged without a duplicated country code
+- assertVisible:
+    text: '^متابعة$'
+    enabled: false
+    label: Continue stays disabled for the incomplete Egypt number
+# Leave the form without requesting a code.
+- tapOn:
+    point: '63%,39%'
+    label: Refocus the phone field to clear the synthetic digits
+- eraseText
+- hideKeyboard
+- pressKey: back
+- runFlow: ../../reusable/assert-signed-out-entry.yaml

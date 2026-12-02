@@ -1,0 +1,94 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-047
+tags: [pilot, home, carousel]
+properties:
+  testCaseId: MOJ-TC-047
+---
+- runFlow: ../../reusable/fresh-guest-home.yaml
+- scrollUntilVisible:
+    element:
+      text: '^(?s)اكتشف الاطلالات الساحرة\s+عرض الكل$'
+    centerElement: true
+    timeout: 30000
+- swipe:
+    start: '85%,60%'
+    end: '20%,60%'
+    duration: 300
+- swipe:
+    start: '85%,60%'
+    end: '20%,60%'
+    duration: 300
+- swipe:
+    start: '85%,60%'
+    end: '20%,60%'
+    duration: 300
+- swipe:
+    start: '85%,60%'
+    end: '20%,60%'
+    duration: 300
+- swipe:
+    start: '85%,60%'
+    end: '20%,60%'
+    duration: 300
+- assertVisible:
+    text: '^(?s)حفل الألماس في بريق الخليج\s+أحلام$'
+    label: First reachable look card is present
+- assertVisible:
+    text: '^(?s)حفل الألماس في بريق الخليج\s+أحلام$'
+    label: Carousel stays at its first boundary
+- tapOn: '^(?s)حفل الألماس في بريق الخليج\s+أحلام$'
+- assertVisible:
+    text: '^أحلام$'
+    label: Last reachable look card opens its matching profile
+- assertVisible:
+    text: '^حفل الألماس في بريق الخليج$'
+    label: Open look page keeps the selected card identity
+- pressKey: back
+- assertVisible:
+    text: '^(?s)حفل الألماس في بريق الخليج\s+أحلام$'
+    label: Back returns to the look carousel boundary
+- swipe:
+    start: '85%,60%'
+    end: '20%,60%'
+    duration: 300
+- assertVisible:
+    text: '^(?s)حفل الألماس في بريق الخليج\s+أحلام$'
+    label: Repeated outward swipe stays at the first boundary
+- swipe:
+    start: '20%,60%'
+    end: '85%,60%'
+    duration: 300
+- swipe:
+    start: '20%,60%'
+    end: '85%,60%'
+    duration: 300
+- swipe:
+    start: '20%,60%'
+    end: '85%,60%'
+    duration: 300
+- swipe:
+    start: '20%,60%'
+    end: '85%,60%'
+    duration: 300
+- swipe:
+    start: '20%,60%'
+    end: '85%,60%'
+    duration: 300
+- assertVisible:
+    text: '^تسوق منتجات سيلينا غوميز$'
+    label: Reverse traversal reaches the opposite look card
+- swipe:
+    start: '20%,60%'
+    end: '85%,60%'
+    duration: 300
+- assertVisible:
+    text: '^تسوق منتجات سيلينا غوميز$'
+    label: Carousel stays at its opposite boundary
+- swipe:
+    direction: DOWN
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: Vertical Home scrolling remains usable
+- runFlow: ../../reusable/start-at-home.yaml

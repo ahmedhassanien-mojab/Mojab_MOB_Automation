@@ -1,0 +1,63 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-145
+tags: [draft, wishlist, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-145
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E644, E645, E646, E647, E648'
+---
+# Manual expected result: Group disappears and stale link receives documented deleted-content handling; unrelated groups remain.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- assertVisible:
+    text: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+2,400 ج\.م$'
+    label: 'Prerequisite: white/S sneaker is a product favorite'
+- tapOn: '^(?s)أنشئ مجموعة\s+إضافة مجموعة جديدة$'
+- assertVisible:
+    text: '^(?s)ما اسم المجموعة.*$'
+    label: 'Prerequisite: group name sheet opens'
+- tapOn:
+    point: '50%,81%'
+    label: Focus the group name field (E526 EditText bounds)
+- inputText: 'QA-R14-DELETE'
+- hideKeyboard
+- tapOn: '^انشاء$'
+- pressKey: back
+- tapOn: '^(?s)QA-R14-DELETE\s+0 منتج.*$'
+- tapOn:
+    point: '9%,8%'
+    label: Open the unlabelled group menu (E535; R11 draft MOJ-TC-144)
+- assertVisible:
+    text: '^اعادة تسمية$'
+    label: 'Prerequisite: group menu is open'
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^حذف المجموعة؟$'
+    label: Delete asks for confirmation
+- assertVisible:
+    text: '^ستُحذف المجموعة أيضاً لدى كل من شاركتها معهم\.$'
+    label: Confirmation warns that shared copies are deleted too
+- tapOn: '^حذف$'
+- assertNotVisible:
+    text: '^(?s)QA-R14-DELETE\s+[0-9]+ منتج.*$'
+    label: The deleted group disappears from Favorites
+- assertVisible:
+    text: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+2,400 ج\.م$'
+    label: The unrelated product favorite remains
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: open the stale share link of the deleted group (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

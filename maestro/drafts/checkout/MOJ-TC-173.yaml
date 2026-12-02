@@ -1,0 +1,32 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-173
+tags: [draft, checkout, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-173
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E2397, E2470, E2474, E2475, E2478'
+---
+# Manual expected result: Delivery restriction is explicit and unsupported geography cannot bypass checkout validation.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد\s+مصر$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)البلد\s+مصر$'
+    label: Account country is Egypt before the attempt
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: open Add address, search "Times Square New York", fill QA building/type/marker, confirm twice and assert the outside-country message (E2478); nothing is saved.
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

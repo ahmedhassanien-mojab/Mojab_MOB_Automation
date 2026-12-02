@@ -1,0 +1,36 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-243
+tags: [draft, orders, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-243
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E3233, E3235, E3236, E3244, E3245'
+---
+# Manual expected result: No duplicate return/refund entitlement is created for same purchased units.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المرتجعات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: 'Prerequisite: Returns list opens'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: Returns list is reachable
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: double-confirm a return, assert one returns card and "المنتج غير مؤهل للإرجاع" on reopening (E3236/E3245).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

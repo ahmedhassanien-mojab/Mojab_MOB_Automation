@@ -1,0 +1,29 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-031
+tags: [pilot, personalization, registration-required]
+properties:
+  testCaseId: MOJ-TC-031
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a fresh dedicated registration paused at the Interests step (1 of 2); selectors from manual E249-E260'
+---
+# Manual expected result: Skip advances without forcing a selection.
+# Prerequisite: a fresh dedicated QA registration (authorized identity, OTP handled by the user) is
+# open at the Interests step with no interest selected. The flow does not relaunch the app.
+# Selection state is not exposed in the accessibility tree, so only the Skip outcome is asserted.
+- assertVisible:
+    text: '^(?s)2/1\s+ما هي اهتماماتك؟\s+.*$'
+    label: 'Prerequisite: personalization Interests step (1 of 2) is open'
+- assertVisible:
+    text: '^تخطي$'
+    label: Interests step offers Skip
+# Step 2: Skip.
+- tapOn: '^تخطي$'
+# Step 3: the celebrity step loads without requiring an interest (E260).
+- assertVisible:
+    text: '^2/2$'
+    label: Skip advances to personalization step 2 of 2
+- assertVisible:
+    text: '^من هم المفضلين لك؟$'
+    label: The celebrity step opens
+- assertNotVisible:
+    text: '^(?s)2/1\s+ما هي اهتماماتك؟.*$'
+    label: The Interests step is left without a selection

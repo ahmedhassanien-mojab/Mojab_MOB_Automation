@@ -1,0 +1,25 @@
+appId: com.mojab.mojab_app
+---
+- runFlow: start-at-home.yaml
+- tapOn:
+    text: '^الفئات$'
+    height: 116
+    tolerance: 12
+# The active Categories segment is exposed only inside the merged screen label
+# "الفئات⏎<segment>", so Brands has no standalone node when it is already selected
+# (Phase T3 diagnosis; same pattern as MOJ-TC-054). Tap it only when it is not active.
+- runFlow:
+    when:
+      visible: '^علامات تجارية$'
+    commands:
+      - tapOn: '^علامات تجارية$'
+- assertVisible:
+    text: '^الفئات\s+علامات تجارية$'
+    label: 'Prerequisite: Brands is the active Categories segment'
+- assertVisible:
+    text: '^كاسيو$'
+    label: 'Prerequisite: Casio brand tile is published'
+- tapOn: '^كاسيو$'
+- assertVisible:
+    text: '^(?s)كاسيو.*$'
+    label: 'Prerequisite: Casio brand profile is available'

@@ -1,0 +1,16 @@
+appId: com.mojab.mojab_app
+---
+- runFlow: start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused before entering the Nike query'
+- inputText: 'Nike'
+- assertVisible:
+    text: '^(?s)نايكي\s+علامة تجارية$'
+    label: 'Prerequisite: Nike brand suggestion is published'
+- tapOn: '^(?s)نايكي\s+علامة تجارية$'
+- assertVisible:
+    text: '^(?s)نايكي\s+14 منتجات\s+\|.*$'
+    label: 'Prerequisite: Nike brand profile is available'

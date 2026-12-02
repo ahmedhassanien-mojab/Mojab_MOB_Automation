@@ -1,0 +1,58 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-008
+tags: [pilot, authentication, registration-required]
+properties:
+  testCaseId: MOJ-TC-008
+  draftStatus: 'Draft 2026-11-25 - completed using runtime Saudi QA_PHONE_NATIONAL and QA_OTP; selectors from manual evidence E2730, E2738, E2741'
+---
+# Manual expected result: Country prefix and number map to the intended identity; successful verification creates the correct session.
+- runFlow:
+    when:
+      visible: '^تسجيل دخول$'
+      notVisible: '^متابعة كزائر$'
+    commands:
+      - tapOn: '^تسجيل دخول$'
+      - extendedWaitUntil:
+          visible: '^متابعة عبر الجوال$'
+          timeout: 10000
+- runFlow: ../../reusable/open-egypt-phone-form.yaml
+- assertVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Phone entry form opens from the signed-out entry
+- assertVisible:
+    text: '^\+20$'
+    label: Egypt dial code is preselected
+- tapOn: '^\+20$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك لنرسل رمز التحقق$'
+    label: Country picker explains it is used to send the code
+- tapOn: '^(?s)المملكة العربية السعودية\s+966\+$'
+- assertVisible:
+    text: '^\+966$'
+    label: Saudi Arabia selects the +966 prefix
+- tapOn:
+    point: '63%,39%'
+    label: Focus the Saudi phone field
+- eraseText
+- inputText: ${QA_PHONE_NATIONAL}
+- hideKeyboard
+- tapOn: '^متابعة$'
+- extendedWaitUntil:
+    visible: '^ادخل الكود$'
+    timeout: 20000
+- assertVisible:
+    text: '^ادخل الكود$'
+    label: OTP verification screen opens for the Saudi test number
+- tapOn:
+    point: '50%,40%'
+    label: Focus OTP input field
+- inputText: ${QA_OTP}
+- extendedWaitUntil:
+    visible: '^أهلاً بك!$|^ابحث عن منتجات، مشاهير.*$|^2/1.*$'
+    timeout: 20000
+- assertVisible:
+    text: '^أهلاً بك!$|^ابحث عن منتجات، مشاهير.*$|^2/1.*$'
+    label: Valid Saudi OTP authenticates and opens the next onboarding or home step
+- assertNotVisible:
+    text: '^ادخل الكود$'
+    label: OTP screen closes after valid Saudi verification

@@ -1,0 +1,54 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-188
+tags: [draft, checkout, account-required]
+properties:
+  testCaseId: MOJ-TC-188
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E3946, E3954, E3957'
+onFlowComplete:
+  # Always return the app to Egypt (pilot MOJ-TC-280 hook; harmless if already Egypt).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - tapOn: '^البلد$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Payable equals approved financial formula; tax is not double-counted and rounding is consistent.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- tapOn: '^متابعة للدفع$'
+- extendedWaitUntil:
+    visible: '^الدفع$'
+    timeout: 15000
+- assertVisible:
+    text: '^الدفع$'
+    label: 'Prerequisite: authenticated checkout opens'
+- tapOn: '^(?s)شحنة رقم 1.*$'
+- assertVisible:
+    text: '^7,915\.16 .*$'
+    label: 'Shipment 1 total is 7,915.16 SAR'
+- pressKey: back
+- tapOn: '^(?s)شحنة رقم 2.*$'
+- assertVisible:
+    text: '^404\.69 .*$'
+    label: Shipment 2 total is 404.69 SAR
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^الدفع$'
+    commands:
+      - pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

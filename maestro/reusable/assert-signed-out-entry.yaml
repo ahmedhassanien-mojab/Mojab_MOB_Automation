@@ -1,0 +1,4 @@
+appId: com.mojab.mojab_app
+---
+- assertVisible: '^متابعة عبر الجوال$'
+- assertVisible: '^متابعة كزائر$'

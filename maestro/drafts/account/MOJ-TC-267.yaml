@@ -1,0 +1,35 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-267
+tags: [draft, account, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-267
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E1392, E1427, E1430, E1431, E1432, E1433, E1435, E1436, E1447, E1448'
+---
+# Manual expected result: Edits persist for intended address; default marker and checkout selection follow approved rules.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^العناوين$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^العناوين$'
+- assertVisible:
+    text: '^اختر عنوان التوصيل الأساسي$'
+    label: 'Prerequisite: saved addresses open'
+- assertVisible:
+    text: '^إضافة عنوان جديد$'
+    label: Saved addresses offer Add new address
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: create the QA address (add-address screens not recorded), edit its detail marker via "تعديل العنوان", set it default and check Account and checkout (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

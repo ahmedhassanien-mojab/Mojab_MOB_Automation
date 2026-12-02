@@ -1,0 +1,46 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-204
+tags: [pilot, orders, account-required]
+properties:
+  testCaseId: MOJ-TC-204
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account with no orders; selectors from manual E704-E706'
+---
+# Manual expected result: no stale or other-user orders appear; shopping recovery works.
+# The manual run corrected the destination to the All products catalog (not Home).
+# Prerequisite: the device is signed in to a dedicated QA account that has never placed an order.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertVisible:
+    text: '^(?s)الطلبات\s+لا يوجد طلبات سابقة$'
+    label: 'Prerequisite: Account reports no previous orders'
+# Steps 1-2: open My orders and inspect the empty state (E705).
+- tapOn: '^(?s)الطلبات\s+لا يوجد طلبات سابقة$'
+- assertVisible:
+    text: '^طلباتي$'
+    label: My orders opens
+- assertVisible:
+    text: '^لا توجد طلبات بعد$'
+    label: My orders shows its empty-state title
+- assertVisible:
+    text: '^ستظهر طلباتك هنا بعد إتمام أول عملية شراء$'
+    label: Empty copy explains orders appear after the first purchase
+- assertNotVisible:
+    text: '^(?s).*(?:قيد التحضير|تم شحنه|تم التوصيل|جاري تأكيده).*$'
+    label: No order status entries are listed
+# Step 3: Shop products (E706).
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: Shop products opens the All products catalog
+- assertVisible:
+    text: '^[0-9]+ منتج$'
+    label: Catalog shows its product count
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

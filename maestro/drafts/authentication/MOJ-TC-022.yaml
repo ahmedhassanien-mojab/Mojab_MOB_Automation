@@ -1,0 +1,21 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-022
+tags: [draft, authentication, registration-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-022
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E203, E223, E224'
+---
+# Manual expected result: Valid data is accepted and next onboarding step opens for the same identity.
+- assertVisible:
+    text: '^عرّفنا أكثر عنك$'
+    label: 'Prerequisite: fresh registration is at the profile form'
+- assertVisible:
+    text: '^الاسم$'
+    label: Profile form offers the name field
+- assertVisible:
+    text: '^الجنس\*$'
+    label: Profile form offers the required gender choice
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: enter the approved synthetic profile data, pick the date and gender, accept the terms and assert the location invitation "فعّل الموقع لتجربة أدق" (E224).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

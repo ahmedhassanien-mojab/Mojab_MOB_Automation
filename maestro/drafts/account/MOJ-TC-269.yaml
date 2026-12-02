@@ -1,0 +1,48 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-269
+tags: [draft, account, account-required]
+properties:
+  testCaseId: MOJ-TC-269
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E2490, E2492, E2503, E2506, E2508, E2511, E2512, E2521'
+---
+# Manual expected result: App uses documented fallback or requests new selection; no unrelated address is silently used.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^العناوين$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^العناوين$'
+- assertVisible:
+    text: '^اختر عنوان التوصيل الأساسي$'
+    label: 'Prerequisite: saved addresses open'
+- tapOn:
+    text: '^عرض$'
+    index: 0
+- assertVisible:
+    text: '^QA-NOV10-DEFAULT-TEMP-PUBLIC$'
+    label: 'Prerequisite: current QA address details open'
+- tapOn:
+    point: '9%,8%'
+    label: Open the unlabelled address delete control (E1460 header icon; inferred)
+- assertVisible:
+    text: '^لا يمكن حذف العنوان الحالي\. اختر عنوانًا آخر كعنوان حالي أولاً ثم احذفه\.$'
+    label: Deleting the current address is refused with guidance
+- assertVisible:
+    text: '^QA-NOV10-DEFAULT-TEMP-PUBLIC$'
+    label: The current address remains
+- pressKey: back
+- assertVisible:
+    text: '^اختر عنوان التوصيل الأساسي$'
+    label: Saved addresses list is unchanged
+- runFlow: ../../reusable/start-at-home.yaml

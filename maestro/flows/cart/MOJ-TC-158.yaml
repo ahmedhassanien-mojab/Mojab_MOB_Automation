@@ -1,0 +1,86 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-158
+tags: [pilot, cart, authentication, cart-mutation]
+properties:
+  testCaseId: MOJ-TC-158
+---
+# Manual expected result: authentication is requested before protected checkout; the cart remains
+# coherent. Manual run (E172-E177): Continue to payment required sign-in; the phone form was
+# inspected empty and cancelled back through the sign-in sheet to the unchanged dedicated cart.
+# Remediation 2026-11-22 (automation defect, evidence-based): the earlier flow never seeded a cart
+# and used labels that do not match the evidence ("متابعة إلى الدفع", "تسجيل الدخول",
+# "إدخال رقم الهاتف"). The evidence labels are "متابعة للدفع" (E163/E177), "سجّل الدخول للمتابعة"
+# (E173/E176, as matched by pilot MOJ-TC-254) and "ادخل رقم الجوال" (E175).
+# The flow seeds one QA hoodie line (the MOJ-TC-148 steps), never types a phone number, never
+# submits an order or payment, and removes its line at the end (UI36 confirm "حذف").
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart before seeding the QA line'
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- tapOn: '^(?s)أضف إلى السلة\s+748 ج\.م$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة\s+.+$'
+    label: 'Prerequisite: one QA hoodie is added'
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 4
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^متابعة للدفع$'
+    label: 'Prerequisite: dedicated guest cart contains a valid test item before checkout'
+# Steps 1-2: Continue to payment and observe the gate (E173).
+- tapOn: '^متابعة للدفع$'
+- assertVisible:
+    text: '^(?:سجّل|سجل) الدخول للمتابعة$'
+    label: Guest checkout requests authentication before protected checkout
+- tapOn: '^متابعة عبر الجوال$'
+- assertVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Guest checkout gate exposes the phone form
+# Step 3: cancel sign-in (phone form -> sign-in sheet -> cart; E176, E177).
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^(?:سجّل|سجل) الدخول للمتابعة$'
+    commands:
+      - pressKey: back
+# Step 4: the cart is unchanged.
+- assertVisible:
+    text: '^متابعة للدفع$'
+    label: Cancelling authentication returns to the same checkout-ready cart
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: The cart line is unchanged after cancelling sign-in
+- assertNotVisible:
+    text: '^(?:تم الدفع|تم تأكيد الطلب|تم تاكيد طلبك بنجاح!)$'
+    label: No order or electronic payment was submitted
+# Cleanup: remove the QA line.
+- tapOn:
+    point: '71%,37%'
+    label: Delete the QA cart line on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Cleanup: the QA line is removed and the cart is empty again'
+- runFlow: ../../reusable/start-at-home.yaml

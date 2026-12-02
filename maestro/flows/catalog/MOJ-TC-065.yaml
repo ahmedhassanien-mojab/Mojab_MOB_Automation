@@ -1,0 +1,45 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-065
+tags: [pilot, catalog, search]
+properties:
+  testCaseId: MOJ-TC-065
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused before entering the hoodie query'
+- inputText: 'هودي'
+- pressKey: ENTER
+- assertVisible:
+    text: '^10 نتيجة$'
+    label: 'Prerequisite: existing hoodie query has results before clearing'
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: 'Prerequisite: hoodie result is visible before clearing'
+# The manual Samsung hierarchy shows the clear X at x=100,y=195 on the search field.
+- tapOn:
+    point: '9%,8%'
+    label: Clear the focused query using its visible Samsung X control
+- assertVisible:
+    text: '^\s*الأكثر بحث(?:ًا|اً|ا)\s*$'
+    label: Clear returns the search page to popular queries
+- assertVisible:
+    text: '^\s*المنتجات الأكثر مبيع(?:ًا|اً|ا)\s*$'
+    label: Cleared search restores the default bestseller content
+- assertNotVisible:
+    text: '^10 نتيجة$'
+    label: Cleared search removes the previous result heading
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: cleared search field is focused before entering the replacement query'
+- inputText: 'Adele'
+- assertVisible:
+    text: '^Adele$'
+    label: Replacement query is entered after clearing
+- assertVisible:
+    text: '^(?s)أديل\s+مشهور$'
+    label: New query replaces the previous result context
+- runFlow: ../../reusable/start-at-home.yaml

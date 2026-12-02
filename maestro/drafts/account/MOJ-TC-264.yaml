@@ -1,0 +1,70 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-264
+tags: [draft, account, account-required]
+properties:
+  testCaseId: MOJ-TC-264
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E324, E326, E329, E332, E335, E336'
+---
+# Manual expected result: Invalid required data is not silently persisted; valid correction recovers.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المعلومات الشخصية$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المعلومات الشخصية$'
+- assertVisible:
+    text: '^معلومات الحساب$'
+    label: 'Prerequisite: Personal information opens'
+- tapOn:
+    point: '50%,54%'
+    label: Focus the email field (E326 EditText bounds)
+- eraseText
+- inputText: 'qa-r14-invalid'
+- hideKeyboard
+- tapOn: '^حفظ$'
+- assertVisible:
+    text: '^email must be an email$'
+    label: 'A malformed email without @ is rejected on Save'
+- tapOn:
+    point: '50%,54%'
+    label: Focus the email field (E326 EditText bounds)
+- eraseText
+- inputText: 'qa-r14@'
+- hideKeyboard
+- tapOn: '^حفظ$'
+- assertVisible:
+    text: '^email must be an email$'
+    label: A malformed email without a domain is rejected on Save
+- pressKey: back
+- runFlow:
+    when:
+      visible: '^معلومات الحساب$'
+    commands:
+      - pressKey: back
+- scrollUntilVisible:
+    element:
+      text: '^المعلومات الشخصية$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المعلومات الشخصية$'
+- assertVisible:
+    text: '^معلومات الحساب$'
+    label: 'Prerequisite: Personal information opens'
+- assertNotVisible:
+    text: '^qa-r14(?:-invalid|@)$'
+    label: Reopened form does not contain a malformed email
+- assertNotVisible:
+    text: '^email must be an email$'
+    label: Reopened form shows no stale validation error
+- runFlow: ../../reusable/start-at-home.yaml

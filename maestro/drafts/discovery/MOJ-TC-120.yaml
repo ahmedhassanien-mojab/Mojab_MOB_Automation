@@ -1,0 +1,86 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-120
+tags: [draft, discovery]
+properties:
+  testCaseId: MOJ-TC-120
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1099, E1100, E1102, E1103, E1108, E1109, E1110'
+---
+# Manual expected result: Each intended SKU is added with correct quantities; missing variants receive explicit handling.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- assertVisible:
+    focused: true
+    label: 'Prerequisite: search field is focused'
+- inputText: 'Adele'
+- tapOn: '^(?s)أديل\s+مشهور$'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: 'Prerequisite: Adele profile is published'
+- tapOn: '^\s*(?:ا|إ)طلالات\s*$'
+- swipe:
+    direction: UP
+- tapOn:
+    point: '50%,62%'
+    label: Open the visible Adele look card on the Samsung viewport
+- assertVisible:
+    text: '^ليلة الحفل$'
+    label: 'Prerequisite: Adele Night Show look is published'
+- assertVisible:
+    text: '^6 منتج$'
+    label: 'Prerequisite: look lists six products'
+- tapOn: '^(?s)اضف المنتجات للسلة\s+.*$'
+- assertVisible:
+    text: '^تم الإضافة الى السلة$'
+    label: Add all confirms the addition
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)1\s+أديداس\s+عباءة رياضية نشطة.*$'
+    label: Cart has the Adidas abaya once
+- assertVisible:
+    text: '^(?s)1\s+سترادیفاریوس\s+مولز سهل الارتداء.*$'
+    label: Cart has the Stradivarius mules once
+- assertVisible:
+    text: '^(?s)1\s+إتش آند إم\s+حقيبة توت كانفاس.*$'
+    label: 'Cart has the H&M canvas tote once'
+- assertVisible:
+    text: '^(?s)1\s+إتش آند إم\s+قبعة صوف.*$'
+    label: 'Cart has the H&M wool hat once'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)1\s+كاسيو\s+كاسيو إف-91 دبليو.*$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)1\s+شانيل\s+شانيل كوكو مادموزيل.*$'
+    label: Cart has the Chanel Coco Mademoiselle once
+- assertVisible:
+    text: '^(?s)1\s+كاسيو\s+كاسيو إف-91 دبليو.*$'
+    label: Cart has the Casio F91W once
+- scrollUntilVisible:
+    element:
+      text: '^(?s)1\s+أديداس.*$'
+    direction: UP
+    timeout: 20000
+- repeat:
+    times: 6
+    commands:
+      - tapOn:
+          point: '71%,37%'
+          label: Delete the first QA cart line on the Samsung viewport
+      - extendedWaitUntil:
+          visible: '^حذف$'
+          timeout: 10000
+      - tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

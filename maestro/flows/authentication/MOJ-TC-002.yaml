@@ -1,0 +1,56 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-002
+tags: [pilot, authentication, signed-out-entry, fresh-state]
+properties:
+  testCaseId: MOJ-TC-002
+---
+# Promoted from maestro/drafts/authentication/MOJ-TC-002.yaml on 2026-11-22 after two isolated draft passes (revision 926ceacf) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: runs right after MOJ-TC-011 (signed-out entry); taps Continue as guest or Discover Mojab, never signs in.
+# Manual expected result: Home opens without requesting an OTP; account remains guest.
+# Start state: a signed-out entry: the Welcome screen of a freshly cleared Mojab install (Mojab-only app-data
+# clear under the standing authorization, app opened by the operator) or the sign-in choices screen.
+# The runner never launches or clears the app.
+# The Welcome screen reads "تسجيل دخول" / "اكتشف معجب" (E085/E086, still shown on UI36 per pilot MOJ-TC-004).
+# No phone number, OTP or account data is entered.
+- assertVisible:
+    text: '^(?:اكتشف معجب|متابعة كزائر)$'
+    label: 'Prerequisite: signed-out entry offers Discover Mojab or Continue as guest'
+# Step 2: enter as guest. The manual step allows either button: Welcome shows "اكتشف معجب" (E085/E086), the
+# sign-in choices screen shows "متابعة كزائر" (pilot 004/011 end there).
+- tapOn: '^(?:اكتشف معجب|متابعة كزائر)$'
+# The in-app notification invitation (E087) may follow; skip it as the manual run did. The OS
+# notification dialog, if requested, is denied (same handling as the shared guest-storefront helper).
+- runFlow:
+    when:
+      visible: '^تابع كل جديد$'
+    commands:
+      - tapOn: '^ليس الآن$'
+- runFlow:
+    when:
+      visible:
+        id: 'com.android.permissioncontroller:id/permission_deny_button'
+    commands:
+      - tapOn:
+          id: 'com.android.permissioncontroller:id/permission_deny_button'
+# Step 3: home and account state (E088/E089).
+- extendedWaitUntil:
+    visible: '^الفئات$'
+    timeout: 15000
+- assertVisible:
+    text: '^الرئيسية$'
+    label: Guest entry opens Home
+- assertNotVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Guest entry does not request a phone number or OTP
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: Account shows the guest sign-in or create-account invitation
+- assertVisible:
+    text: '^تسجيل دخول$'
+    label: Account offers sign-in instead of an authenticated profile
+- runFlow: ../../reusable/start-at-home.yaml

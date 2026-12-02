@@ -1,0 +1,92 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-146
+tags: [draft, wishlist, account-required]
+properties:
+  testCaseId: MOJ-TC-146
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E545, E546, E578, E619, E620, E621'
+---
+# Manual expected result: Only intended group products/variants are added; missing options and unavailable stock are explained.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty account cart'
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- assertVisible:
+    text: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+2,400 ج\.م$'
+    label: 'Prerequisite: white/S sneaker is a product favorite'
+- tapOn: '^(?s)أنشئ مجموعة\s+إضافة مجموعة جديدة$'
+- assertVisible:
+    text: '^(?s)ما اسم المجموعة.*$'
+    label: 'Prerequisite: group name sheet opens'
+- tapOn:
+    point: '50%,81%'
+    label: Focus the group name field (E526 EditText bounds)
+- inputText: 'QA-R14-CART'
+- hideKeyboard
+- tapOn: '^انشاء$'
+- tapOn:
+    point: '9%,8%'
+    label: Open the unlabelled group menu (E535; R11 draft MOJ-TC-144)
+- assertVisible:
+    text: '^اعادة تسمية$'
+    label: 'Prerequisite: group menu is open'
+- tapOn: '^اضافة منتجات جديدة$'
+- tapOn: '^حذاء سنيكرز نسائي - أبيض - S$'
+- tapOn: '^حفظ التعديلات \(1\)$'
+- tapOn: '^(?s)اضف المنتجات للسلة\s+2,400 ج\.م$'
+- assertVisible:
+    text: '^تمت إضافة كل المنتجات$'
+    label: Add products to cart confirms the addition
+- pressKey: back
+# Cleanup: delete only the QA group created by this run.
+- tapOn: '^(?s)QA-R14-CART\s+[0-9]+ منتج.*$'
+- tapOn:
+    point: '9%,8%'
+    label: Open the unlabelled group menu (E535; R11 draft MOJ-TC-144)
+- assertVisible:
+    text: '^اعادة تسمية$'
+    label: 'Prerequisite: group menu is open'
+- tapOn: '^حذف$'
+- extendedWaitUntil:
+    visible: '^حذف المجموعة؟$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertNotVisible:
+    text: '^(?s)QA-R14-CART\s+[0-9]+ منتج.*$'
+    label: Cleanup removes the QA group QA-R14-CART
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+2,400 ج\.م.*$'
+    label: Cart has exactly the group sneaker white/S once
+- tapOn:
+    point: '71%,37%'
+    label: Delete the QA cart line on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Cleanup leaves the cart empty
+- runFlow: ../../reusable/start-at-home.yaml

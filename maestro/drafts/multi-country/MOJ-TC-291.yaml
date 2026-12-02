@@ -1,0 +1,74 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-291
+tags: [draft, multi-country, account-required]
+properties:
+  testCaseId: MOJ-TC-291
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E2532, E2537, E2538, E2540, E2541, E2542'
+onFlowComplete:
+  # Always return the app to Egypt (guest "البلد" or account "البلد⏎<country>" row).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - scrollUntilVisible:
+      element:
+        text: '^(?s)البلد(?:\s+.*)?$'
+      direction: DOWN
+      timeout: 15000
+  - tapOn: '^(?s)البلد(?:\s+.*)?$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Selected SKU is revalidated against B stock and cap; stale stock cannot authorize an unavailable purchase.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- assertVisible:
+    text: '^(?s)مونت بلان\s+قلم مونت بلان ستارووكر.*$'
+    label: 'Prerequisite: StarWalker is a favorite'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^(?s)البلد(?:\s+.*)?$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^(?s)البلد(?:\s+.*)?$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- tapOn: '^المملكة العربية السعودية$'
+- tapOn: '^حفظ$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- tapOn: '^(?s)مونت بلان\s+قلم مونت بلان ستارووكر.*$'
+- assertNotVisible:
+    text: '^(?s)أضف إلى السلة.*$'
+    label: The unavailable SKU offers no Add to cart in Saudi Arabia
+- assertVisible:
+    text: '^(?:حدث خطأ ما\. يرجى المحاولة مرة أخرى\.|مفضلتي)$'
+    label: Opening the favorite does not reach a purchasable product detail
+- runFlow: ../../reusable/start-at-home.yaml

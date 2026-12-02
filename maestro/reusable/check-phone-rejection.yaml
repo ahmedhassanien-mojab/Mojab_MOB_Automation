@@ -1,0 +1,25 @@
+appId: com.mojab.mojab_app
+---
+- evalScript: ${output.phoneRejected = false}
+- runFlow:
+    when:
+      visible:
+        text: '^متابعة$'
+        enabled: false
+    commands:
+      - evalScript: ${output.phoneRejected = true}
+- runFlow:
+    when:
+      visible:
+        text: '^متابعة$'
+        enabled: true
+    commands:
+      # Callers provide only an empty value, letters, symbols or a two-digit prefix.
+      - tapOn:
+          text: '^متابعة$'
+          enabled: true
+      - runFlow:
+          when:
+            visible: '^(?:.*رقم (?:الجوال|الهاتف).*غير (?:صحيح|صالح).*|.*(?:يرجى|برجاء).*رقم (?:الجوال|الهاتف).*|رقم (?:الجوال|الهاتف) مطلوب)$'
+          commands:
+            - evalScript: ${output.phoneRejected = true}

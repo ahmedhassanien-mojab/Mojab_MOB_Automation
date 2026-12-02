@@ -1,0 +1,44 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-259
+tags: [pilot, account, help]
+properties:
+  testCaseId: MOJ-TC-259
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مركز المساعدة$'
+    label: Guest account exposes the Help Center
+- tapOn: '^مركز المساعدة$'
+- assertVisible:
+    text: '^الأسئلة المتكررة$'
+    label: Help Center displays the FAQ section
+- tapOn: '^كل الأسئلة المتكررة$'
+- assertScreenshot:
+    path: ../../fixtures/account/faq-collapsed.png
+    thresholdPercentage: 95
+    label: Full FAQ list shows the collapsed order-tracking question
+# This Flutter accordion screen exposes no question or answer nodes to Android accessibility.
+- tapOn:
+    point: '90%,19%'
+    label: Expand the first FAQ row on the Samsung viewport
+- assertScreenshot:
+    path: ../../fixtures/account/faq-expanded.png
+    thresholdPercentage: 95
+    label: Expanded question shows its recorded answer
+- tapOn:
+    point: '90%,19%'
+    label: Collapse the first FAQ row on the Samsung viewport
+- assertScreenshot:
+    path: ../../fixtures/account/faq-collapsed.png
+    thresholdPercentage: 95
+    label: Tapping the question collapses its answer
+- pressKey: back
+- pressKey: back
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: Back returns to the guest Account screen
+- runFlow: ../../reusable/start-at-home.yaml

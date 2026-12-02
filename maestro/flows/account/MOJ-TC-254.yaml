@@ -1,0 +1,32 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-254
+tags: [pilot, account, guest]
+properties:
+  testCaseId: MOJ-TC-254
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: Guest account identity and sign-in invitation are clear
+- assertVisible:
+    text: '^الإعدادات$'
+    label: Guest account settings route is available
+- tapOn: '^الإعدادات$'
+- assertVisible:
+    text: '^(?:سجّل|سجل) الدخول للمتابعة$'
+    label: Protected settings route requires sign-in
+- assertVisible:
+    text: '^متابعة عبر الجوال$'
+    label: Guest settings gate exposes phone sign-in
+- pressKey: back
+- assertNotVisible:
+    text: '^(?:سجّل|سجل) الدخول للمتابعة$'
+    label: Authentication sheet closes without signing in
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: Dismissal returns to the unchanged guest account
+- runFlow: ../../reusable/start-at-home.yaml

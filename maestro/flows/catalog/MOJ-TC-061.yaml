@@ -1,0 +1,71 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-061
+tags: [pilot, catalog, state-restoration]
+properties:
+  testCaseId: MOJ-TC-061
+---
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^المشاهير$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^أديل$'
+    label: 'Prerequisite: Adele profile is published in the guest directory'
+- tapOn: '^أديل$'
+- assertVisible:
+    text: '^(?s)أديل\s+.*مغنية.*'
+    label: 'Prerequisite: Adele profile opened in the guest session'
+- scrollUntilVisible:
+    element: '^(?:الأكثر مبيعًا|جميع المنتجات)$'
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    text: '^(?:الأكثر مبيعًا|جميع المنتجات)$'
+    label: 'Prerequisite: Adele Best Sellers collection is available'
+- runFlow:
+    when:
+      visible: '^عرض الكل\s*$'
+    commands:
+      - tapOn:
+          text: '^عرض الكل\s*$'
+          leftOf: '^(?:الأكثر مبيعًا|جميع المنتجات)$'
+- assertVisible:
+    text: '^12 منتج$'
+    label: 'Prerequisite: Adele collection contains the recorded 12 products'
+- tapOn: '^ماركات$'
+- assertVisible:
+    text: '^(?s)أديداس(?:\s+\d+\s+منتج)?$'
+    label: 'Prerequisite: Adidas filter option is available'
+- tapOn: '^(?s)أديداس(?:\s+\d+\s+منتج)?$'
+- assertVisible:
+    text: '^(?s)تشارلز آند كيث(?:\s+\d+\s+منتج)?$'
+    label: 'Prerequisite: Charles and Keith filter option is available'
+- tapOn: '^(?s)تشارلز آند كيث(?:\s+\d+\s+منتج)?$'
+- tapOn: '^(?:عرض النتائج|تطبيق).*$'
+- assertVisible:
+    text: '^3 منتج$'
+    label: Two-brand filter returns the recorded three products
+- assertVisible:
+    text: '^(?s)أديداس\s+عباءة رياضية نشطة - فضي - بوليستر\s+3,738 ج\.م$'
+    label: Filtered listing contains the recorded Adidas abaya
+- scrollUntilVisible:
+    element:
+      text: '^(?s)أديداس\s+عباءة رياضية نشطة - فضي - بوليستر\s+3,738 ج\.م$'
+    centerElement: true
+    timeout: 12000
+- tapOn: '^(?s)أديداس\s+عباءة رياضية نشطة - فضي - بوليستر\s+3,738 ج\.م$'
+- assertVisible:
+    text: '^عباءة رياضية نشطة - فضي - بوليستر$'
+    label: Filtered Adidas product opens its matching detail
+- assertVisible:
+    text: '^3,738 ج\.م$'
+    label: Adidas detail price matches the filtered listing
+- pressKey: back
+- assertVisible:
+    text: '^3 منتج$'
+    label: Back retains the filtered result count
+- assertVisible:
+    text: '^ماركات\s+2$'
+    label: Back retains both selected brand filters
+- runFlow: ../../reusable/start-at-home.yaml

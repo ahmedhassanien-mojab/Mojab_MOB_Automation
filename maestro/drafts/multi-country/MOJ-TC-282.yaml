@@ -1,0 +1,39 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-282
+tags: [draft, multi-country, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-282
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E2558, E2559, E2815, E2821'
+onFlowComplete:
+  # Always return the app to Egypt (guest "البلد" or account "البلد⏎<country>" row).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - scrollUntilVisible:
+      element:
+        text: '^(?s)البلد(?:\s+.*)?$'
+      direction: DOWN
+      timeout: 15000
+  - tapOn: '^(?s)البلد(?:\s+.*)?$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Catalog and SKU availability follow approved country fixtures; stale A stock is not used in B.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- tapOn: '^ابحث عن منتجات، مشاهير.*$'
+- inputText: 'MB-SWPN-001'
+- pressKey: ENTER
+- assertVisible:
+    text: '^1 نتيجة$'
+    label: Egypt search finds the StarWalker fixture
+- assertVisible:
+    text: '^(?s)مونت بلان\s+قلم مونت بلان ستارووكر.*27,800 ج\.م$'
+    label: 'StarWalker is listed in Egypt at 27,800 EGP'
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: switch to Saudi Arabia, search MB-SWPN-001 and assert it is not purchasable (outcome label not recorded).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

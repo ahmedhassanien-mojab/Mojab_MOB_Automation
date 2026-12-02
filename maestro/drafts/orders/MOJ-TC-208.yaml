@@ -1,0 +1,47 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-208
+tags: [draft, orders, account-required, fixture-required]
+properties:
+  testCaseId: MOJ-TC-208
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account whose only order is a sandbox order in the Preparing (Processing) state; selectors from manual E822-E824'
+---
+# Manual expected result: the Preparing status is shown without falsely marking delivery complete.
+# Prerequisite fixture: the dedicated sandbox order set to Processing (manual: Dashboard order 114).
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^(?s)الطلبات(?:\s+.*)?$'
+- assertVisible:
+    text: '^طلباتي$'
+    label: 'Prerequisite: My orders opens'
+- assertVisible:
+    text: '^(?s)قيد التحضير\s+يصل .+$'
+    label: My orders lists the order as being prepared
+- tapOn: '^(?s)قيد التحضير\s+يصل .+$'
+# Step 2: timeline and contents (E824).
+- assertVisible:
+    text: '^شغالين على تجهيز طلبك$'
+    label: Detail headline shows the preparing state
+- assertVisible:
+    text: '^استلمنا طلبك$'
+    label: Timeline shows the received step
+- assertVisible:
+    text: '^تم التوصيل$'
+    label: Timeline shows the delivered step
+- assertVisible:
+    text: '^ملخص الطلب$'
+    label: Detail shows the order contents summary
+- assertNotVisible:
+    text: '^طلبك وصل بنجاح$'
+    label: Delivery is not marked complete
+- assertNotVisible:
+    text: '^(?s)تقييم الطلب.*$'
+    label: No post-delivery rating action is offered
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

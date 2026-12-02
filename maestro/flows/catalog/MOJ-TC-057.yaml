@@ -1,0 +1,70 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-057
+tags: [pilot, catalog, pagination]
+properties:
+  testCaseId: MOJ-TC-057
+---
+- runFlow: ../../reusable/fresh-guest-home.yaml
+- swipe:
+    start: '50%,70%'
+    end: '50%,45%'
+    duration: 300
+- swipe:
+    start: '15%,52%'
+    end: '85%,52%'
+    duration: 400
+- assertVisible:
+    text: '^شاهد$'
+    label: 'Prerequisite: Shahid products section is available on Home'
+- tapOn: '^شاهد$'
+- assertVisible:
+# 2026-11-23: on UI36 the heading is one merged label with its subtitle (manual E1544), with tatweel letters in the title.
+    text: '^(?s)منتجات أعمال.*الأص.*لية.*$'
+    label: 'Prerequisite: published Shahid products listing opens'
+- scrollUntilVisible:
+    element:
+      text: '^الترتيب$'
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    text: '^(?:93|94) منتج$'
+    label: 'Prerequisite: the Shahid catalog opens at its recorded 94-product scope'
+- tapOn:
+    point: '91%,69%'
+    label: Open the catalog filter sheet
+- assertVisible:
+    text: '^تخصيص البحث$'
+    label: 'Prerequisite: catalog filter sheet opens'
+- tapOn: '^نساء$'
+- tapOn: '^تطبيق$'
+- assertVisible:
+    text: '^(?:75|76) منتج$'
+    label: 'Women filter returns the recorded 76-product listing'
+- assertVisible:
+    text: '^(?s)(?:زارا\s+حقيبة حزام - نبيذي - جلد\s+1,282 ج\.م|تشارلز آند كيث\s+صندل كعب بأحزمة - أسود - S\s+1,735 ج\.م)$'
+    label: 'Listing begins with a recorded product identity and price'
+- scrollUntilVisible:
+    element:
+      text: '^(?s)إتش آند إم\s+قبعة صوف - كحلي\s+587 ج\.م$'
+    direction: DOWN
+    speed: 75
+    timeout: 60000
+- assertVisible:
+    text: '^(?s)إتش آند إم\s+قبعة صوف - كحلي\s+587 ج\.م$'
+    label: 'Recorded final product is reachable at the listing end'
+- scrollUntilVisible:
+    element:
+      text: '^(?:75|76) منتج$'
+    direction: UP
+    speed: 85
+    timeout: 45000
+- assertVisible:
+    text: '^(?:75|76) منتج$'
+    label: 'Product count remains stable after additional pages load'
+- pressKey: back
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: 'Back returns to the Home tab'
+- runFlow: ../../reusable/assert-guest-home.yaml

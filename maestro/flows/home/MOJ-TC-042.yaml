@@ -1,0 +1,79 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-042
+tags: [pilot, home, layout]
+properties:
+  testCaseId: MOJ-TC-042
+---
+- runFlow: ../../reusable/fresh-guest-home.yaml
+- assertVisible:
+    text: '^تسوق (?:الان|الآن)$'
+    label: Home hero is readable
+- scrollUntilVisible:
+    element:
+      text: '^(?:أ|ا)برز منتجات (?:أ|ا)عمال شاهد$'
+    centerElement: true
+    timeout: 12000
+    optional: true
+- assertVisible:
+    text: '^(?:أ|ا)برز منتجات (?:أ|ا)عمال شاهد$'
+    label: Shahid products section is readable
+- scrollUntilVisible:
+    element:
+      text: '^التصنيفات\s+عرض الكل$'
+    centerElement: true
+    timeout: 12000
+    optional: true
+- assertVisible:
+    text: '^التصنيفات\s+عرض الكل$'
+    label: Categories section is readable
+- scrollUntilVisible:
+    element:
+      text: '^العلامات التجارية المميزة\s+عرض الكل$'
+    centerElement: true
+    timeout: 12000
+    optional: true
+- assertVisible:
+    text: '^العلامات التجارية المميزة\s+عرض الكل$'
+    label: Featured brands section is readable
+- scrollUntilVisible:
+    element:
+      text: '^المجموعة الكاملة لمنتجات جمال اديل$'
+    centerElement: true
+    timeout: 12000
+    optional: true
+- assertVisible:
+    text: '^المجموعة الكاملة لمنتجات جمال اديل$'
+    label: Adele campaign section is readable
+- scrollUntilVisible:
+    element:
+      text: '^تسوق\s+عالم العطور$'
+    centerElement: true
+    timeout: 12000
+    optional: true
+- assertVisible:
+    text: '^تسوق\s+عالم العطور$'
+    label: Perfume section is readable
+- scrollUntilVisible:
+    element:
+      text: '^المجموعة الكاملة لمنتجات بيمبو$'
+    centerElement: true
+    timeout: 12000
+    optional: true
+- assertVisible:
+    text: '^المجموعة الكاملة لمنتجات بيمبو$'
+    label: Bimbo campaign section is readable
+- scrollUntilVisible:
+    element:
+      text: '^اكتشف الاطلالات الساحرة\s+عرض الكل$'
+    centerElement: true
+    timeout: 12000
+    optional: true
+- assertVisible:
+    text: '^اكتشف الاطلالات الساحرة\s+عرض الكل$'
+    label: Looks section is readable
+- assertVisible:
+    text: '^الرئيسية$'
+    height: 201
+    tolerance: 12
+    label: Home navigation remains usable after scrolling
+- runFlow: ../../reusable/start-at-home.yaml

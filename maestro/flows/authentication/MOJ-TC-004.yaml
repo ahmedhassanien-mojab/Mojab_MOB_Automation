@@ -1,0 +1,43 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-004
+tags:
+  - pilot
+  - authentication
+properties:
+  testCaseId: MOJ-TC-004
+---
+# Start on the Arabic sign-in choices screen in a verified guest session.
+# Remediation 2026-11-22: on UI36 a signed-out start shows the Welcome screen ("تسجيل دخول" / "اكتشف معجب",
+# manual E085/E086); the sign-in choices (E1074) open from its "تسجيل دخول" button. Tap it only when shown.
+- runFlow:
+    when:
+      visible: '^تسجيل دخول$'
+      notVisible: '^متابعة كزائر$'
+    commands:
+      - tapOn: '^تسجيل دخول$'
+      - extendedWaitUntil:
+          visible: '^متابعة عبر الجوال$'
+          timeout: 10000
+- assertVisible:
+    text: '^قربنالك النجوم تحت سقف واحد$'
+    label: 'Prerequisite: signed-out entry'
+- tapOn: '^متابعة عبر الجوال$'
+- assertVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Phone form opens
+- assertVisible:
+    text: '^أدخل رقم الجوال لإنشاء حساب جديد أو الدخول لحسابك الحالي في معجب$'
+    label: Phone form describes sign-in
+- assertVisible:
+    text: '^\+20$'
+    label: Egypt dial code is displayed
+- pressKey: back
+- assertVisible:
+    text: '^متابعة عبر الجوال$'
+    label: Phone sign-in choice returns
+- assertVisible:
+    text: '^متابعة كزائر$'
+    label: Guest choice returns
+- assertNotVisible:
+    text: '^ادخل رقم الجوال$'
+    label: Phone form closes

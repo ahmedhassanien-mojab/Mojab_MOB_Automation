@@ -1,0 +1,51 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-182
+tags: [draft, checkout, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-182
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E3761, E3765, E3767, E3768, E3790, E3804, E3805'
+onFlowComplete:
+  # Always return the app to Egypt (pilot MOJ-TC-280 hook; harmless if already Egypt).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - tapOn: '^البلد$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Current stock is revalidated; no purchasable order is accepted for unavailable SKU.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- tapOn: '^متابعة للدفع$'
+- extendedWaitUntil:
+    visible: '^الدفع$'
+    timeout: 15000
+- assertVisible:
+    text: '^الدفع$'
+    label: 'Prerequisite: authenticated checkout opens'
+- assertVisible:
+    text: '^(?s)ادفع بـ الدفع عند الاستلام$'
+    label: The final COD button is present and is not tapped
+- runFlow:
+    when:
+      visible: '^الدفع$'
+    commands:
+      - pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: final COD submission with zero stock is outside the hard limits; assert "يوجد عنصر واحد أو أكثر ..." (E3767) only in an approved non-ordering environment.
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

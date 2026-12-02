@@ -1,0 +1,49 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-273
+tags: [draft, account, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-273
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E733, E734, E738, E740, E743, E744, E748, E749, E752, E758'
+---
+# Manual expected result: Preference remains coherent between UI and persisted state; other consents do not change.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^الإعدادات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^الإعدادات$'
+- assertVisible:
+    text: '^السماح باستلام الإشعارات$'
+    label: 'Prerequisite: notification settings open'
+- tapOn:
+    point: '13%,29%'
+    label: Toggle the app notification preference (E733 switch)
+- assertVisible:
+    text: '^لإيقاف الإشعارات تماماً، قم بتعطيلها من إعدادات جهازك$'
+    label: Turning notifications off shows device-settings guidance
+- assertVisible:
+    text: '^الاشتراك في صحيفة الأخبار$'
+    label: Newsletter preference is still shown
+- assertVisible:
+    text: '^السماح باستلام إعلانات مخصصة بك$'
+    label: Ads preference is still shown
+- runFlow:
+    when:
+      notVisible: '^السماح باستلام الإشعارات$'
+    commands:
+      - pressKey: back
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: assert the switch state after reopening and restore it; states are not exposed (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

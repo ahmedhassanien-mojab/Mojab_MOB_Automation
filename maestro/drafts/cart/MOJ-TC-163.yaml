@@ -1,0 +1,110 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-163
+tags: [draft, cart, cart-mutation, network-change]
+properties:
+  testCaseId: MOJ-TC-163
+  draftStatus: 'Draft (master-prompt phase B) 2026-11-21 - cart mutation and temporary airplane mode; selectors from manual E627-E633 and pilot MOJ-TC-148/149'
+onFlowComplete:
+  # Always restore connectivity, including after a failed step.
+  - setAirplaneMode: disabled
+---
+# Manual expected result: the persisted and displayed quantity reconcile; a failed change is not
+# silently confirmed.
+# Manual run: offline, increasing the Nike black/M line from 2 showed "خطأ في الشبكة، يرجى التحقق من
+# الاتصال" and kept quantity 2 / 4,800 EGP (E627/E628); online, the retry reached 3 and was decreased
+# back to 2, and leaving and reopening Cart kept 2 (E631-E633).
+# Deviation (disclosed): uses the grey XS hoodie line at quantity 1 (748 EGP), the product pilot
+# MOJ-TC-148/149 verify on UI36, instead of the manual Nike black/M line at quantity 2.
+# Airplane mode replaces the manual Wi-Fi/data toggles (verified to toggle on this device for
+# MOJ-TC-049) and is always disabled again on completion.
+# Quantity controls are unlabelled: plus (86%,37%), minus/delete (71%,37%), as in MOJ-TC-149.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- tapOn: '^(?s)أضف إلى السلة\s+748 ج\.م$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة\s+.+$'
+    label: 'Prerequisite: one hoodie is added'
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 4
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: 'Prerequisite: dedicated hoodie line at quantity 1 and 748 EGP'
+# Steps 1-3: disconnect, change the quantity and inspect the error (E627/E628).
+- setAirplaneMode: enabled
+- tapOn:
+    point: '86%,37%'
+    label: Increase the hoodie quantity while offline on the Samsung viewport
+- assertVisible:
+    text: '^خطأ في الشبكة، يرجى التحقق من الاتصال$'
+    label: Offline quantity change shows a network error
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: The failed change is not confirmed and the line stays at quantity 1 and 748 EGP
+- assertNotVisible:
+    text: '^(?s)2\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+.*$'
+    label: No quantity 2 is shown after the failed change
+# Steps 4-5: reconnect, retry and reload (E631-E633).
+- setAirplaneMode: disabled
+- extendedWaitUntil:
+    notVisible: '^خطأ في الشبكة، يرجى التحقق من الاتصال$'
+    timeout: 15000
+- tapOn:
+    point: '86%,37%'
+    label: Retry the increase online on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^(?s)2\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+.*$'
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)2\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+1,496 ج\.م(?:\s.*)?$'
+    label: After reconnecting the retry reaches quantity 2 and 1,496 EGP
+- tapOn:
+    point: '71%,37%'
+    label: Decrease the hoodie quantity online on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+.*$'
+    timeout: 15000
+- tapOn:
+    text: '^الرئيسية$'
+    height: 116
+    tolerance: 12
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: Reopening Cart shows the persisted quantity 1 and 748 EGP
+# Cleanup: remove the test line (UI36 asks to confirm the removal with "حذف").
+- tapOn:
+    point: '71%,37%'
+    label: Delete the test cart line on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Cleanup: the test line is removed and the cart is empty again'
+- runFlow: ../../reusable/start-at-home.yaml

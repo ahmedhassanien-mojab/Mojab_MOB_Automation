@@ -1,0 +1,36 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-052
+tags: [pilot, home]
+properties:
+  testCaseId: MOJ-TC-052
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E1051, E1052, E1053'
+---
+# Manual expected result: Text and primary controls remain usable without inaccessible overlap.
+- runFlow: ../../reusable/start-at-home.yaml
+- assertVisible:
+    text: '^ابحث عن منتجات، مشاهير.*$'
+    label: Home search is readable at the larger font
+- scrollUntilVisible:
+    element:
+      text: '^(?s)الأكثر مبيع(?:ًا|اً|ا)\s+عرض الكل$'
+    direction: DOWN
+    timeout: 20000
+- assertVisible:
+    text: '^(?s)الأكثر مبيع(?:ًا|اً|ا)\s+عرض الكل$'
+    label: Best sellers heading is reachable by scrolling at the larger font
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)سلتك فارغة.*$'
+    label: Empty cart title is readable at the larger font
+- assertVisible:
+    text: '^تسوق المنتجات$'
+    label: Empty cart Shop products button is reachable at the larger font
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^الإعدادات$'
+    label: Account settings row is reachable at the larger font
+- runFlow: ../../reusable/start-at-home.yaml

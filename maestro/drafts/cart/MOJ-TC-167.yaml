@@ -1,0 +1,57 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-167
+tags: [draft, cart, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-167
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E3675, E3681, E3700, E3712, E3714, E3719, E3722, E3727'
+onFlowComplete:
+  # Always return the app to Egypt (pilot MOJ-TC-280 hook; harmless if already Egypt).
+  - runFlow: ../../reusable/start-at-home.yaml
+  - tapOn:
+      text: '^حسابـي$'
+      height: 116
+      tolerance: 12
+  - tapOn: '^البلد$'
+  - tapOn: '^مصر$'
+  - tapOn: '^حفظ$'
+---
+# Manual expected result: Action affects intended product and follows documented cart-removal semantics.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- tapOn:
+    text: '^(?:[0-9]+\s+)?السلة$'
+- assertVisible:
+    text: '^(?s)هذا المنتج غير متوفر حالياً.*إكسسوار اختبار بنسخة واحدة.*$'
+    label: 'Prerequisite: QA line is unavailable'
+- tapOn: '^حفظ في المفضلة$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: Save to favorites removes the line from the cart
+- assertVisible:
+    text: '^(?s)تم الإضافة الى المفضلة\s+إكسسوار اختبار بنسخة واحدة.*$'
+    label: Confirmation names the saved QA product
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^مفضلتي$'
+    label: 'Prerequisite: Favorites opens'
+- assertVisible:
+    text: '^لا توجد منتجات مفضلة$'
+    label: The inactive product is hidden in Favorites
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: reactivate the product (admin), confirm it appears in Favorites and remove it (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

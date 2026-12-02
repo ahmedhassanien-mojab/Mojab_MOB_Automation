@@ -1,0 +1,70 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-093
+tags: [pilot, catalog, pdp]
+properties:
+  testCaseId: MOJ-TC-093
+---
+# Promoted from maestro/drafts/catalog/MOJ-TC-093.yaml on 2026-11-20 after two isolated draft passes
+# on UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Manual expected result: guide labels and table are readable; closing preserves the chosen variant.
+# Same product as the manual run: Nike white women's sneaker, size S, reached through the Nike
+# brand profile's All products section (the route MOJ-TC-111 passes on UI36).
+# Table values are not asserted: the manual run logged a separate content finding about missing
+# conversion and measurement values, so only the guide's labels and readability are checked.
+- runFlow: ../../reusable/open-nike-brand-profile.yaml
+- scrollUntilVisible:
+    element:
+      text: '^جميع المنتجات$'
+    timeout: 12000
+- scrollUntilVisible:
+    element:
+      text: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+.*$'
+    timeout: 12000
+- tapOn: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+.*$'
+# R9 fix: on first open the variant block (size, colour, size-guide link) sits at or below the fold;
+# the manual dump E401 shows it after scrolling. Scroll to the size-guide link before the checks.
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- assertVisible:
+    text: '^المقاس:\s+S$'
+    label: 'Prerequisite: Nike white sneaker detail opens with size S selected'
+- assertVisible:
+    text: '^اللون:\s+أبيض$'
+    label: 'Prerequisite: Nike white sneaker detail shows the white colour'
+# Step 1: open the size guide.
+- tapOn: '^دليل المقاسات$'
+- assertVisible:
+    text: '^المقاس الأوروبي\s*$'
+    label: Size guide opens with its European size column
+- assertVisible:
+    text: '^المقاس الأمريكي\s*$'
+    label: Size guide shows its US size column
+- assertVisible:
+    text: '^المقاس البريطاني\s*$'
+    label: Size guide shows its UK size column
+- assertVisible:
+    text: '^(?s)طول القدم\s+cm$'
+    label: Size guide shows the foot-length column with its unit
+# Step 2: scroll the guide to its sizing guidance.
+- scrollUntilVisible:
+    element:
+      text: '^(?s)إرشادات المقاس\s+.+$'
+    timeout: 12000
+- assertVisible:
+    text: '^(?s)إرشادات المقاس\s+.+$'
+    label: Size guide guidance text is readable after scrolling
+# Step 3: dismiss the guide.
+- pressKey: back
+- assertNotVisible:
+    text: '^المقاس الأوروبي\s*$'
+    label: Size guide closes
+# Step 4: the chosen variant is unchanged.
+- assertVisible:
+    text: '^المقاس:\s+S$'
+    label: Closing the guide preserves the selected size S
+- assertVisible:
+    text: '^اللون:\s+أبيض$'
+    label: Closing the guide preserves the selected white colour
+- runFlow: ../../reusable/start-at-home.yaml

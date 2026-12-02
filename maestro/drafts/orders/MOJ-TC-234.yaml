@@ -1,0 +1,36 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-234
+tags: [draft, orders, account-required, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-234
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E860, E863, E865, E870'
+---
+# Manual expected result: Optional evidence can be skipped for eligible reason; mandatory cases follow policy.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المرتجعات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: 'Prerequisite: Returns list opens'
+- assertVisible:
+    text: '^طلب استرجاع جديد$'
+    label: Returns offers a new return request
+- runFlow: ../../reusable/start-at-home.yaml
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: choose "لا يناسب بشكل جيد", tap "تخطى هذه الخطوة", assert "لا يوجد" image and the refund step (E863).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

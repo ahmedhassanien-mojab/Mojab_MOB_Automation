@@ -1,0 +1,48 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-245
+tags: [draft, orders, account-required]
+properties:
+  testCaseId: MOJ-TC-245
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E3255, E3256, E3257'
+---
+# Manual expected result: Rejection is clear and support route is accessible without claiming refund success.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المرتجعات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: 'Prerequisite: Returns list opens'
+- assertVisible:
+    text: '^(?s)تم رفض المرتجع.*#R1000010.*$'
+    label: Returns list labels R1000010 as rejected
+- tapOn: '^(?s)تم رفض المرتجع.*#R1000010.*$'
+- assertVisible:
+    text: '^بعد مراجعة المنتج، تم رفض المرتجع وسيتم التواصل معك$'
+    label: Detail explains the rejection and next step
+- assertVisible:
+    text: '^تواصل معنا$'
+    label: A contact route is offered (not used)
+- assertNotVisible:
+    text: '^تم رد المبلغ$'
+    label: No refund success is claimed
+- tapOn: '^مساعدة$'
+- assertVisible:
+    text: '^مركز المساعدة$'
+    label: Help Center opens without sending anything
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

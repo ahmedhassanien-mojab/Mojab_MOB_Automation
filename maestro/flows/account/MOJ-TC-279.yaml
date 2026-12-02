@@ -1,0 +1,52 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-279
+tags: [pilot, account, multi-country]
+properties:
+  testCaseId: MOJ-TC-279
+---
+# Promoted from maestro/drafts/account/MOJ-TC-279.yaml on 2026-11-22 after two isolated draft passes (revision 6f3cce9c) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Manual expected result: available choices match the approved rollout; the current country is
+# unambiguous; absent design options remain scope questions. Manual run: the dashboard listed Egypt and
+# Saudi Arabia active (Bahrain, Kuwait, UAE inactive); the picker showed only Egypt and Saudi Arabia.
+# Dismissed without changing the country. The selected radio is not exposed, so the unchanged applied
+# country is checked through EGP catalog prices instead.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: guest Account'
+- tapOn: '^البلد$'
+- assertVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: 'Prerequisite: country sheet opens'
+- assertVisible:
+    text: '^مصر$'
+    label: The country picker offers Egypt
+- assertVisible:
+    text: '^المملكة العربية السعودية$'
+    label: The country picker offers Saudi Arabia
+- assertNotVisible:
+    text: '^(?:البحرين|الكويت|الإمارات|الإمارات العربية المتحدة)$'
+    label: Inactive rollout countries are not offered
+- pressKey: back
+- assertNotVisible:
+    text: '^اختر الدولة الخاصة بك$'
+    label: Back dismisses the country picker without saving
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- tapOn: '^تسوق المنتجات$'
+- assertVisible:
+    text: '^جميع المنتجات$'
+    label: 'Prerequisite: full catalog opens'
+- assertVisible:
+    text: '^(?s)[^\n]+\n[^\n]+\n[0-9,.]+ ج\.م(?:\n.*)?$'
+    label: The catalog still shows Egyptian-pound prices after dismissing
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

@@ -1,0 +1,105 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-126
+tags: [draft, wishlist, account-required, favorite-mutation]
+properties:
+  testCaseId: MOJ-TC-126
+  draftStatus: 'Draft R11 2026-11-21 - not executed; APPROVAL REQUIRED (adds and removes one favorite on the dedicated account); selectors from manual E398, E577, E580, E650-E663, E338'
+---
+# Manual expected result: the same intended item persists for the correct account.
+# Manual run: a favorite survived force-stop/relaunch (and logout/login), then was removed and
+# Favorites showed the empty Products state (E660/E663).
+# Scope: the restart path only. The logout/login part is not automated because flows never sign out.
+# Deviation (disclosed): the manual product was the Nike white S sneaker; this draft uses the grey XS
+# hoodie, whose unlabelled heart has a verified visual fixture (pilot MOJ-TC-124).
+# Cleanup removes the test favorite; if the run stops early, remove it manually.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^لا توجد منتجات مفضلة$'
+    label: 'Prerequisite: no product favorites before the test'
+- pressKey: back
+# Step 1: favorite the product.
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- assertScreenshot:
+    path: ../../fixtures/wishlist/empty-heart.png
+    cropOn:
+      width: 90
+      height: 89
+      tolerance: 2
+      leftOf: '^إل سي وايكيكي$'
+    thresholdPercentage: 98
+    label: 'Prerequisite: product heart is visibly unfilled'
+- tapOn:
+    width: 90
+    height: 89
+    tolerance: 2
+    leftOf: '^إل سي وايكيكي$'
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+[0-9,]+ ج\.م$'
+    label: Favorites lists the hoodie after favoriting
+# Step 2: restart the app (data preserved).
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- runFlow: ../../reusable/start-at-home.yaml
+# Step 3: open Wishlist for the same account.
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: The same dedicated account is still signed in after restart
+- tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+[0-9,]+ ج\.م$'
+    label: The favorite persists after an app restart
+# Step 4: remove the test favorite.
+- tapOn: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+[0-9,]+ ج\.م$'
+- assertVisible:
+    text: '^هودي كاجوال ولادي - رمادي - XS - قطن$'
+    label: 'Prerequisite: the favorite opens its product page'
+- tapOn:
+    width: 90
+    height: 89
+    tolerance: 2
+    leftOf: '^إل سي وايكيكي$'
+- assertScreenshot:
+    path: ../../fixtures/wishlist/empty-heart.png
+    cropOn:
+      width: 90
+      height: 89
+      tolerance: 2
+      leftOf: '^إل سي وايكيكي$'
+    thresholdPercentage: 98
+    label: 'Cleanup: product heart is unfilled again'
+- pressKey: back
+- runFlow:
+    when:
+      notVisible: '^مفضلتي$'
+    commands:
+      - runFlow: ../../reusable/start-at-home.yaml
+      - tapOn:
+          text: '^حسابـي$'
+          height: 116
+          tolerance: 12
+      - tapOn: '^المفضلة$'
+- assertVisible:
+    text: '^لا توجد منتجات مفضلة$'
+    label: 'Cleanup: Favorites is empty again'
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

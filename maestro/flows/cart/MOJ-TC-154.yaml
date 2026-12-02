@@ -1,0 +1,139 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-154
+tags: [pilot, cart, cart-mutation]
+properties:
+  testCaseId: MOJ-TC-154
+---
+# Promoted from maestro/drafts/cart/MOJ-TC-154.yaml on 2026-11-21 after two isolated draft passes (revision 83ea8c3d) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: adds two guest cart lines, changes one quantity and removes both in the flow (cart mutation).
+# Manual expected result: variants are clearly distinguished and modifying one does not alter the
+# other.
+# Manual run: white/S and black/M lines of the same Nike sneaker; white/S 1 -> 2 -> 1 changed only
+# its own line (2,400 -> 4,800 -> 2,400) while black/M stayed unchanged (E500-E502).
+# Here both lines start at quantity 1 (the manual black/M line was a pre-existing quantity 2).
+# Unlabelled controls (Samsung): black swatch centred at (91%,24%) after the scroll anchor (device screenshot 2026-11-21); cart line 1
+# plus/minus at y [814,937] and line 2 at y [1325,1449] (E500). The newest line is listed first
+# (E500), and the flow asserts that order before using line-2 coordinates.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/open-nike-brand-profile.yaml
+- scrollUntilVisible:
+    element:
+      text: '^جميع المنتجات$'
+    timeout: 12000
+- scrollUntilVisible:
+    element:
+      text: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+.*$'
+    timeout: 12000
+- tapOn: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+.*$'
+- scrollUntilVisible:
+    element:
+      text: '^الأكثر شعبية$'
+    timeout: 12000
+# Step 1: add each variant (white/S, then black/M).
+- assertVisible:
+    text: '^اللون:\s+أبيض$'
+    label: 'Prerequisite: the sneaker opens in white'
+- assertVisible:
+    text: '^المقاس:\s+S$'
+    label: 'Prerequisite: the sneaker opens in size S'
+- tapOn: '^(?s)أضف إلى السلة\s+.+$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة.*$'
+    label: 'Prerequisite: white size S is added'
+- tapOn:
+    point: '91%,24%'
+    label: Select the black colour swatch on the Samsung viewport
+- assertVisible:
+    text: '^اللون:\s+أسود$'
+    label: 'Prerequisite: black is selected'
+- tapOn: '^M$'
+- assertVisible:
+    text: '^المقاس:\s+M$'
+    label: 'Prerequisite: size M is selected'
+- tapOn: '^(?s)أضف إلى السلة\s+.+$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة.*$'
+    label: 'Prerequisite: black size M is added'
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 5
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+# Step 2: inspect the cart (E500).
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أسود، M\s+2,400 ج\.م(?:\s.*)?$'
+    label: The black size M variant has its own line
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+2,400 ج\.م(?:\s.*)?$'
+    label: The white size S variant has its own line
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+.*$'
+    below: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أسود، M\s+.*$'
+    label: 'Prerequisite: the white size S line is listed second'
+# Step 3: modify one quantity (white/S, line 2) and back (E501, E502).
+- tapOn:
+    point: '86%,59%'
+    label: Increase the white size S line on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^(?s)2\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+.*$'
+    timeout: 15000
+- assertVisible:
+    text: '^(?s)2\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+4,800 ج\.م(?:\s.*)?$'
+    label: Increasing white size S changes only its line to 2 and 4,800 EGP
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أسود، M\s+2,400 ج\.م(?:\s.*)?$'
+    label: The black size M line is unchanged after the increase
+- tapOn:
+    point: '71%,59%'
+    label: Decrease the white size S line on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+.*$'
+    timeout: 15000
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أبيض، S\s+2,400 ج\.م(?:\s.*)?$'
+    label: Decreasing white size S restores its line to 1 and 2,400 EGP
+- assertVisible:
+    text: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أسود، M\s+2,400 ج\.م(?:\s.*)?$'
+    label: The black size M line is unchanged after the decrease
+# Cleanup: delete both lines (line 1 twice; the remaining line moves up).
+- tapOn:
+    point: '71%,37%'
+    label: Delete the first test line on the Samsung viewport
+# UI36 asks to confirm a line removal (reported by the user after the 2026-11-21 MOJ-TC-148 run:
+# the delete tap opened a popup whose confirm button reads "حذف").
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- extendedWaitUntil:
+    notVisible: '^(?s)1\s+نايكي\s+حذاء سنيكرز نسائي\s+أسود، M\s+.*$'
+    timeout: 15000
+- tapOn:
+    point: '71%,37%'
+    label: Delete the remaining test line on the Samsung viewport
+# UI36 asks to confirm a line removal (reported by the user after the 2026-11-21 MOJ-TC-148 run:
+# the delete tap opened a popup whose confirm button reads "حذف").
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Cleanup: both test lines are removed and the cart is empty again'
+- runFlow: ../../reusable/start-at-home.yaml

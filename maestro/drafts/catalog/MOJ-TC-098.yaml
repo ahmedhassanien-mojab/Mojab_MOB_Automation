@@ -1,0 +1,24 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-098
+tags: [draft, catalog, incomplete-scenario]
+properties:
+  testCaseId: MOJ-TC-098
+  draftStatus: 'Draft R14 2026-11-22 - not executed; INCOMPLETE SCENARIO (see unresolved requirements); selectors from manual evidence E3098, E3100, E3107, E3108, E3110'
+---
+# Manual expected result: Link resolves to the same product, with coherent handling if unavailable; no unrelated product opens.
+- runFlow: ../../reusable/start-at-home.yaml
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- tapOn:
+    point: '9%,60%'
+    label: Open the product share control (pilot MOJ-TC-097)
+- assertVisible:
+    text: '^شارك المنتج$'
+    label: Product share sheet opens
+- tapOn: '^نسخ الرابط$'
+- assertVisible:
+    text: '^تم نسخ الرابط$'
+    label: Copy link confirms the link was copied
+# UNRESOLVED REQUIREMENT - the scenario cannot continue past this point: paste the copied link, open it with the Android VIEW intent and assert the same PDP title "هودي كاجوال ولادي - رمادي - XS - قطن" (see unresolvedRequirements).
+- assertVisible:
+    text: '^__R14_UNRESOLVED_REQUIREMENT__$'
+    label: 'Prerequisite: unresolved requirement is supplied before this step'

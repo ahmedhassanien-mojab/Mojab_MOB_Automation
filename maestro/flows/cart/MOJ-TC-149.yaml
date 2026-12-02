@@ -1,0 +1,90 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-149
+tags: [pilot, cart, cart-mutation]
+properties:
+  testCaseId: MOJ-TC-149
+---
+# Promoted from maestro/drafts/cart/MOJ-TC-149.yaml on 2026-11-21 after two isolated draft passes (revision 54acfdd8) on
+# UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Production note: adds one guest cart line, changes its quantity and removes it in the flow (cart mutation).
+# Manual expected result: quantity and financial summary update coherently for each completed action.
+# Manual run: the hoodie line went 1 -> 2 -> 1 with 748 -> 1,496 -> 748 EGP. Only the line amount and
+# the purchase-value summary row are asserted; tax and total policy are not (the manual run did not
+# verify country tax policy either).
+# The invoice summary is exposed as the hint of an EditText (E163/E170); its check relies on Maestro
+# matching that hint text.
+# Quantity controls are unlabelled: E163/E170 place minus (delete at 1) at [711,814][834,937] and
+# plus at [868,814][992,937] on the Samsung.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Prerequisite: empty guest cart'
+- runFlow: ../../reusable/open-hoodie-product.yaml
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- tapOn: '^(?s)أضف إلى السلة\s+748 ج\.م$'
+- assertVisible:
+    text: '^(?s)تم الإضافة الى السلة\s+.+$'
+    label: 'Prerequisite: one hoodie is added'
+- repeat:
+    while:
+      notVisible:
+        text: '^(?s)(?:[0-9]+\s+)?السلة$'
+        height: 116
+        tolerance: 12
+    times: 4
+    commands:
+      - pressKey: back
+- tapOn:
+    text: '^(?s)(?:[0-9]+\s+)?السلة$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: 'Prerequisite: dedicated hoodie line at quantity 1 and 748 EGP'
+# Steps 1-2: increase to 2 and observe the line and summary (E170).
+- tapOn:
+    point: '86%,37%'
+    label: Increase the hoodie quantity on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^(?s)2\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+.*$'
+    timeout: 15000
+- assertVisible:
+    text: '^(?s)2\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+1,496 ج\.م(?:\s.*)?$'
+    label: Increasing to 2 updates the line to 1,496 EGP
+- assertVisible:
+    text: '^(?s)ملخص الفاتورة.*قيمة المشتريات\s+1,496 ج\.م.*$'
+    label: Purchase value in the summary updates to 1,496 EGP
+# Steps 3-4: decrease to 1 and observe again (E172).
+- tapOn:
+    point: '71%,37%'
+    label: Decrease the hoodie quantity on the Samsung viewport
+- extendedWaitUntil:
+    visible: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+.*$'
+    timeout: 15000
+- assertVisible:
+    text: '^(?s)1\s+إل سي وايكيكي\s+هودي كاجوال ولادي\s+رمادي، XS، قطن\s+748 ج\.م(?:\s.*)?$'
+    label: Decreasing to 1 restores the line to 748 EGP
+- assertVisible:
+    text: '^(?s)ملخص الفاتورة.*قيمة المشتريات\s+748 ج\.م.*$'
+    label: Purchase value in the summary returns to 748 EGP
+# Cleanup: remove the test line.
+- tapOn:
+    point: '71%,37%'
+    label: Delete the test cart line on the Samsung viewport
+# UI36 asks to confirm a line removal (reported by the user after the 2026-11-21 MOJ-TC-148 run:
+# the delete tap opened a popup whose confirm button reads "حذف").
+- extendedWaitUntil:
+    visible: '^حذف$'
+    timeout: 10000
+- tapOn: '^حذف$'
+- assertVisible:
+    text: '^سلتك فارغة$'
+    label: 'Cleanup: the test line is removed and the cart is empty again'
+- runFlow: ../../reusable/start-at-home.yaml

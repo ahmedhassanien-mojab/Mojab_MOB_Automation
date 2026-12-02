@@ -1,0 +1,62 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-099
+tags: [pilot, catalog, pdp]
+properties:
+  testCaseId: MOJ-TC-099
+---
+# Promoted from maestro/drafts/catalog/MOJ-TC-099.yaml on 2026-11-20 after two isolated draft passes
+# on UI36-2026-11-15. Commands and assertions are unchanged from that draft.
+# Manual expected result: the chosen related product opens and Back returns coherently.
+# Test-data deviation only: the manual run started from a Charles & Keith bag whose route and UI36
+# publication are not recorded. This draft starts from the Nike white women's sneaker detail
+# (route as MOJ-TC-111), whose page has the same "الأكثر شعبية" recommendations section (E401).
+# The recommended LC Waikiki hoodie card and detail (748 EGP) are the ones verified on UI36 by
+# MOJ-TC-046 and MOJ-TC-053. The expected behavior is unchanged.
+- runFlow: ../../reusable/open-nike-brand-profile.yaml
+- scrollUntilVisible:
+    element:
+      text: '^جميع المنتجات$'
+    timeout: 12000
+- scrollUntilVisible:
+    element:
+      text: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+.*$'
+    timeout: 12000
+- tapOn: '^(?s)نايكي\s+حذاء سنيكرز نسائي - أبيض - S\s+.*$'
+# R9 fix: on first open the variant block (size, colour, size-guide link) sits at or below the fold;
+# the manual dump E401 shows it after scrolling. Scroll to the size-guide link before the check.
+- scrollUntilVisible:
+    element:
+      text: '^دليل المقاسات$'
+    timeout: 12000
+- assertVisible:
+    text: '^المقاس:\s+S$'
+    label: 'Prerequisite: Nike white sneaker detail opens as the originating product'
+# Step 1: scroll to the recommendations.
+- scrollUntilVisible:
+    element:
+      text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    timeout: 15000
+- assertVisible:
+    text: '^الأكثر شعبية$'
+    label: Product detail shows its most-popular recommendations
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: Recommendation card shows the hoodie identity and price
+# Step 2: open the card.
+- tapOn: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+# Step 3: inspect the opened product's identity.
+- assertVisible:
+    text: '^هودي كاجوال ولادي - رمادي - XS - قطن$'
+    label: Recommendation opens the matching product detail
+- assertVisible:
+    text: '^748 ج\.م$'
+    label: Opened product price matches its recommendation card
+# Step 4: Back returns to the originating product's recommendations.
+- pressKey: back
+- assertVisible:
+    text: '^(?s)حذاء سنيكرز نسائي.*$'
+    label: Back returns to the originating sneaker detail
+- assertVisible:
+    text: '^(?s)إل سي وايكيكي\s+هودي كاجوال ولادي - رمادي - XS - قطن\s+748 ج\.م$'
+    label: Back restores the recommendations position
+- runFlow: ../../reusable/start-at-home.yaml

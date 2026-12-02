@@ -1,0 +1,4257 @@
+[
+  {
+    "id": "MOJ-TC-064",
+    "status": "draft",
+    "reason": "Search history: dedicated query is listed once and reopens the exact search outcome.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-064.yaml",
+    "manualEvidence": [
+      "E1084",
+      "E1085",
+      "E1086",
+      "E1087",
+      "E1088"
+    ],
+    "dataDependencies": [
+      "Dedicated query QA-MAESTRO-HISTORY returns no results"
+    ],
+    "deviceSideEffects": "Adds one local search-history entry (QA-MAESTRO-HISTORY) on the device, like MOJ-TC-065; no backend data.",
+    "approvalBeforeFirstRun": false,
+    "sessionType": "Guest",
+    "risks": [
+      "Step 2 clears the input with one coordinate tap on the clear X (9%,8%), the same control MOJ-TC-065 taps on UI36; manual evidence places it at [78,173][123,218] only while the field has text (R7).",
+      "R5 runs used the earlier Back + start-at-home route and failed at the recent-search heading; that route is no longer used."
+    ],
+    "checks": [
+      "Dedicated query submits to its no-results outcome",
+      "Reopened search shows its recent-search section",
+      "Dedicated query is listed in search history",
+      "Dedicated query appears only once in search history",
+      "History item reopens the same search outcome",
+      "History selection leaves the history list for the search result",
+      "History item restores the exact query text"
+    ]
+  },
+  {
+    "id": "MOJ-TC-084",
+    "status": "draft",
+    "reason": "Filter sheet reachability in portrait: price section by scrolling, Apply/Clear with the brand keyboard open, readable selected brand.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-084.yaml",
+    "manualEvidence": [
+      "E1698",
+      "E1700",
+      "E1702",
+      "E1703",
+      "E1705",
+      "E1706"
+    ],
+    "dataDependencies": [
+      "Casio brand tile and profile (same helper as MOJ-TC-085 and MOJ-TC-117)",
+      "Brand listing count is captured at runtime, not hard-coded"
+    ],
+    "deviceSideEffects": "None (no filter is applied)",
+    "approvalBeforeFirstRun": false,
+    "sessionType": "Guest",
+    "risks": [
+      "Assumes the الترتيب chip opens the consolidated sheet; manual evidence does not show which chip was tapped.",
+      "One coordinate tap focuses the unlabeled brand search field (48%,34%).",
+      "Maestro cannot prove the keyboard does not overlap Apply/Clear; review the device screenshot on the first run.",
+      "MOJ-TC-085 was blocked inside the Casio helper on 2026-11-17."
+    ],
+    "checks": [
+      "Consolidated filter sheet opens",
+      "Selected Casio brand value is readable in the sheet",
+      "Price section is reachable by scrolling",
+      "Price range values are readable",
+      "Apply stays reachable at the price section",
+      "Clear stays reachable at the price section",
+      "Brand section opens its searchable sub-sheet",
+      "Apply remains on screen while the brand keyboard is open",
+      "Clear remains on screen while the brand keyboard is open",
+      "Back dismisses the filter sheet",
+      "Dismissal returns to the unchanged brand listing"
+    ]
+  },
+  {
+    "id": "MOJ-TC-260",
+    "status": "draft",
+    "reason": "Help Center email action prepares the public support recipient without sending; cancel returns to Help.",
+    "flow": "maestro/drafts/account/MOJ-TC-260.yaml",
+    "manualEvidence": [
+      "E1509",
+      "E1510",
+      "E1515",
+      "qa/evidence/logs/support-email-composer.json"
+    ],
+    "dataDependencies": [
+      "Published Help Center email action",
+      "Public support recipient support@mojab.com"
+    ],
+    "deviceSideEffects": "Opens the device mail app (Gmail in the manual run). Back from a prefilled composer may leave a draft in the device mail account. Nothing is sent.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "A mail-app chooser, if no default is set, would stop the flow before the recipient assertion.",
+      "The composer screen shows the device account's sender address; raw screenshots are discarded by the runner."
+    ],
+    "checks": [
+      "Help Center exposes the email support action",
+      "Composer opens addressed to the public support recipient",
+      "Cancelling the composer returns to Mojab Help",
+      "Back from Help returns to the unchanged guest Account"
+    ]
+  },
+  {
+    "id": "MOJ-TC-144",
+    "status": "draft",
+    "reason": "Group delete warning explains shared-copy deletion; Cancel keeps the group and its membership.",
+    "flow": "maestro/drafts/wishlist/MOJ-TC-144.yaml",
+    "manualEvidence": [
+      "E581",
+      "E582",
+      "E583",
+      "E584",
+      "E585",
+      "E586"
+    ],
+    "dataDependencies": [
+      "QA-created group named exactly QA-MAESTRO-GROUP on the dedicated account"
+    ],
+    "deviceSideEffects": "None (the destructive Delete button is never tapped).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Fixture group QA-MAESTRO-GROUP exists on the account"
+    ],
+    "risks": [
+      "The group menu icon is unlabelled: one coordinate tap (9%,8%) from E581/E582 bounds.",
+      "Membership is checked by the tile product-count pattern, not an exact count."
+    ],
+    "checks": [
+      "Delete asks for confirmation",
+      "Warning explains that shared copies are deleted too",
+      "Warning offers Cancel",
+      "Cancel closes the warning",
+      "The group stays open after cancelling",
+      "The group remains in Favorites with its product count",
+      "The group reopens intact"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-127",
+    "status": "draft",
+    "reason": "Favorites tabs hold only their entity type (product, celebrity, brand) and each favorite opens its matching detail.",
+    "flow": "maestro/drafts/wishlist/MOJ-TC-127.yaml",
+    "manualEvidence": [
+      "E566",
+      "E567",
+      "E568",
+      "E570",
+      "E571",
+      "E573",
+      "E576"
+    ],
+    "dataDependencies": [
+      "Favorites fixture: Nike white S sneaker, Joe Rogan, Nike (and no others)"
+    ],
+    "deviceSideEffects": "None (favorites are only viewed and opened).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Favorites fixture: exactly the Nike white S sneaker, Joe Rogan and Nike"
+    ],
+    "risks": [
+      "Product card celebrity avatars could carry celebrity names on the Products tab; that tab checks only the product card."
+    ],
+    "checks": [
+      "Products tab lists the favorited sneaker",
+      "Celebrities tab lists the favorited celebrity",
+      "No product appears under Celebrities",
+      "No brand appears under Celebrities",
+      "The celebrity favorite opens the Joe Rogan profile",
+      "Brands tab lists the favorited brand",
+      "No celebrity appears under Brands",
+      "No product appears under Brands",
+      "The brand favorite opens the Nike brand profile",
+      "The product favorite opens the matching product page"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-133",
+    "status": "draft",
+    "reason": "Offline favorite toggle shows a network error and does not persist; heart and Favorites list reconcile after reconnecting.",
+    "flow": "maestro/drafts/wishlist/MOJ-TC-133.yaml",
+    "manualEvidence": [
+      "E1616",
+      "E1618",
+      "E1619",
+      "E1621",
+      "E1626"
+    ],
+    "dataDependencies": [
+      "Grey XS hoodie and its verified empty-heart visual fixture (pilot MOJ-TC-124)",
+      "Dedicated QA account with no product favorites"
+    ],
+    "deviceSideEffects": "Temporarily enables airplane mode (restored by onFlowComplete); no favorite persists.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Explicit user approval for a temporary device network change (Maestro airplane mode, restored by onFlowComplete).",
+      "The account has no product favorites"
+    ],
+    "risks": [
+      "Uses the hoodie instead of the manual Casio A168WA (product-independent behaviour; disclosed).",
+      "If the device queues the offline toggle and replays it, the final checks would fail correctly but leave a favorite to remove manually."
+    ],
+    "checks": [
+      "Offline favorite attempt shows a network error",
+      "After reconnecting the product heart is still unfilled",
+      "The failed toggle did not persist a product favorite"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-207",
+    "status": "draft",
+    "reason": "Pending-confirmation order detail shows its headline and timeline and offers no post-delivery actions.",
+    "flow": "maestro/drafts/orders/MOJ-TC-207.yaml",
+    "manualEvidence": [
+      "E806",
+      "E808",
+      "E810",
+      "E811",
+      "E812"
+    ],
+    "dataDependencies": [
+      "Staging sandbox order for the dedicated QA account in the Pending state (Dashboard transition by an authorized operator), the only order in its My orders tab."
+    ],
+    "deviceSideEffects": "None (read-only; no order is created or changed by the flow).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Staging sandbox order for the dedicated QA account in the Pending state (Dashboard transition by an authorized operator), the only order in its My orders tab."
+    ],
+    "risks": [
+      "The pending list status label is not in the manual evidence, so the order card is opened by its ETA line."
+    ],
+    "checks": [
+      "Detail headline shows the pending-confirmation state",
+      "Detail identifies the order by number",
+      "Timeline shows the received step",
+      "Timeline shows the delivered step",
+      "The order is not presented as delivered",
+      "No rating action is offered before delivery",
+      "No return action is offered before delivery"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-208",
+    "status": "draft",
+    "reason": "Preparing order shows \"قيد التحضير\" in the list and the preparing headline without a delivered state.",
+    "flow": "maestro/drafts/orders/MOJ-TC-208.yaml",
+    "manualEvidence": [
+      "E822",
+      "E823",
+      "E824"
+    ],
+    "dataDependencies": [
+      "Staging sandbox order for the dedicated QA account in the Processing (Preparing) state (Dashboard transition by an authorized operator), the only order in its My orders tab."
+    ],
+    "deviceSideEffects": "None (read-only).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Staging sandbox order for the dedicated QA account in the Processing (Preparing) state (Dashboard transition by an authorized operator), the only order in its My orders tab."
+    ],
+    "risks": [
+      "The manual run noted a list/detail difference while the child delivery stayed Pending (policy ambiguity); the fixture must set both records."
+    ],
+    "checks": [
+      "My orders lists the order as being prepared",
+      "Detail headline shows the preparing state",
+      "Timeline shows the received step",
+      "Timeline shows the delivered step",
+      "Detail shows the order contents summary",
+      "Delivery is not marked complete",
+      "No post-delivery rating action is offered"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-209",
+    "status": "draft",
+    "reason": "Shipped order shows \"تم شحنه\", the on-the-way headline and a coherently formatted ETA.",
+    "flow": "maestro/drafts/orders/MOJ-TC-209.yaml",
+    "manualEvidence": [
+      "E833",
+      "E834"
+    ],
+    "dataDependencies": [
+      "Staging sandbox order for the dedicated QA account in the Shipped state (Dashboard transition by an authorized operator), the only order in its My orders tab."
+    ],
+    "deviceSideEffects": "None (read-only).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Staging sandbox order for the dedicated QA account in the Shipped state (Dashboard transition by an authorized operator), the only order in its My orders tab."
+    ],
+    "risks": [
+      "Carrier tracking is not asserted (no tracking fixture in the manual run)."
+    ],
+    "checks": [
+      "My orders lists the order as shipped",
+      "Detail headline shows the order is on its way",
+      "The ETA shows a weekday, day and month",
+      "Timeline shows the received step",
+      "Timeline shows the delivered step",
+      "The shipped order is not presented as delivered"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-210",
+    "status": "draft",
+    "reason": "Delivered order moves to history and its detail shows delivery, the rating entry and the return entry.",
+    "flow": "maestro/drafts/orders/MOJ-TC-210.yaml",
+    "manualEvidence": [
+      "E837",
+      "E838",
+      "E839"
+    ],
+    "dataDependencies": [
+      "Staging sandbox order for the dedicated QA account in the Delivered state (Dashboard transition by an authorized operator), the only order in its My orders tab."
+    ],
+    "deviceSideEffects": "None (rating and return entries are not opened).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Staging sandbox order for the dedicated QA account in the Delivered state (Dashboard transition by an authorized operator), the only order in its My orders tab."
+    ],
+    "risks": [
+      "Assumes the account has no other current orders (Current tab empty)."
+    ],
+    "checks": [
+      "The delivered order leaves Current orders",
+      "Order history lists the order as delivered with its date",
+      "Detail headline shows successful delivery",
+      "Detail shows the delivered time",
+      "The rating entry is offered after delivery",
+      "The return or exchange entry is offered after delivery"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-230",
+    "status": "draft",
+    "reason": "Return reason step keeps Continue disabled until a reason is chosen; the draft is ended without a request.",
+    "flow": "maestro/drafts/orders/MOJ-TC-230.yaml",
+    "manualEvidence": [
+      "E856",
+      "E857-before",
+      "E858",
+      "E3173",
+      "E3185",
+      "E3186"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account with no return requests and at least one delivered, return-eligible sandbox order."
+    ],
+    "deviceSideEffects": "None (Continue is never tapped; the return draft is ended).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Dedicated QA account with no return requests and at least one delivered, return-eligible sandbox order."
+    ],
+    "risks": [
+      "If ending the draft lands somewhere other than Returns, the final check fails without creating a request."
+    ],
+    "checks": [
+      "Reason question is shown with no reason selected",
+      "Continue is disabled while no reason is selected",
+      "The selected reason is shown under the question",
+      "Selecting a reason enables Continue",
+      "Ending the draft creates no return request"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-241",
+    "status": "draft",
+    "reason": "Back on an unfinished return shows the exit warning; Continue keeps the draft; End submits nothing.",
+    "flow": "maestro/drafts/orders/MOJ-TC-241.yaml",
+    "manualEvidence": [
+      "E3173",
+      "E3175",
+      "E3176",
+      "E3177",
+      "E3185"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account with no return requests and at least one delivered, return-eligible sandbox order."
+    ],
+    "deviceSideEffects": "None (the return draft is ended).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Dedicated QA account with no return requests and at least one delivered, return-eligible sandbox order."
+    ],
+    "risks": [
+      "The deadline date is fixture data; only its presence is checked."
+    ],
+    "checks": [
+      "Back shows the unfinished-request warning",
+      "The warning states the return deadline",
+      "Continue return closes the warning",
+      "Continue return keeps the reason step open",
+      "Exiting again shows the warning",
+      "Confirmed exit submits no return request"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-251",
+    "status": "draft",
+    "reason": "Empty return history is accurate and New return request lists an eligible purchased item; leaving keeps history empty.",
+    "flow": "maestro/drafts/orders/MOJ-TC-251.yaml",
+    "manualEvidence": [
+      "E3185",
+      "E3186",
+      "E3173",
+      "E3177"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account with no return requests and at least one delivered, return-eligible sandbox order."
+    ],
+    "deviceSideEffects": "None (no return is submitted).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Dedicated QA account with no return requests and at least one delivered, return-eligible sandbox order."
+    ],
+    "risks": [
+      "The purchased item name and price are fixture data and are not asserted."
+    ],
+    "checks": [
+      "Return history shows its empty-state title",
+      "Empty copy explains where returns are requested",
+      "Empty history offers a new return request",
+      "New return request opens purchased-item selection",
+      "An eligible purchased item can be selected",
+      "Leaving the request keeps return history empty"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-126",
+    "status": "draft",
+    "reason": "A product favorite persists across an app restart for the same account; the test favorite is removed afterwards.",
+    "flow": "maestro/drafts/wishlist/MOJ-TC-126.yaml",
+    "manualEvidence": [
+      "E398",
+      "E577",
+      "E580",
+      "E650",
+      "E652",
+      "E660",
+      "E663"
+    ],
+    "dataDependencies": [
+      "Grey XS hoodie and its verified empty-heart visual fixture (pilot MOJ-TC-124)",
+      "Dedicated QA account with no product favorites"
+    ],
+    "deviceSideEffects": "Adds one favorite to the dedicated account and removes it in the flow; relaunches Mojab with app data preserved.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account has no product favorites",
+      "Explicit user approval for a favorite mutation on the dedicated account"
+    ],
+    "risks": [
+      "Covers the restart path only; the manual logout/login path is not automated because flows never sign out.",
+      "Uses the hoodie instead of the manual Nike white S sneaker (product-independent behaviour; disclosed).",
+      "If the run stops after favoriting, the test favorite must be removed manually."
+    ],
+    "checks": [
+      "Favorites lists the hoodie after favoriting",
+      "The same dedicated account is still signed in after restart",
+      "The favorite persists after an app restart"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-088",
+    "status": "draft",
+    "reason": "Clothing (Nike grey hoodie M -> XL) and shoe (Nike white sneaker S -> M) sizes are used exactly in the cart.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-088.yaml",
+    "manualEvidence": [
+      "E1306",
+      "E1308",
+      "E1310",
+      "E1418",
+      "E1443",
+      "E1444",
+      "E1445",
+      "E1446",
+      "E1453"
+    ],
+    "dataDependencies": [
+      "Nike grey sports hoodie (هودي رياضي - رمادي) in sizes M and XL at 2,300 EGP (manual)",
+      "Nike white/S women's sneaker via the Nike brand profile (route and product pilot MOJ-TC-093 passes on UI36); black and size M variants at 2,400 EGP (manual)"
+    ],
+    "deviceSideEffects": "Adds and removes one guest cart line per product, one at a time.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "prerequisites": [
+      "Empty guest cart; explicit user approval for a guest-cart mutation (adds QA lines and removes them in the flow)."
+    ],
+    "risks": [
+      "The Nike hoodie listing card name is inferred from its product title (E1306) and is unverified on UI36.",
+      "BUG-007 (shoe size-guide mapping) is separate; no numeric-size correctness is claimed.",
+      "Cart delete control is unlabelled: coordinate tap (71%,37%).",
+      "UI36 asks to confirm each line removal; after every delete tap the flow waits for and taps the popup button \"حذف\" (label reported by the user on 2026-11-21 after the first MOJ-TC-148 run). The popup title is not known and is not asserted."
+    ],
+    "checks": [
+      "Choosing XL shows the clothing size XL as selected",
+      "The hoodie title reflects the chosen XL size",
+      "Cart uses the chosen clothing size XL",
+      "Shoe size labels are readable as size options",
+      "Choosing M shows the shoe size M as selected",
+      "Cart uses the chosen shoe size M"
+    ],
+    "addedIn": "R11 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-163",
+    "status": "draft",
+    "reason": "Offline cart quantity change shows a network error and is not confirmed; after reconnecting the quantity changes and persists.",
+    "flow": "maestro/drafts/cart/MOJ-TC-163.yaml",
+    "manualEvidence": [
+      "E627",
+      "E628",
+      "E629",
+      "E630",
+      "E631-before",
+      "E631",
+      "E632",
+      "E633",
+      "qa/evidence/logs/cart-offline-quantity-network.json"
+    ],
+    "dataDependencies": [
+      "LC Waikiki grey XS hoodie at 748 EGP via the shared hoodie helper (pilot MOJ-TC-148/149)"
+    ],
+    "deviceSideEffects": "Adds one guest cart line and removes it in the flow; temporarily enables airplane mode (restored by onFlowComplete).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "prerequisites": [
+      "Empty guest cart; approval for a guest-cart mutation and a temporary airplane-mode change"
+    ],
+    "risks": [
+      "Uses the hoodie at quantity 1 instead of the manual Nike black/M line at quantity 2 (disclosed).",
+      "Plus/minus/delete are unlabelled coordinate taps from MOJ-TC-149; UI36 removal confirmation handled."
+    ],
+    "checks": [
+      "Offline quantity change shows a network error",
+      "The failed change is not confirmed and the line stays at quantity 1 and 748 EGP",
+      "No quantity 2 is shown after the failed change",
+      "After reconnecting the retry reaches quantity 2 and 1,496 EGP",
+      "Reopening Cart shows the persisted quantity 1 and 748 EGP"
+    ],
+    "addedIn": "master-phase-B 2026-11-21"
+  },
+  {
+    "id": "MOJ-TC-028",
+    "status": "draft",
+    "dataDependencies": [
+      "Freshly cleared Mojab app data (Mojab-only pm clear under the standing authorization) with the app opened to its Welcome screen"
+    ],
+    "approvalBeforeFirstRun": false,
+    "sessionType": "Guest",
+    "reason": "Fresh guest entry shows the in-app notification invitation; Not now dismisses it without enabling notifications and navigation stays usable.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-028.yaml",
+    "manualEvidence": [
+      "E085",
+      "E087",
+      "E088"
+    ],
+    "deviceSideEffects": "Consumes the fresh Welcome state; leaves notifications not enabled; no backend data. Requires a Mojab-only app-data clear before each run.",
+    "risks": [
+      "Whether UI36 still shows the in-app invitation \"تابع كل جديد\" after Discover Mojab is unverified (manual E087 is UI25-era).",
+      "Must run immediately after a Mojab-only clear.",
+      "KNOWN DEVELOPER ISSUE (2026-11-22): after a Mojab-only clear and \"اكتشف معجب\", UI36 fresh-start behaviour is inconsistent: the in-app notification invitation appeared once (Not now dismissed it with no system permission request) but Home did not load within 15 s; twice the invitation never appeared and Mojab showed a black screen, later the sign-in choices (runs a27c170e, 3592850d, 55614cbd, Blocked 3/3). Needs a developer/owner look before this draft can pass."
+    ],
+    "checks": [
+      "Fresh guest entry shows the notification invitation",
+      "Invitation offers Not now",
+      "Not now dismisses the notification invitation",
+      "Not now does not raise the system notification permission request",
+      "Home is usable after skipping notifications",
+      "Navigation to categories works after skipping notifications"
+    ]
+  },
+  {
+    "id": "MOJ-TC-030",
+    "status": "draft",
+    "reason": "Onboarding interests: select two, deselect the first, Continue opens the celebrity step and Back keeps only the intended choice.",
+    "flow": "maestro/drafts/personalization/MOJ-TC-030.yaml",
+    "manualEvidence": [
+      "E249",
+      "E251",
+      "E253",
+      "E255",
+      "E256"
+    ],
+    "dataDependencies": [
+      "Fresh dedicated registration at the interests step"
+    ],
+    "deviceSideEffects": "Changes onboarding interest choices of the dedicated new registration only.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "UI29-era labels; UI36 onboarding is unverified."
+    ],
+    "checks": [
+      "Continue opens the celebrity step",
+      "Back returns to the interests step"
+    ],
+    "prerequisites": [
+      "A fresh dedicated registration that has reached the onboarding interests step (OTP entered by a person; flows never register, enter OTP or personal data)."
+    ],
+    "unresolvedRequirements": [
+      "Interest selection state is not exposed in the accessibility tree (no checked/selected attribute in E249-E256); the core \"selected styling / only intended choices retained\" result cannot be asserted without an accessibility hook (testID or checked semantics) from the app team."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-032",
+    "status": "draft",
+    "reason": "The final interest tile and Continue are reachable by scrolling and Continue advances to the celebrity step.",
+    "flow": "maestro/drafts/personalization/MOJ-TC-032.yaml",
+    "manualEvidence": [
+      "E250",
+      "E251",
+      "E255"
+    ],
+    "dataDependencies": [
+      "Fresh dedicated registration at the interests step"
+    ],
+    "deviceSideEffects": "Selects one onboarding interest for the dedicated new registration.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "Visual overlap itself is not observable in the accessibility tree; the checks cover reachability and use (the manual actual result).",
+      "UI29-era labels; UI36 onboarding is unverified."
+    ],
+    "checks": [
+      "The final interest tile is reachable by scrolling",
+      "Continue stays reachable after selecting the final tile",
+      "Continue advances to the celebrity step"
+    ],
+    "prerequisites": [
+      "A fresh dedicated registration that has reached the onboarding interests step (OTP entered by a person; flows never register, enter OTP or personal data)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-033",
+    "status": "draft",
+    "reason": "Interest selections survive backgrounding and Continue/Back during onboarding.",
+    "flow": "maestro/drafts/personalization/MOJ-TC-033.yaml",
+    "manualEvidence": [
+      "E253",
+      "E254",
+      "E255",
+      "E256"
+    ],
+    "dataDependencies": [
+      "Fresh dedicated registration at the interests step"
+    ],
+    "deviceSideEffects": "Changes onboarding interest choices of the dedicated new registration only.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Returning from background resumes the interests step",
+      "Continue opens the celebrity step",
+      "Back returns to the interests step"
+    ],
+    "prerequisites": [
+      "A fresh dedicated registration that has reached the onboarding interests step (OTP entered by a person; flows never register, enter OTP or personal data)."
+    ],
+    "unresolvedRequirements": [
+      "Interest selection state is not exposed in the accessibility tree (G05), so persistence of the selection cannot be asserted.",
+      "The documented persistence policy (G05) is not supplied."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-034",
+    "status": "draft",
+    "reason": "Account > My interests: replace a saved interest (save toasts), reopen, then restore the original selection.",
+    "flow": "maestro/drafts/personalization/MOJ-TC-034.yaml",
+    "manualEvidence": [
+      "E1218",
+      "E1220",
+      "E1221",
+      "E1223",
+      "E1224",
+      "E1225",
+      "E1227"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account whose saved interests are exactly Sports (رياضة)"
+    ],
+    "deviceSideEffects": "Changes the dedicated account interests and restores them (Sports only) in the same flow.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "If the flow fails between the two changes, the interests must be restored to Sports by hand.",
+      "UI29-era account labels."
+    ],
+    "checks": [
+      "Adding Music shows the saved-to-interests toast",
+      "Removing Sports shows the removed-from-interests toast",
+      "My interests reopens",
+      "Restoring Sports shows the saved toast",
+      "Removing Music shows the removed toast",
+      "Account remains coherent after editing interests"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Saved interests are exactly Sports (رياضة)."
+    ],
+    "unresolvedRequirements": [
+      "After reopening, the saved selection cannot be asserted because interest selection state is not exposed in the accessibility tree (E1218-E1227); only the auto-save toasts are observable."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-035",
+    "status": "draft",
+    "reason": "Onboarding celebrity step: search and select Joe Rogan (Continue enables), select Yasmine Sabri, Continue reaches Home.",
+    "flow": "maestro/drafts/personalization/MOJ-TC-035.yaml",
+    "manualEvidence": [
+      "E277",
+      "E279",
+      "E280",
+      "E283",
+      "E284",
+      "E285"
+    ],
+    "dataDependencies": [
+      "Fresh dedicated registration at the celebrity step",
+      "Joe Rogan and Yasmine Sabri published"
+    ],
+    "deviceSideEffects": "Follows two celebrities for the dedicated new registration.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "Selection is evidenced only by Continue switching from disabled (E277) to enabled (E279); per-tile selected state is not exposed.",
+      "The celebrity search field has no stable label: it is tapped by its recorded text after typing only; the first tap uses the E277 field centre (50%,32%); UI36 position unverified.",
+      "Manual run noted one earlier blank-screen attempt (unconfirmed intermittent)."
+    ],
+    "checks": [
+      "Continue is shown before a celebrity is chosen",
+      "Continue is disabled before any celebrity is chosen",
+      "Selecting Joe Rogan enables Continue",
+      "Continue stays enabled with two celebrities chosen",
+      "Continue completes onboarding at Home"
+    ],
+    "prerequisites": [
+      "A fresh dedicated registration that has reached the onboarding celebrity step (OTP entered by a person; flows never register, enter OTP or personal data)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-041",
+    "status": "draft",
+    "reason": "Offline follow attempt on Adele shows a network error with no saved state; after reconnecting the profile is still unfollowed.",
+    "flow": "maestro/drafts/personalization/MOJ-TC-041.yaml",
+    "manualEvidence": [
+      "E1240",
+      "E1241",
+      "E1242",
+      "E1243",
+      "E1244",
+      "E1246"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account that does not follow Adele",
+      "Adele profile published"
+    ],
+    "deviceSideEffects": "Temporarily enables airplane mode (onFlowComplete disables it); no follow is saved.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Airplane mode replaces the manual Wi-Fi/data toggle (as pilot MOJ-TC-049).",
+      "Follower count is content-dependent and is not asserted; the follow button text \"اعجاب\" is used as the unfollowed state.",
+      "Two different network error texts were recorded (E1241, E1242); either is accepted."
+    ],
+    "checks": [
+      "Offline follow shows a network error",
+      "Offline follow does not show a followed state",
+      "After reconnecting Adele is still not followed"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account does not follow Adele."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-118",
+    "status": "draft",
+    "reason": "Long look description expands and collapses while product actions stay accessible (dashboard QA fixture Look73).",
+    "flow": "maestro/drafts/discovery/MOJ-TC-118.yaml",
+    "manualEvidence": [
+      "E2597",
+      "E2598",
+      "E2599",
+      "E2600",
+      "E2601",
+      "E2602",
+      "E2603"
+    ],
+    "dataDependencies": [
+      "Dashboard fixture: Hany Shenouda look 73 with the QA long title/description (prepared and restored via the dashboard)"
+    ],
+    "deviceSideEffects": "None (read-only navigation).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "Hany Shenouda looks route uses the profile \"اطلالات\" tab.",
+      "The Hany Shenouda search suggestion label is inferred from the UI36 celebrity-suggestion format (\"أديل⏎مشهور\", pilot MOJ-TC-065); not recorded for Hany."
+    ],
+    "checks": [
+      "Add all stays accessible with the description expanded",
+      "Look products section stays visible"
+    ],
+    "unresolvedRequirements": [
+      "The QA long-description fixture requires a dashboard content change, which is not authorized; it was restored after the manual run.",
+      "Expanded versus collapsed state is not observable: the description node carries the full text in both states (E2598-E2601), and Read more/Read less have no labels."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-119",
+    "status": "draft",
+    "reason": "Adele Night Show look: individually add the Casio F91W watch; the cart shows exactly that variant once at 2,100 EGP; remove it.",
+    "flow": "maestro/drafts/discovery/MOJ-TC-119.yaml",
+    "manualEvidence": [
+      "E1587",
+      "E1588",
+      "E1589",
+      "E1590",
+      "E1594",
+      "E1595",
+      "E1596",
+      "E1597"
+    ],
+    "dataDependencies": [
+      "Adele look \"ليلة الحفل\" with the Casio F91W gold 36 mm watch at 2,100 EGP (UI29 content; changed after R8)"
+    ],
+    "deviceSideEffects": "Adds one QA line to the guest cart and removes it (reversible QA cart change).",
+    "approvalBeforeFirstRun": false,
+    "sessionType": "Guest",
+    "risks": [
+      "Adele content changed after R8 (2026-11-21 content probe); the look prerequisite blocks the run if absent.",
+      "Cart line delete uses the pilot coordinate (71%,37%) of MOJ-TC-158.",
+      "Price 2,100 EGP is a UI29 value."
+    ],
+    "checks": [
+      "Individual Add product confirms the addition",
+      "Cart has the exact Casio variant once at the current price",
+      "Cleanup leaves the cart empty"
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-120",
+    "status": "draft",
+    "reason": "Adele Night Show look: one Add all adds the six listed SKUs once each; remove all six lines.",
+    "flow": "maestro/drafts/discovery/MOJ-TC-120.yaml",
+    "manualEvidence": [
+      "E1099",
+      "E1100",
+      "E1102",
+      "E1103",
+      "E1108",
+      "E1109",
+      "E1110"
+    ],
+    "dataDependencies": [
+      "Adele look \"ليلة الحفل\" with six purchasable products (UI29 content; changed after R8)"
+    ],
+    "deviceSideEffects": "Adds six QA lines to the guest cart and removes them (reversible QA cart change).",
+    "approvalBeforeFirstRun": false,
+    "sessionType": "Guest",
+    "risks": [
+      "Adele content changed after R8; the look prerequisite blocks the run if absent.",
+      "Only the all-available happy path is covered (as the manual run); bundle semantics for unavailable variants (G14) remain unapproved.",
+      "Line deletion repeats the pilot coordinate (71%,37%) six times."
+    ],
+    "checks": [
+      "Add all confirms the addition",
+      "Cart has the Adidas abaya once",
+      "Cart has the Stradivarius mules once",
+      "Cart has the H&M canvas tote once",
+      "Cart has the H&M wool hat once",
+      "Cart has the Chanel Coco Mademoiselle once",
+      "Cart has the Casio F91W once",
+      "Cleanup leaves the cart empty"
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-059",
+    "status": "draft",
+    "reason": "Discount fixture LCW-KTSH-001 shows 360 current / 400 original / 10% on card and PDP; full-price Casio A168WA shows 2,600 with no discount on card and PDP.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-059.yaml",
+    "manualEvidence": [
+      "E2215",
+      "E2216",
+      "E2217",
+      "E2220",
+      "E2222",
+      "E2223"
+    ],
+    "dataDependencies": [
+      "Published discount fixture LCW-KTSH-001 (360/400 EGP, 10%; UI32)",
+      "Casio A168WA at 2,600 EGP without discount"
+    ],
+    "deviceSideEffects": "Adds local search-history entries (LCW-KTSH-001, Casio), like pilot MOJ-TC-065; no backend data.",
+    "approvalBeforeFirstRun": false,
+    "sessionType": "Guest",
+    "risks": [
+      "G06: the discount rule is unapproved; the checks mirror the recorded fixture values only.",
+      "Fixture publication on UI36 is unverified; the prerequisite blocks the run if the fixture is missing."
+    ],
+    "checks": [
+      "Discount card shows current 360, original 400 and 10%",
+      "Discount PDP shows the current price 360 EGP",
+      "Discount PDP shows the original price 400 EGP",
+      "Discount PDP shows the 10% badge",
+      "Discount PDP add CTA uses the current price",
+      "Full-price Casio card shows 2,600 EGP with no original price or badge",
+      "Full-price PDP shows 2,600 EGP",
+      "Full-price PDP shows no discount badge"
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-069",
+    "status": "draft",
+    "reason": "Search partitions: Arabic, mixed Arabic+Latin, punctuation and emoji are handled safely; returning to Nike shows correct suggestions.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-069.yaml",
+    "manualEvidence": [
+      "E1156",
+      "E1157",
+      "E1158",
+      "E1161",
+      "E1162",
+      "E1163",
+      "E1164",
+      "E1165"
+    ],
+    "dataDependencies": [
+      "Indexed hoodie query (10 results, UI29)"
+    ],
+    "deviceSideEffects": "Adds local search-history entries, like pilot MOJ-TC-065; no backend data.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "The search field is cleared with the pilot X coordinate (9%,8%) used by MOJ-TC-063/065."
+    ],
+    "checks": [
+      "Arabic query returns its recorded 10 results",
+      "Mixed Arabic and Latin query suggests the Nike hoodie",
+      "Punctuation query shows its no-results message",
+      "Returning to Nike shows the brand suggestion",
+      "No stale no-results message remains"
+    ],
+    "unresolvedRequirements": [
+      "Emoji partition: Maestro inputText does not reliably type emoji on Android (G07); an approved input mechanism is needed.",
+      "Matching-normalization rules are unspecified (G07)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-076",
+    "status": "draft",
+    "reason": "Saudi Ounass listing: exact low (340) and high (1,088) price endpoints are inclusive; handles cannot cross.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-076.yaml",
+    "manualEvidence": [
+      "E3498",
+      "E3543",
+      "E3544",
+      "E3547",
+      "E3549",
+      "E3568",
+      "E3570",
+      "E3573"
+    ],
+    "dataDependencies": [
+      "Saudi country selection (reversible) and the Ounass brand listing of 6 products priced 340-1,088 SAR (UI34)"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia; onFlowComplete restores Egypt (pilot MOJ-TC-280 hook).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "The Ounass brand suggestion label is inferred from the brand-suggestion format \"نايكي⏎علامة تجارية\" (pilot MOJ-TC-063).",
+      "Price fields are edited by their recorded values; typing instead of dragging is unverified.",
+      "Saudi prices end with the riyal icon glyph; card checks match name and number only."
+    ],
+    "checks": [
+      "Exact low endpoint returns one product",
+      "The 340 SAR product is included at the low endpoint",
+      "Exact high endpoint returns one product",
+      "The 1,088 SAR product is included at the high endpoint"
+    ],
+    "unresolvedRequirements": [
+      "Approved slider boundary rules (G09: inclusive/exclusive edges, step, minimum separation).",
+      "The handle-crossing attempt needs slider gestures; handle positions are exposed only as percentages and no crossing rule is approved."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-078",
+    "status": "draft",
+    "reason": "Price ascending and descending sorts on the full catalog start with the cheapest and the most expensive product.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-078.yaml",
+    "manualEvidence": [
+      "E102",
+      "E105",
+      "E107-0",
+      "E107-3",
+      "E112",
+      "E114-3"
+    ],
+    "dataDependencies": [
+      "Full catalog of 229 products whose cheapest is the Max Fashion tee (320 EGP) and most expensive the Rolex Daytona (1,160,000 EGP) (UI29)"
+    ],
+    "deviceSideEffects": "None (read-only navigation).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "Endpoint products are UI29 catalog values.",
+      "The consolidated filter sheet is opened from the \"الترتيب\" chip (E1276-E1287 show the combined sheet); UI36 chip behaviour is unverified."
+    ],
+    "checks": [
+      "Ascending sort starts with the cheapest recorded product",
+      "Descending sort starts with the most expensive recorded product",
+      "Sorting keeps the full product count"
+    ],
+    "unresolvedRequirements": [
+      "Monotonic order across loaded pages needs numeric comparison of successive card prices, which Maestro selectors cannot express without a script hook; only the first-card endpoints are asserted."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-090",
+    "status": "draft",
+    "reason": "Single-SKU QA accessory (Saudi, 10 SAR) has no size/colour selectors; adding once creates one line; remove it.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-090.yaml",
+    "manualEvidence": [
+      "E3578",
+      "E3580",
+      "E3585",
+      "E3604",
+      "E3610"
+    ],
+    "dataDependencies": [
+      "Dedicated staging product #234 \"QA-MOJ-TC090-1112\" active and indexed in Saudi Arabia (it was deactivated after the manual run; reactivation is an admin action)",
+      "Saudi country selection (reversible)"
+    ],
+    "deviceSideEffects": "Temporarily switches to Saudi Arabia (restored by onFlowComplete); adds one QA cart line and removes it.",
+    "approvalBeforeFirstRun": false,
+    "sessionType": "Guest",
+    "risks": [
+      "The fixture is inactive; the search prerequisite blocks the run until an admin reactivates it.",
+      "Cart line delete uses the pilot coordinate (71%,37%)."
+    ],
+    "checks": [
+      "PDP shows no colour selector",
+      "PDP shows no size selector",
+      "Add CTA is available at 10 SAR without a selection",
+      "Adding once confirms the addition",
+      "Cart has one matching unit at 10 SAR",
+      "Cleanup leaves the cart empty"
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-092",
+    "status": "draft",
+    "reason": "PDP quantity stays within 1..2 for a SKU with two units; the cart rejects 3 with available/requested feedback; cart emptied.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-092.yaml",
+    "manualEvidence": [
+      "E3614",
+      "E3615",
+      "E3620",
+      "E3626",
+      "E3629",
+      "E3632"
+    ],
+    "dataDependencies": [
+      "Dedicated staging SKU #1482 (the QA single-SKU accessory) with exactly two units in stock, Saudi Arabia (admin inventory fixture)",
+      "Saudi country selection (reversible)"
+    ],
+    "deviceSideEffects": "Temporarily switches to Saudi Arabia (restored by onFlowComplete); adds a QA cart line of quantity 2 and removes it.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "G11: the purchase cap is unapproved; the checks mirror the recorded stock of 2.",
+      "Plus/minus have no labels: plus is the right control (89%,92%), minus the left one (71%,92%), from E3626/E3098 bounds; which is which is inferred (only one control exists at quantity 1).",
+      "The cart quantity control coordinates are not recorded; the cart over-stock step uses the same right-hand plus position inferred for the cart line and is a risk."
+    ],
+    "checks": [
+      "At quantity 2 the CTA shows 20 SAR",
+      "Quantity stays at the stock maximum of 2",
+      "Quantity cannot go below 1 (CTA back at 10 SAR)",
+      "Cart accepts quantity 2 at 20 SAR"
+    ],
+    "unresolvedRequirements": [
+      "Admin inventory fixture: a dedicated SKU with exactly two units (G11).",
+      "The cart quantity plus control position is not recorded, so the cart over-stock attempt (E3615 message) cannot be placed."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-098",
+    "status": "draft",
+    "reason": "An app-generated product share link (Share > Copy link) opened through the Android VIEW intent resolves to the same product.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-098.yaml",
+    "manualEvidence": [
+      "E3098",
+      "E3100",
+      "E3107",
+      "E3108",
+      "E3110"
+    ],
+    "dataDependencies": [
+      "The shared hoodie product used by pilot MOJ-TC-097 (the manual run used the Saudi H&M silver XS tee)"
+    ],
+    "deviceSideEffects": "Copies a product link to the clipboard; nothing is sent.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "Share control 9%,60% and the \"شارك المنتج\" sheet are the pilot MOJ-TC-097 route (passing on UI36).",
+      "Product identity, not price or country, is the asserted outcome; the manual run used Saudi Arabia."
+    ],
+    "checks": [
+      "Product share sheet opens",
+      "Copy link confirms the link was copied"
+    ],
+    "unresolvedRequirements": [
+      "Opening the copied URL needs the clipboard value: the planned route pastes it into the search field, copies it back with copyTextFrom and opens it with openLink; that route is unverified, and the URL is a dev ALB host that must not be recorded in reports."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-136",
+    "status": "draft",
+    "reason": "Group names accept 50 characters and refuse the 51st in Latin and Arabic; both 50-character names save unchanged; cleanup deletes them.",
+    "flow": "maestro/drafts/wishlist/MOJ-TC-136.yaml",
+    "manualEvidence": [
+      "E3317",
+      "E3318",
+      "E3319",
+      "E3326",
+      "E3358",
+      "E3359",
+      "E3360",
+      "E3366",
+      "E3377",
+      "E3382"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account"
+    ],
+    "deviceSideEffects": "Creates two QA-named groups on the dedicated account and deletes them in the same flow.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "G15: the 50-character limit is observed, not approved.",
+      "Unlabelled controls use coordinates from manual bounds: group name field 50%,81% (E526), group menu 9%,8% (E535).",
+      "The Latin name is \"QA-R14-\" plus 43 letters; the Arabic name repeats \"تم\" 25 times (as E3359); one extra character is typed to test refusal."
+    ],
+    "checks": [
+      "Latin input stops at the 50-character limit",
+      "The 51st Latin character is refused",
+      "The 50-character Latin name is saved unchanged",
+      "Arabic input stops at the 50-character limit",
+      "The 51st Arabic character is refused",
+      "The 50-character Arabic name is saved and shown in full",
+      "Cleanup removes the 50-character Latin QA group",
+      "Cleanup removes the 50-character Arabic QA group"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "No group named with the QA-R14 prefix exists."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-139",
+    "status": "draft",
+    "reason": "Add the white/S sneaker favorite to a QA group, reopen, remove it in the group editor; the group shows 0 while the general favorite remains.",
+    "flow": "maestro/drafts/wishlist/MOJ-TC-139.yaml",
+    "manualEvidence": [
+      "E543",
+      "E544",
+      "E545",
+      "E561",
+      "E563",
+      "E564",
+      "E565",
+      "E566"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account whose product favorites include the Nike white/S sneaker"
+    ],
+    "deviceSideEffects": "Creates one QA-named favorites group on the dedicated account and deletes it in the same flow. The general favorite is unchanged.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Unlabelled controls use coordinates from manual bounds: group name field 50%,81% (E526), group menu 9%,8% (E535).",
+      "G15: the documented relation between group membership and general favorites is not supplied; the check mirrors the recorded behaviour (removing from a group keeps the general favorite)."
+    ],
+    "checks": [
+      "Selecting the sneaker counts one product",
+      "The group lists the added sneaker",
+      "The group tile shows 1 product after reopening Favorites",
+      "Deselecting the sneaker counts zero products",
+      "The group no longer lists the sneaker",
+      "The group tile shows 0 products",
+      "The general Products favorite still contains the sneaker",
+      "Cleanup removes the QA group QA-R14-MEMBER"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "No group named with the QA-R14 prefix exists.",
+      "The Nike women sneaker white/S is a product favorite."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-140",
+    "status": "draft",
+    "reason": "Rename a QA group via its menu; tile and header show the new name and the group stays accessible; cleanup deletes it.",
+    "flow": "maestro/drafts/wishlist/MOJ-TC-140.yaml",
+    "manualEvidence": [
+      "E536",
+      "E537",
+      "E539",
+      "E540",
+      "E541"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account"
+    ],
+    "deviceSideEffects": "Creates one QA-named favorites group on the dedicated account and deletes it in the same flow.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Unlabelled controls use coordinates from manual bounds: group name field 50%,81% (E526), group menu 9%,8% (E535).",
+      "Rename field focus uses the E536 EditText centre (50%,79%)."
+    ],
+    "checks": [
+      "The group header shows the new name",
+      "The tile shows the new name with the same 0 products",
+      "The old name no longer appears",
+      "The renamed group reopens",
+      "Cleanup removes the QA group QA-R14-NAME-Renamed"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "No group named with the QA-R14 prefix exists."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-142",
+    "status": "draft",
+    "reason": "Group share preview shows the chosen group name and product count; Copy link confirms; nothing is sent.",
+    "flow": "maestro/drafts/wishlist/MOJ-TC-142.yaml",
+    "manualEvidence": [
+      "E547",
+      "E551",
+      "E557",
+      "E558"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account whose product favorites include the Nike white/S sneaker"
+    ],
+    "deviceSideEffects": "Creates one QA-named favorites group on the dedicated account and deletes it in the same flow. Copies a link to the clipboard; never opens WhatsApp, Messenger, Instagram or More.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Unlabelled controls use coordinates from manual bounds: group name field 50%,81% (E526), group menu 9%,8% (E535).",
+      "The group share icon is the unlabelled header icon at 21%,8% (E535 shows back 91%, this icon 21% and the menu 9%); inferred.",
+      "Copy link icon tapped at 31%,81% (E547)."
+    ],
+    "checks": [
+      "Share preview names the chosen group",
+      "Share preview shows the group product count",
+      "Share offers Copy link",
+      "Copy link confirms the link was copied",
+      "No message is sent and the share sheet closes",
+      "Cleanup removes the QA group QA-R14-SHARE"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "No group named with the QA-R14 prefix exists.",
+      "The Nike women sneaker white/S is a product favorite."
+    ],
+    "unresolvedRequirements": [
+      "Proving the copied link is usable needs the clipboard URL opened through the Android VIEW intent; no approved mechanism exists to read the clipboard and open it without recording the link."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-145",
+    "status": "draft",
+    "reason": "Deleting a QA group asks for confirmation, removes only that group and keeps the unrelated favorite; the stale share link no longer shows the group.",
+    "flow": "maestro/drafts/wishlist/MOJ-TC-145.yaml",
+    "manualEvidence": [
+      "E644",
+      "E645",
+      "E646",
+      "E647",
+      "E648"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account whose product favorites include the Nike white/S sneaker"
+    ],
+    "deviceSideEffects": "Creates one QA-named favorites group on the dedicated account and deletes it in the same flow.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Unlabelled controls use coordinates from manual bounds: group name field 50%,81% (E526), group menu 9%,8% (E535)."
+    ],
+    "checks": [
+      "Delete asks for confirmation",
+      "Confirmation warns that shared copies are deleted too",
+      "The deleted group disappears from Favorites",
+      "The unrelated product favorite remains"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "No group named with the QA-R14 prefix exists.",
+      "The Nike women sneaker white/S is a product favorite."
+    ],
+    "unresolvedRequirements": [
+      "The stale share link must be captured before deletion and opened afterwards through the Android VIEW intent; no approved clipboard/VIEW mechanism exists.",
+      "Documented deleted-content handling for stale links (G15) is not supplied; the manual run settled on Home."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-146",
+    "status": "draft",
+    "reason": "A one-item QA group adds exactly its white/S sneaker to the cart; only that line is removed afterwards.",
+    "flow": "maestro/drafts/wishlist/MOJ-TC-146.yaml",
+    "manualEvidence": [
+      "E545",
+      "E546",
+      "E578",
+      "E619",
+      "E620",
+      "E621"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account with the Nike white/S sneaker as a product favorite and an empty cart"
+    ],
+    "deviceSideEffects": "Creates one QA-named favorites group on the dedicated account and deletes it in the same flow. Adds one QA cart line and removes it.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Unlabelled controls use coordinates from manual bounds: group name field 50%,81% (E526), group menu 9%,8% (E535).",
+      "Missing-option and out-of-stock handling (G14) is not covered: only the all-available path was recorded.",
+      "The manual run checked the cart after logout/login; flows never sign out, so the cart is checked in-session.",
+      "Cart line delete uses the pilot coordinate (71%,37%)."
+    ],
+    "checks": [
+      "Add products to cart confirms the addition",
+      "Cleanup removes the QA group QA-R14-CART",
+      "Cart has exactly the group sneaker white/S once",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "No group named with the QA-R14 prefix exists.",
+      "The Nike women sneaker white/S is a product favorite.",
+      "The account cart is empty."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-159",
+    "status": "draft",
+    "reason": "After a person signs in with a prepared guest cart (A168WA x2 + F91W x1) and account cart (A168WA x1), the merged cart has one A168WA line of 3 and the F91W line of 1; cleanup empties it.",
+    "flow": "maestro/drafts/cart/MOJ-TC-159.yaml",
+    "manualEvidence": [
+      "E2394",
+      "E2401",
+      "E2411",
+      "E2420",
+      "E2426",
+      "E2427",
+      "E2428",
+      "E2429",
+      "E2431",
+      "E2437"
+    ],
+    "dataDependencies": [
+      "Account cart holds Casio A168WA x1; guest cart holds A168WA x2 and F91W black x1; a person then signs in from guest checkout (OTP entered by the person)"
+    ],
+    "deviceSideEffects": "Removes the merged QA cart lines from the dedicated account cart.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "G17: the merge rule is unapproved; the checks mirror the recorded result (quantities summed into one line).",
+      "Cart line controls are unlabelled: plus is the right control (86%,37%) and minus/delete the left one (71%,37%, the pilot MOJ-TC-158 delete position), from E1311/E1312 bounds.",
+      "Prices are UI34 values (A168WA 2,600, F91W 1,450 EGP)."
+    ],
+    "checks": [
+      "Merged cart has one A168WA line with quantity 3",
+      "There is no duplicate A168WA line",
+      "The guest F91W line is retained with quantity 1",
+      "No line shows the riyal currency glyph (no currency mixing)",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Immediately before the run: account cart A168WA x1, guest cart A168WA x2 + F91W x1, then the person signed in from guest checkout. The flow starts after that sign-in and never signs in."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-162",
+    "status": "draft",
+    "reason": "The cart delivery selector shows the saved QA addresses; re-selecting the current one returns to Cart with the same address and unchanged lines.",
+    "flow": "maestro/drafts/cart/MOJ-TC-162.yaml",
+    "manualEvidence": [
+      "E725",
+      "E726",
+      "E727",
+      "E728",
+      "E729"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account with saved QA Work (عمل) and Home (المنزل) addresses and at least one cart line"
+    ],
+    "deviceSideEffects": "None (read-only navigation).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Address text is not hard-coded (QA address, not recorded in flows); it is copied before and compared after.",
+      "Switching to a second address is not covered, as in the manual run."
+    ],
+    "checks": [
+      "Delivery address selector opens from the cart",
+      "The saved Work address is offered",
+      "The saved Home address is offered",
+      "Cart shows the same selected delivery address",
+      "Cart remains ready to continue"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Saved QA addresses Work and Home exist; the cart has at least one line."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-164",
+    "status": "draft",
+    "reason": "A cart line made unavailable is labelled, blocks Continue and offers Save to favorites and Remove; Remove with confirmation empties the cart.",
+    "flow": "maestro/drafts/cart/MOJ-TC-164.yaml",
+    "manualEvidence": [
+      "E3829",
+      "E3832",
+      "E3833",
+      "E3834",
+      "E3835",
+      "E3836",
+      "E3837"
+    ],
+    "dataDependencies": [
+      "Saudi Arabia selected; the cart holds the QA accessory #1482 and its available stock was set to zero (staging reservation or admin inventory change)"
+    ],
+    "deviceSideEffects": "Removes the QA cart line; onFlowComplete restores Egypt.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "G11: unavailable-item policy is unapproved; checks mirror E3832-E3836."
+    ],
+    "checks": [
+      "Cart asks to remove unavailable items to continue",
+      "Continue to checkout is disabled",
+      "Save to favorites stays available",
+      "Remove stays available",
+      "Remove asks for confirmation",
+      "Remove empties the cart"
+    ],
+    "prerequisites": [
+      "An admin/staging action outside Maestro (not available to QA automation) must prepare this state before the run. Saudi Arabia selected, cart line QA accessory added while active, then stock set to 0; restore stock after."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-165",
+    "status": "draft",
+    "reason": "After stock drops below the cart quantity, the cart corrects 2 to 1 with \"تم تحديث الكمية\" and refuses plus with available/requested feedback.",
+    "flow": "maestro/drafts/cart/MOJ-TC-165.yaml",
+    "manualEvidence": [
+      "E1921",
+      "E1924",
+      "E1925",
+      "E1926",
+      "E1927",
+      "E1928"
+    ],
+    "dataDependencies": [
+      "Cart holds Casio A168WA (SKU 1462) x2, then its total stock was set to 1 via the dashboard"
+    ],
+    "deviceSideEffects": "Removes the QA cart line.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "Cart line controls are unlabelled: plus is the right control (86%,37%) and minus/delete the left one (71%,37%, the pilot MOJ-TC-158 delete position), from E1311/E1312 bounds.",
+      "Totals other than the line value are not asserted (VAT rules unapproved)."
+    ],
+    "checks": [
+      "Cart corrects the quantity to 1 and discloses the update",
+      "Plus is refused with available and requested quantities",
+      "The line stays at quantity 1 and 2,600 EGP",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "An admin/staging action outside Maestro (not available to QA automation) must prepare this state before the run. Cart A168WA x2, then dashboard stock for SKU 1462 set to 1; restore stock after."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-166",
+    "status": "draft",
+    "reason": "After the QA SKU price changes from 10 to 12 SAR while the app is backgrounded, reopening Cart shows 12 with \"تم تحديث السعر\".",
+    "flow": "maestro/drafts/cart/MOJ-TC-166.yaml",
+    "manualEvidence": [
+      "E3585",
+      "E3587",
+      "E3591",
+      "E3604"
+    ],
+    "dataDependencies": [
+      "Saudi Arabia selected; cart holds the QA accessory #1482 at 10 SAR; app backgrounded; staging price changed to 12 SAR"
+    ],
+    "deviceSideEffects": "Removes the QA cart line; onFlowComplete restores Egypt.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "The checkout invoice total (12 SAR) needs an authenticated checkout and is not covered; the cart line is checked.",
+      "Cleanup removes the QA cart line with the unlabelled cart-line control coordinate (71%,37% = left control, 86%,37% = plus; the pilot MOJ-TC-148/158 position, from manual bounds E1311/E1312); unverified on other screen sizes."
+    ],
+    "checks": [
+      "Cart shows the new price 12 SAR with the price-updated notice",
+      "The stale 10 SAR price is no longer shown",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "An admin/staging action outside Maestro (not available to QA automation) must prepare this state before the run. Add the QA accessory at 10 SAR, background Mojab, change the staging price to 12 SAR, then start the flow; restore 10 SAR after."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-167",
+    "status": "draft",
+    "reason": "Save to favorites on an unavailable cart line empties the cart and confirms the saved product; the inactive product is hidden in Favorites.",
+    "flow": "maestro/drafts/cart/MOJ-TC-167.yaml",
+    "manualEvidence": [
+      "E3675",
+      "E3681",
+      "E3700",
+      "E3712",
+      "E3714",
+      "E3719",
+      "E3722",
+      "E3727"
+    ],
+    "dataDependencies": [
+      "Saudi Arabia selected; account cart holds the QA accessory #234, which was then deactivated (admin)"
+    ],
+    "deviceSideEffects": "Moves the QA line to the account favorites; onFlowComplete restores Egypt. The favorite stays (hidden) until the product is reactivated.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Save to favorites removes the line from the cart",
+      "Confirmation names the saved QA product",
+      "The inactive product is hidden in Favorites"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "An admin/staging action outside Maestro (not available to QA automation) must prepare this state before the run. Add the QA accessory while active, deactivate it, then run."
+    ],
+    "unresolvedRequirements": [
+      "Cleanup needs the product reactivated by an admin before the favorite can be seen and removed (E3722/E3727); the flow cannot remove its own favorite.",
+      "Documented cart-removal semantics for Save to favorites (G11) are not supplied."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-257",
+    "status": "draft",
+    "reason": "Light/Dark appearance controls switch the theme; Account, Cart and navigation stay readable; the original theme is restored.",
+    "flow": "maestro/drafts/account/MOJ-TC-257.yaml",
+    "manualEvidence": [
+      "E715",
+      "E717",
+      "E718",
+      "E720",
+      "E722",
+      "E724",
+      "E725"
+    ],
+    "dataDependencies": [
+      "Original theme recorded (Dark in the manual run)"
+    ],
+    "deviceSideEffects": "Would change the app theme and restore it.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "No System mode is offered by the build (manual actual result)."
+    ],
+    "checks": [
+      "Appearance (الوضع) row is offered in Account"
+    ],
+    "unresolvedRequirements": [
+      "The active theme is not observable in the accessibility tree (sun/moon controls at 12%,62% and 18%,62% in E715 are unlabelled and expose no selected state), so \"selected mode is consistently applied\" cannot be asserted.",
+      "Which icon is Light and which is Dark is not recorded."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-258",
+    "status": "draft",
+    "reason": "A changed theme persists after force-stop and relaunch without resetting language or country; the original is restored.",
+    "flow": "maestro/drafts/account/MOJ-TC-258.yaml",
+    "manualEvidence": [
+      "E717",
+      "E719",
+      "E720",
+      "E721",
+      "E722",
+      "E724",
+      "E725"
+    ],
+    "dataDependencies": [
+      "Original theme recorded"
+    ],
+    "deviceSideEffects": "Would change the app theme and restore it.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "Language and country after relaunch are observable (العربية selected text, \"البلد⏎مصر\"); the theme is not."
+    ],
+    "checks": [
+      "Country stays Egypt after relaunch",
+      "Arabic language option stays available after relaunch"
+    ],
+    "unresolvedRequirements": [
+      "The active theme is not observable in the accessibility tree (sun/moon controls at 12%,62% and 18%,62% in E715 are unlabelled and expose no selected state), so \"selected mode is consistently applied\" cannot be asserted.",
+      "Which icon is Light and which is Dark is not recorded."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-263",
+    "status": "draft",
+    "reason": "Edit the dedicated display name, save (success toast), reopen and see it persisted; restore the original name.",
+    "flow": "maestro/drafts/account/MOJ-TC-263.yaml",
+    "manualEvidence": [
+      "E305",
+      "E306",
+      "E313",
+      "E314"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account named \"QA Mojab EG\""
+    ],
+    "deviceSideEffects": "Changes the dedicated account display name and restores it in the same flow.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Profile fields are focused by E326 EditText centres (name 50%,44%, email 50%,54%); the manual run noted the profile row can sit behind the fixed navigation, so it is scrolled into view first.",
+      "If the flow fails before the restore step, the name must be restored by hand.",
+      "Email and phone values are never typed or asserted (personal-data rule)."
+    ],
+    "checks": [
+      "Saving shows the profile-updated message",
+      "Account greeting shows the saved name",
+      "Reopened Personal information keeps the saved name",
+      "The required phone field stays present",
+      "Restoring the original name is saved"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account display name is exactly \"QA Mojab EG\" (synthetic QA name recorded in E1485)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-264",
+    "status": "draft",
+    "reason": "Two malformed emails are rejected on Save with a validation error; reopening shows the malformed values were not saved.",
+    "flow": "maestro/drafts/account/MOJ-TC-264.yaml",
+    "manualEvidence": [
+      "E324",
+      "E326",
+      "E329",
+      "E332",
+      "E335",
+      "E336"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account with a valid synthetic email"
+    ],
+    "deviceSideEffects": "None persisted (invalid values are rejected; the form is left without saving).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Profile fields are focused by E326 EditText centres (name 50%,44%, email 50%,54%); the manual run noted the profile row can sit behind the fixed navigation, so it is scrolled into view first.",
+      "The validation text is the raw English \"email must be an email\" (separate localization finding).",
+      "The phone is read-only, so the empty-phone partition is not applicable (manual result)."
+    ],
+    "checks": [
+      "A malformed email without @ is rejected on Save",
+      "A malformed email without a domain is rejected on Save",
+      "Reopened form does not contain a malformed email",
+      "Reopened form shows no stale validation error"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-267",
+    "status": "draft",
+    "reason": "Create a dedicated QA address, edit its detail marker, make it default; Account and checkout selector use it.",
+    "flow": "maestro/drafts/account/MOJ-TC-267.yaml",
+    "manualEvidence": [
+      "E1392",
+      "E1427",
+      "E1430",
+      "E1431",
+      "E1432",
+      "E1433",
+      "E1435",
+      "E1436",
+      "E1447",
+      "E1448"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account with the original QA Work address"
+    ],
+    "deviceSideEffects": "Would create, edit and default a QA address; the original default must be restored and the QA address deleted after.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Saved addresses offer Add new address"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "The add-address screens (map search, pin, type and building fields) are not in this case evidence; only the edit screen (E1430/E1431) is recorded.",
+      "G18: default-address rules are unapproved.",
+      "Restoring the original default and deleting the QA address needs the delete control, which is unlabelled (inferred 9%,8%)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-268",
+    "status": "draft",
+    "reason": "Deleting the dedicated non-default QA Apartment address: Cancel keeps it; confirmed Delete removes only it with a success toast.",
+    "flow": "maestro/drafts/account/MOJ-TC-268.yaml",
+    "manualEvidence": [
+      "E1459",
+      "E1460",
+      "E1462",
+      "E1463",
+      "E1465",
+      "E1466",
+      "E1468"
+    ],
+    "dataDependencies": [
+      "A QA-created non-default Apartment (شقة) address with detail marker QA-MOJAB-NOV04-EDIT, plus the original Work and Home addresses"
+    ],
+    "deviceSideEffects": "Permanently deletes the QA-created Apartment address only.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The delete control on Address details is unlabelled; the top-left header icon (9%,8%, E1460) is inferred.",
+      "The QA Apartment is opened with the first \"عرض\" button, which E1459 places next to it."
+    ],
+    "checks": [
+      "Delete warns that removal is permanent",
+      "Cancel keeps the address details",
+      "Confirmed delete shows the success message",
+      "The QA Apartment address is removed",
+      "The Work address remains",
+      "The Home address remains"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The QA-created non-default Apartment (شقة) address exists; it is the only Apartment address."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-269",
+    "status": "draft",
+    "reason": "Deleting the current (default) QA address is refused with a request to choose another current address first; nothing is deleted.",
+    "flow": "maestro/drafts/account/MOJ-TC-269.yaml",
+    "manualEvidence": [
+      "E2490",
+      "E2492",
+      "E2503",
+      "E2506",
+      "E2508",
+      "E2511",
+      "E2512",
+      "E2521"
+    ],
+    "dataDependencies": [
+      "A QA-created Work address with marker QA-NOV10-DEFAULT-TEMP-PUBLIC that is the current address, plus the original Work address"
+    ],
+    "deviceSideEffects": "None (deletion is refused).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The delete control on Address details is unlabelled (9%,8%, inferred).",
+      "G18: the fallback policy is unapproved; the check mirrors the recorded refusal."
+    ],
+    "checks": [
+      "Deleting the current address is refused with guidance",
+      "The current address remains",
+      "Saved addresses list is unchanged"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The QA address QA-NOV10-DEFAULT-TEMP-PUBLIC is the current address; the original QA Work address is kept as backup."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-273",
+    "status": "draft",
+    "reason": "Toggling the app notification preference off shows device-settings guidance; reopening keeps it coherent; newsletter and ads switches are untouched; restore.",
+    "flow": "maestro/drafts/account/MOJ-TC-273.yaml",
+    "manualEvidence": [
+      "E733",
+      "E734",
+      "E738",
+      "E740",
+      "E743",
+      "E744",
+      "E748",
+      "E749",
+      "E752",
+      "E758"
+    ],
+    "dataDependencies": [
+      "Original switch states recorded (true/true/true) and Android notification permission recorded"
+    ],
+    "deviceSideEffects": "Would change and restore the app notification preference; the Android permission must not change.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Switch coordinates from E733: notifications 13%,29%, newsletter 13%,47%, ads 13%,64%."
+    ],
+    "checks": [
+      "Turning notifications off shows device-settings guidance",
+      "Newsletter preference is still shown",
+      "Ads preference is still shown"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Switch states are not reliably exposed (E733 shows no checked attribute although the manual states were true), so persistence cannot be asserted.",
+      "Restoring the Android notification permission (adb/OS settings) is outside the flow."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-274",
+    "status": "draft",
+    "reason": "With Android notifications denied, enabling the in-app preference shows the in-app invitation; Not now keeps it off without the OS dialog.",
+    "flow": "maestro/drafts/account/MOJ-TC-274.yaml",
+    "manualEvidence": [
+      "E738",
+      "E740",
+      "E744",
+      "E745",
+      "E748",
+      "E749",
+      "E758"
+    ],
+    "dataDependencies": [
+      "Android notification permission denied; app notification preference off"
+    ],
+    "deviceSideEffects": "None persisted (Not now is chosen; the OS dialog is never answered).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Switch coordinate 13%,29% from E733.",
+      "The Allow branch (E748) is not exercised because it changes the Android permission, which the flow cannot restore."
+    ],
+    "checks": [
+      "Enabling with the OS permission denied shows the in-app invitation",
+      "Invitation offers enabling notifications",
+      "Not now closes the invitation",
+      "Not now does not raise the system permission dialog",
+      "Notification settings remain usable"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Android notification permission is denied and the app notification preference is off."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-277",
+    "status": "draft",
+    "reason": "The Delete account page shows its warnings with the destructive button disabled; Back cancels and the account stays signed in.",
+    "flow": "maestro/drafts/account/MOJ-TC-277.yaml",
+    "manualEvidence": [
+      "E1485",
+      "E1486",
+      "E1487",
+      "E1488",
+      "E1489"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account"
+    ],
+    "deviceSideEffects": "None. Never ticks the acknowledgement, requests the data export or taps the destructive button.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "\"حذف الحساب\" appears twice on the page (title and disabled button); only the Personal information entry is tapped, and the page button is only asserted disabled."
+    ],
+    "checks": [
+      "Delete account warning page opens",
+      "Warning explains sign-out from all devices",
+      "Warning explains hidden orders, wallet, favorites and addresses",
+      "The destructive delete button is disabled without acknowledgement",
+      "Back cancels to Account information",
+      "Account remains signed in",
+      "Account data (wallet) remains accessible"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-010",
+    "status": "draft",
+    "reason": "Egypt national number lengths 9, 10 and 11 disable, enable and disable Continue before submission.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-010.yaml",
+    "manualEvidence": [
+      "E1193",
+      "E1194",
+      "E1195",
+      "E1196",
+      "E1197",
+      "E1198",
+      "E1199",
+      "E1205",
+      "E1206"
+    ],
+    "dataDependencies": [
+      "Authorized test identity MOB-TEST-EG-01 and its approved code (person only)"
+    ],
+    "deviceSideEffects": "None from the flow (it stops before any phone number is entered).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "Signed-out entry route and phone form are the pilot MOJ-TC-004/011 steps."
+    ],
+    "checks": [
+      "Phone entry form opens from the signed-out entry",
+      "Egypt dial code is preselected"
+    ],
+    "prerequisites": [
+      "A signed-out entry on a QA-only app state (Mojab-only app-data clear under the standing authorization); the authorized identity MOB-TEST-EG-01 and its code are handled only by a person."
+    ],
+    "unresolvedRequirements": [
+      "Entering the authorized test phone number and the approved verification code must never be automated or recorded (master prompt); no approved automated OTP mechanism exists, so a person must perform the authentication steps.",
+      "G01: the approved per-country numbering rule is not supplied, and the length-L partition is a complete-format number that could belong to a real subscriber; an approved non-subscriber boundary value is needed (pilot MOJ-TC-011 uses only incomplete digits)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-015",
+    "status": "draft",
+    "reason": "An expired challenge rejects its former code with \"انتهت صلاحية رمز التحقق.\" and offers Resend.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-015.yaml",
+    "manualEvidence": [
+      "E4149",
+      "E4150",
+      "E4153"
+    ],
+    "dataDependencies": [
+      "Authorized test identity MOB-TEST-EG-01 and its approved code (person only)"
+    ],
+    "deviceSideEffects": "None from the flow (it stops before any phone number is entered).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "Signed-out entry route and phone form are the pilot MOJ-TC-004/011 steps."
+    ],
+    "checks": [
+      "Phone entry form opens from the signed-out entry",
+      "Egypt dial code is preselected"
+    ],
+    "prerequisites": [
+      "A signed-out entry on a QA-only app state (Mojab-only app-data clear under the standing authorization); the authorized identity MOB-TEST-EG-01 and its code are handled only by a person."
+    ],
+    "unresolvedRequirements": [
+      "Entering the authorized test phone number and the approved verification code must never be automated or recorded (master prompt); no approved automated OTP mechanism exists, so a person must perform the authentication steps.",
+      "G02: an approved expired-challenge fixture is needed."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-016",
+    "status": "draft",
+    "reason": "Resend is disabled during the countdown, restarts it at about 58 s when used, and the active challenge still verifies.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-016.yaml",
+    "manualEvidence": [
+      "E1206",
+      "E1209",
+      "E1210",
+      "E1211",
+      "E1212",
+      "E1213",
+      "E1214"
+    ],
+    "dataDependencies": [
+      "Authorized test identity MOB-TEST-EG-01 and its approved code (person only)"
+    ],
+    "deviceSideEffects": "None from the flow (it stops before any phone number is entered).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "Signed-out entry route and phone form are the pilot MOJ-TC-004/011 steps."
+    ],
+    "checks": [
+      "Phone entry form opens from the signed-out entry",
+      "Egypt dial code is preselected"
+    ],
+    "prerequisites": [
+      "A signed-out entry on a QA-only app state (Mojab-only app-data clear under the standing authorization); the authorized identity MOB-TEST-EG-01 and its code are handled only by a person."
+    ],
+    "unresolvedRequirements": [
+      "Entering the authorized test phone number and the approved verification code must never be automated or recorded (master prompt); no approved automated OTP mechanism exists, so a person must perform the authentication steps.",
+      "G02: the documented resend interval is not supplied."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-019",
+    "status": "draft",
+    "reason": "A signed-in dedicated session survives force-stop and relaunch: same identity and the same Joe Rogan celebrity favorite, no re-authentication.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-019.yaml",
+    "manualEvidence": [
+      "E376",
+      "E378",
+      "E380",
+      "E382"
+    ],
+    "dataDependencies": [
+      "Dedicated QA account named \"QA Mojab EG\" that follows Joe Rogan"
+    ],
+    "deviceSideEffects": "None (read-only navigation).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "G03: the approved session lifetime is not supplied; the check covers an immediate relaunch."
+    ],
+    "checks": [
+      "After relaunch Account is still signed in",
+      "The session belongs to the same identity",
+      "No re-authentication invitation is shown",
+      "The same celebrity favorite loads after relaunch"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account display name is \"QA Mojab EG\" and Joe Rogan is a celebrity favorite."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-022",
+    "status": "draft",
+    "reason": "Completing the onboarding profile with dedicated synthetic data advances to the location invitation.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-022.yaml",
+    "manualEvidence": [
+      "E203",
+      "E223",
+      "E224"
+    ],
+    "dataDependencies": [
+      "Fresh dedicated registration at the profile form"
+    ],
+    "deviceSideEffects": "Would save synthetic profile data for the dedicated new registration.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Profile form offers the name field",
+      "Profile form offers the required gender choice"
+    ],
+    "prerequisites": [
+      "A fresh dedicated registration that has reached the profile form \"عرّفنا أكثر عنك\" (phone and OTP entered by a person)."
+    ],
+    "unresolvedRequirements": [
+      "The birth-date picker interaction is not recorded (only the resulting value 2001-11-01 in E223).",
+      "Approved synthetic profile data (name, reserved example.com email, adult date) must be supplied; flows do not invent identity data.",
+      "The terms-acceptance control is unlabelled."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-023",
+    "status": "draft",
+    "reason": "With empty optional fields and terms accepted, Not now skips the profile and advances to location setup.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-023.yaml",
+    "manualEvidence": [
+      "E4341",
+      "E4342",
+      "E4347",
+      "E4348"
+    ],
+    "dataDependencies": [
+      "Fresh dedicated registration at the profile form"
+    ],
+    "deviceSideEffects": "Advances the dedicated new registration past the profile step without data.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Profile form offers Not now"
+    ],
+    "prerequisites": [
+      "A fresh dedicated registration that has reached the profile form \"عرّفنا أكثر عنك\" (phone and OTP entered by a person)."
+    ],
+    "unresolvedRequirements": [
+      "The terms-acceptance row has no label or recorded bounds (E4347 shows only its text), so the required acceptance tap cannot be placed."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-024",
+    "status": "draft",
+    "reason": "A malformed profile email shows \"يرجى إدخال بريد إلكتروني صحيح\" and Continue does not advance; a valid alias then continues.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-024.yaml",
+    "manualEvidence": [
+      "E207",
+      "E220",
+      "E223",
+      "E224"
+    ],
+    "dataDependencies": [
+      "Fresh dedicated registration at the profile form"
+    ],
+    "deviceSideEffects": "Would save synthetic profile data for the dedicated new registration after correction.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "The email field is tapped by its label \"الإيميل*\"; field focus behaviour is unverified."
+    ],
+    "checks": [
+      "Malformed email shows the inline validation message",
+      "Continue does not advance with a malformed email"
+    ],
+    "prerequisites": [
+      "A fresh dedicated registration that has reached the profile form \"عرّفنا أكثر عنك\" (phone and OTP entered by a person)."
+    ],
+    "unresolvedRequirements": [
+      "The correction step needs approved synthetic profile data and the unrecorded date-picker and terms interactions (see MOJ-TC-022).",
+      "G04: email validation rules are unapproved."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-026",
+    "status": "draft",
+    "reason": "Denying the OS location permission offers a manual address route that adds a QA address and advances to Interests.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-026.yaml",
+    "manualEvidence": [
+      "E225",
+      "E228",
+      "E229",
+      "E234",
+      "E239",
+      "E247",
+      "E248"
+    ],
+    "dataDependencies": [
+      "Fresh dedicated registration at the location step"
+    ],
+    "deviceSideEffects": "Would add a clearly marked QA address to the dedicated new registration.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Denying location leads to the manual Add address screen",
+      "The location permission is not requested again"
+    ],
+    "prerequisites": [
+      "A fresh dedicated registration at the location invitation \"فعّل الموقع لتجربة أدق\" (phone and OTP entered by a person)."
+    ],
+    "unresolvedRequirements": [
+      "The map location search field has no label in E234/E239 (only its typed value), so the public Cairo search cannot be placed.",
+      "Approved QA address details (building, type, marker) must be supplied."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-027",
+    "status": "draft",
+    "reason": "With location granted, editing the dedicated QA address and panning the map confirms a matching public address.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-027.yaml",
+    "manualEvidence": [
+      "E2503",
+      "E2514",
+      "E2515",
+      "E2516",
+      "E2517",
+      "E2518",
+      "E2521"
+    ],
+    "dataDependencies": [
+      "Dedicated QA address QA-NOV10-DEFAULT-TEMP-PUBLIC (building 4323) and the original Work address"
+    ],
+    "deviceSideEffects": "Would grant and later revoke the Android location permission and edit the QA address.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "QA address shows its building number before editing"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The QA address QA-NOV10-DEFAULT-TEMP-PUBLIC exists."
+    ],
+    "unresolvedRequirements": [
+      "Granting the Android location permission through native Settings and restoring it afterwards is an OS change outside the flow.",
+      "The map pan target and the expected resulting street are only recorded for the public Tahrir point; an approved pan gesture/target is needed.",
+      "The edit control on Address details is unlabelled."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-029",
+    "status": "draft",
+    "reason": "Backgrounding and restarting during onboarding resumes a supported state without an unverified session or duplicate registration.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-029.yaml",
+    "manualEvidence": [
+      "E4199",
+      "E4208",
+      "E4226"
+    ],
+    "dataDependencies": [
+      "Fresh dedicated registration at the profile form"
+    ],
+    "deviceSideEffects": "None from the flow.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Registration",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Restart does not show a signed-in Account before onboarding is completed"
+    ],
+    "prerequisites": [
+      "A fresh dedicated registration that has reached the profile form \"عرّفنا أكثر عنك\" (phone and OTP entered by a person)."
+    ],
+    "unresolvedRequirements": [
+      "The screen the app should resume on after a restart is not recorded (the manual run completed onboarding and checked Account, E4226), so the resumed state cannot be asserted."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-297",
+    "status": "draft",
+    "reason": "After onboarding with location denied twice, a cold relaunch shows Home and a usable Account without any new location permission request.",
+    "flow": "maestro/drafts/authentication/MOJ-TC-297.yaml",
+    "manualEvidence": [
+      "E2305",
+      "E2306",
+      "E2307",
+      "E2380",
+      "E2381",
+      "E2382",
+      "E2383"
+    ],
+    "dataDependencies": [
+      "Dedicated account onboarded with the Android location permission denied twice (USER_FIXED) and a manual QA address"
+    ],
+    "deviceSideEffects": "None (read-only navigation).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Focus sampling (25 samples via dumpsys in the manual run) is not possible inside Maestro; the checks cover the observable result: no permission dialog and usable Home/Account.",
+      "Maestro launchApp replaces the Samsung launcher icon."
+    ],
+    "checks": [
+      "Cold relaunch opens a usable Home",
+      "No location permission request appears after relaunch",
+      "Account remains usable and signed in",
+      "Warm return shows no permission request"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The Android location permission for Mojab is denied (denied twice during onboarding)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-169",
+    "status": "draft",
+    "reason": "Checkout mirrors the cart: the seeded Casio line, delivery address, COD method and EGP totals, with recipient and instructions still unset.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-169.yaml",
+    "manualEvidence": [
+      "E1108",
+      "E1109",
+      "E1110",
+      "E1112",
+      "E1121",
+      "E1122",
+      "E1123",
+      "E1124"
+    ],
+    "dataDependencies": [
+      "Dedicated account with a saved QA address; Casio A168WA at 2,600 EGP"
+    ],
+    "deviceSideEffects": "Adds one QA cart line and removes it. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The manual run used the six-line Adele look cart (content changed after R8); a single Casio line is used instead.",
+      "Address text is not hard-coded (QA address); only the address type label (عمل / شقة / المنزل) is asserted.",
+      "The shipment sheet is opened from \"شحنة رقم 1\" (E1122).",
+      "Cleanup removes the QA cart line with the unlabelled cart-line control coordinate (71%,37% = left control, 86%,37% = plus; the pilot MOJ-TC-148/158 position, from manual bounds E1311/E1312); unverified on other screen sizes."
+    ],
+    "checks": [
+      "Checkout shows the delivery address",
+      "Recipient is still unset on first entry",
+      "Checkout offers cash on delivery",
+      "Shipment lists the same Casio product",
+      "Shipment keeps quantity 1",
+      "Shipment keeps the cart price in EGP",
+      "Shipment shows its total",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-170",
+    "status": "draft",
+    "reason": "Switching the checkout delivery address between two saved QA addresses is reflected in Checkout and retained when the chooser reopens; the original is restored.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-170.yaml",
+    "manualEvidence": [
+      "E1395",
+      "E1396",
+      "E1397",
+      "E1398",
+      "E1399",
+      "E1400"
+    ],
+    "dataDependencies": [
+      "Dedicated account with saved QA Apartment (شقة, current) and Work (عمل) addresses"
+    ],
+    "deviceSideEffects": "Adds one QA cart line and removes it; restores the Apartment selection. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Address text is not hard-coded (QA address); only the address type label (عمل / شقة / المنزل) is asserted.",
+      "G18: delivery charge/ETA recalculation rules are unapproved and not asserted.",
+      "Cleanup removes the QA cart line with the unlabelled cart-line control coordinate (71%,37% = left control, 86%,37% = plus; the pilot MOJ-TC-148/158 position, from manual bounds E1311/E1312); unverified on other screen sizes."
+    ],
+    "checks": [
+      "Address chooser opens from Checkout",
+      "Checkout uses the chosen Work address",
+      "The Apartment address remains available in the chooser",
+      "The original Apartment selection is restored",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines).",
+      "The QA Apartment (شقة) is the current checkout address and a QA Work (عمل) address exists."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-171",
+    "status": "draft",
+    "reason": "Adding a manual QA address from Checkout stores it once and selects it.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-171.yaml",
+    "manualEvidence": [
+      "E1387",
+      "E1388",
+      "E1389",
+      "E1391",
+      "E1392",
+      "E1395"
+    ],
+    "dataDependencies": [
+      "Dedicated account; public Tahrir Square location"
+    ],
+    "deviceSideEffects": "Would create a QA address that must be deleted afterwards. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied.",
+      "Cleanup removes the QA cart line with the unlabelled cart-line control coordinate (71%,37% = left control, 86%,37% = plus; the pilot MOJ-TC-148/158 position, from manual bounds E1311/E1312); unverified on other screen sizes."
+    ],
+    "checks": [
+      "Add address opens from the checkout chooser",
+      "Add address shows the map picker"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "unresolvedRequirements": [
+      "The map location search field has no label or bounds before typing (E1387 shows only the typed \"Tahrir Square Cairo\"), so the public location search cannot be placed.",
+      "Deleting the created QA address afterwards needs the unlabelled delete control (see MOJ-TC-268)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-172",
+    "status": "draft",
+    "reason": "Confirming a new address without building number and type shows required-field messages and stays in the form.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-172.yaml",
+    "manualEvidence": [
+      "E1368",
+      "E1369",
+      "E1370",
+      "E1388",
+      "E1389",
+      "E1391",
+      "E1392",
+      "E1395"
+    ],
+    "dataDependencies": [
+      "Dedicated account"
+    ],
+    "deviceSideEffects": "None persisted (the incomplete address is not saved). Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The validation step relies on the map having a resolved default location; the manual run first searched Tahrir Square.",
+      "Cleanup removes the QA cart line with the unlabelled cart-line control coordinate (71%,37% = left control, 86%,37% = plus; the pilot MOJ-TC-148/158 position, from manual bounds E1311/E1312); unverified on other screen sizes."
+    ],
+    "checks": [
+      "Missing building number is identified",
+      "Missing address type is identified",
+      "Confirm stays in the address form"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "unresolvedRequirements": [
+      "The correction branch creates a QA address and needs the unlabelled location search field (see MOJ-TC-171).",
+      "G18: required-field rules are unapproved."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-173",
+    "status": "draft",
+    "reason": "A public location outside the selected country (Times Square, New York) cannot be saved: \"الموقع المحدد ليس داخل الدولة\".",
+    "flow": "maestro/drafts/checkout/MOJ-TC-173.yaml",
+    "manualEvidence": [
+      "E2397",
+      "E2470",
+      "E2474",
+      "E2475",
+      "E2478"
+    ],
+    "dataDependencies": [
+      "Dedicated account in Egypt"
+    ],
+    "deviceSideEffects": "None persisted (the unsupported address is refused). Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Account country is Egypt before the attempt"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "unresolvedRequirements": [
+      "The map location search field has no label or bounds before typing (E2470), so \"Times Square New York\" cannot be searched."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-174",
+    "status": "draft",
+    "reason": "Moving the map pin updates the resolved address; the saved QA address reopens at the same point and text.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-174.yaml",
+    "manualEvidence": [
+      "E2294",
+      "E2297",
+      "E2298",
+      "E2299",
+      "E2300",
+      "E2301",
+      "E2304",
+      "E2305",
+      "E2308",
+      "E2309",
+      "E2311",
+      "E2314",
+      "E2315"
+    ],
+    "dataDependencies": [
+      "Dedicated account in Saudi Arabia"
+    ],
+    "deviceSideEffects": "Would create a QA address in Saudi Arabia that must be deleted afterwards. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Saved addresses offer Add new address"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "unresolvedRequirements": [
+      "Map search field unlabelled (E2294/E2297) and an approved pan gesture/target are needed; coordinates are not observable.",
+      "Deleting the created address needs the unlabelled delete control."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-176",
+    "status": "draft",
+    "reason": "In the recipient editor, empty, alphabetic and two-digit phone partitions keep Save disabled; the editor is cancelled without saving.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-176.yaml",
+    "manualEvidence": [
+      "E1339",
+      "E1341",
+      "E1343",
+      "E1345",
+      "E1354",
+      "E1357",
+      "E1359",
+      "E1360"
+    ],
+    "dataDependencies": [
+      "Dedicated account with a checkout address"
+    ],
+    "deviceSideEffects": "None persisted (the editor is cancelled). Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Recipient fields use E1339 EditText centres: name 50%,68%, phone 63%,76%.",
+      "Only synthetic incomplete values are typed (\"ab\", \"12\")."
+    ],
+    "checks": [
+      "Save is disabled with empty recipient fields",
+      "Alphabetic phone input keeps Save disabled",
+      "A two-digit phone keeps Save disabled",
+      "Cancelling leaves Checkout asking to add a recipient"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "unresolvedRequirements": [
+      "The valid partition needs an approved Egyptian national number; typing a complete phone number must not be automated (master prompt).",
+      "G01: country-aware length rules are unapproved."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-177",
+    "status": "draft",
+    "reason": "Selecting the knock delivery instruction shows it in Checkout; deselecting clears it; switching to the second option is unresolved.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-177.yaml",
+    "manualEvidence": [
+      "E3026",
+      "E3033",
+      "E3035",
+      "E3038",
+      "E3039"
+    ],
+    "dataDependencies": [
+      "Dashboard delivery-instruction options \"اختبار QA - اطرق الباب مرة\" and \"اختبار QA - اتصل قبل الوصول\" active (they were disabled after the manual run)"
+    ],
+    "deviceSideEffects": "Adds one QA cart line and removes it; sets and clears the checkout delivery instruction. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The QA options are dashboard fixtures; the prerequisite blocks the run if they are inactive.",
+      "Option selection state is not exposed; the Checkout summary text is the evidence.",
+      "Cleanup removes the QA cart line with the unlabelled cart-line control coordinate (71%,37% = left control, 86%,37% = plus; the pilot MOJ-TC-148/158 position, from manual bounds E1311/E1312); unverified on other screen sizes."
+    ],
+    "checks": [
+      "Checkout shows the knock instruction",
+      "Deselecting clears the instruction in Checkout",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "unresolvedRequirements": [
+      "Switching to the second option requires tapping \"اختبار QA - اتصل قبل الوصول\"; the draft safety gate refuses any tap on a label containing \"اتصل\" (call). An owner decision that this delivery-instruction label is not a call control (or a renamed fixture) is needed; the gate is not weakened."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-178",
+    "status": "draft",
+    "reason": "The 100-character delivery note counts down to 0 and refuses the 101st character; the exact 100-character note is saved and reopens unchanged; cleared afterwards.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-178.yaml",
+    "manualEvidence": [
+      "E3039",
+      "E3040",
+      "E3041",
+      "E3042",
+      "E3044",
+      "E3047"
+    ],
+    "dataDependencies": [
+      "Dedicated account with a checkout address"
+    ],
+    "deviceSideEffects": "Adds one QA cart line and removes it; saves and clears a synthetic delivery note. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "G18: the 100-character limit is observed, not approved.",
+      "Note field focused at 50%,76% (E3039)."
+    ],
+    "checks": [
+      "At 99 characters one character remains",
+      "At 100 characters the counter reaches 0",
+      "The 101st character is refused and the first 100 are kept",
+      "The exact 100-character note reopens unchanged",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-182",
+    "status": "draft",
+    "reason": "When stock reaches zero after Checkout opens, the final COD action is rejected with an unavailable-item message and no order is created.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-182.yaml",
+    "manualEvidence": [
+      "E3761",
+      "E3765",
+      "E3767",
+      "E3768",
+      "E3790",
+      "E3804",
+      "E3805"
+    ],
+    "dataDependencies": [
+      "Saudi QA SKU #1482 in the cart; staging COD reservation reducing availability to zero (admin)"
+    ],
+    "deviceSideEffects": "onFlowComplete restores Egypt. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "The final COD button is present and is not tapped"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "unresolvedRequirements": [
+      "The scenario requires tapping the final COD submit button; even with an expected rejection this is an order-placement attempt, which flows must never make (master prompt).",
+      "The zero-stock reservation is an admin/staging action."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-183",
+    "status": "draft",
+    "reason": "Coupon EG_LOYALTY5 applies once to a 2,600 EGP Casio cart; Checkout shows the 130 EGP order discount; the coupon and line are removed.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-183.yaml",
+    "manualEvidence": [
+      "E2623",
+      "E2634"
+    ],
+    "dataDependencies": [
+      "Dashboard coupon EG_LOYALTY5 active (5%, max 500 EGP, no minimum)"
+    ],
+    "deviceSideEffects": "Adds one QA cart line and a coupon, removes both. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The coupon field is the large cart EditText; it is focused at 60%,54% on the Apply row (E2623/E2634); unverified on UI36.",
+      "G19: the coupon rule is a dashboard fixture; the 130 EGP discount value comes from the manual invoice crop (5% of 2,600).",
+      "The discount is read from the Checkout shipment sheet (\"خصم الطلب\", E1124 layout)."
+    ],
+    "checks": [
+      "Valid coupon is applied successfully",
+      "Applied coupon offers Change",
+      "Checkout lists the order discount",
+      "The discount equals 5% of 2,600 EGP (130 EGP)",
+      "Cleanup removes the coupon",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-186",
+    "status": "draft",
+    "reason": "Removing EG_LOYALTY5 and applying EG_WELCOME10 leaves only the replacement coupon applied.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-186.yaml",
+    "manualEvidence": [
+      "E2881",
+      "E2972",
+      "E2974",
+      "E2980",
+      "E2981"
+    ],
+    "dataDependencies": [
+      "Dashboard coupons EG_LOYALTY5 and EG_WELCOME10 active"
+    ],
+    "deviceSideEffects": "Adds one QA cart line and coupons, removes them. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The coupon field is the large cart EditText; it is focused at 60%,54% on the Apply row (E2623/E2634); unverified on UI36.",
+      "The manual cart was the LC Waikiki hoodie x2 (1,496 EGP); the discount amounts (149.60) are not asserted for the Casio line."
+    ],
+    "checks": [
+      "Change removes the applied coupon",
+      "Apply is offered again after removal",
+      "The replacement coupon is applied",
+      "Only the replacement code is shown",
+      "The old code is no longer applied",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-187",
+    "status": "draft",
+    "reason": "With EG_LOYALTY5 applied, increasing the Casio quantity to 2 keeps the coupon and Checkout recalculates the discount to 260 EGP.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-187.yaml",
+    "manualEvidence": [
+      "E2634",
+      "E2635"
+    ],
+    "dataDependencies": [
+      "Dashboard coupon EG_LOYALTY5 active (5%, cap 500 EGP)"
+    ],
+    "deviceSideEffects": "Adds one QA cart line and a coupon, removes both. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The coupon field is the large cart EditText; it is focused at 60%,54% on the Apply row (E2623/E2634); unverified on UI36.",
+      "Cart plus control 86%,37% (E2623).",
+      "The below-threshold partition named in the steps has no fixture; the recorded case raised the quantity (5% of 5,200 = 260)."
+    ],
+    "checks": [
+      "Quantity 2 updates the line to 5,200 EGP",
+      "The coupon stays applied after the quantity change",
+      "Checkout recalculates the discount to 260 EGP",
+      "The stale 130 EGP discount does not persist",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-188",
+    "status": "draft",
+    "reason": "Saudi split-cart checkout shows shipment totals 7,915.16 and 404.69 SAR that reconcile to 8,319.85 (VAT 15% plus the disclosed 3.5% guarantee).",
+    "flow": "maestro/drafts/checkout/MOJ-TC-188.yaml",
+    "manualEvidence": [
+      "E3946",
+      "E3954",
+      "E3957"
+    ],
+    "dataDependencies": [
+      "Saudi Arabia selected; account cart with Ounass belt x20 (6,800 SAR) and Casio A168WA x1 (190 SAR) (UI34 fixture)"
+    ],
+    "deviceSideEffects": "onFlowComplete restores Egypt. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "G06/G20: the financial formula is not approved; the checks mirror the recorded shipment totals of this fixture, which reconciled independently in the manual run.",
+      "The second shipment quantity defect is BUG-032.",
+      "The flow never empties the fixture cart (it is a prerequisite fixture)."
+    ],
+    "checks": [
+      "Shipment 1 total is 7,915.16 SAR",
+      "Shipment 2 total is 404.69 SAR"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines).",
+      "Saudi Arabia is selected and the cart holds exactly the split-cart fixture (Ounass belt x20, Casio A168WA x1)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-203",
+    "status": "draft",
+    "reason": "From an order confirmation, Track order opens the matching order and Continue shopping returns Home without resubmitting.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-203.yaml",
+    "manualEvidence": [
+      "E1889",
+      "E1890",
+      "E2186",
+      "E2187"
+    ],
+    "dataDependencies": [
+      "A freshly submitted COD order confirmation"
+    ],
+    "deviceSideEffects": "Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "The orders list that Track order leads to is reachable"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "unresolvedRequirements": [
+      "The confirmation screen exists only after placing an order, which flows must never do (master prompt)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-304",
+    "status": "draft",
+    "reason": "One reviewed COD order is created with the reviewed SKU, quantity, currency and total; the cart is consumed.",
+    "flow": "maestro/drafts/checkout/MOJ-TC-304.yaml",
+    "manualEvidence": [
+      "E806",
+      "E808",
+      "E810",
+      "E811",
+      "E899"
+    ],
+    "dataDependencies": [
+      "Dedicated QA cart and an explicitly approved staging order"
+    ],
+    "deviceSideEffects": "Adds one QA cart line and removes it. Never taps \"ادفع بـ الدفع عند الاستلام\" or any order/payment control; no order is placed.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied.",
+      "Cleanup removes the QA cart line with the unlabelled cart-line control coordinate (71%,37% = left control, 86%,37% = plus; the pilot MOJ-TC-148/158 position, from manual bounds E1311/E1312); unverified on other screen sizes."
+    ],
+    "checks": [
+      "The reviewed checkout shows the COD submit button (not tapped)",
+      "Cleanup leaves the cart empty"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty at the start (the flow seeds and removes its own QA lines)."
+    ],
+    "unresolvedRequirements": [
+      "Submitting the order is outside the hard limits: flows must never place an order (master prompt)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-205",
+    "status": "draft",
+    "reason": "My orders separates current and historical orders: the delivered fixture order appears in Order history.",
+    "flow": "maestro/drafts/orders/MOJ-TC-205.yaml",
+    "manualEvidence": [
+      "E1894",
+      "E1902",
+      "E1903",
+      "E1905",
+      "E1910"
+    ],
+    "dataDependencies": [
+      "Delivered order 9904838 (Nike women sneaker black/M x2, 5,472 EGP) on the dedicated Egypt account"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "G22: the approved status mapping is not supplied; only the delivered history fixture is asserted (pending fixtures change over time)."
+    ],
+    "checks": [
+      "Current orders tab is offered",
+      "Order history tab is offered",
+      "The delivered fixture order is listed in Order history"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-214",
+    "status": "draft",
+    "reason": "Order details reflect each authoritative status transition (Pending to Delivered) after re-entry.",
+    "flow": "maestro/drafts/orders/MOJ-TC-214.yaml",
+    "manualEvidence": [
+      "E823",
+      "E824",
+      "E833",
+      "E834",
+      "E837",
+      "E838",
+      "E839"
+    ],
+    "dataDependencies": [
+      "A dedicated pending order advanced through statuses via the dashboard"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "A delivered order shows the delivered headline"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Each transition is a dashboard action between app checks; no admin access is available to QA automation."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-216",
+    "status": "draft",
+    "reason": "Editing the saved address does not rewrite the delivery details of a past order.",
+    "flow": "maestro/drafts/orders/MOJ-TC-216.yaml",
+    "manualEvidence": [
+      "E919",
+      "E935"
+    ],
+    "dataDependencies": [
+      "Delivered order 9904838 (Nike women sneaker black/M x2, 5,472 EGP) on the dedicated Egypt account",
+      "Saved QA Work address (building 4321)"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "The past order shows its Work delivery address"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "The address edit control is unlabelled and the building-number edit route (E919) is not recorded step by step; a temporary edit to 6789 and its restore cannot be placed.",
+      "G22: snapshot policy is unapproved."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-220",
+    "status": "draft",
+    "reason": "A five-star rating on a delivered order is submitted once and shows the thank-you message.",
+    "flow": "maestro/drafts/orders/MOJ-TC-220.yaml",
+    "manualEvidence": [
+      "E849",
+      "E850"
+    ],
+    "dataDependencies": [
+      "A delivered, unrated dedicated order"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Order history is reachable for rating"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Submitting is a one-time mutation of staging order/return data that flows must not perform without an approved disposable fixture and explicit approval (hard limits); the flow stops before the submit control."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-221",
+    "status": "draft",
+    "reason": "A one-star rating shows the negative reasons and the packaging issue detail; submission records it.",
+    "flow": "maestro/drafts/orders/MOJ-TC-221.yaml",
+    "manualEvidence": [
+      "E3138",
+      "E3140",
+      "E3142",
+      "E3143"
+    ],
+    "dataDependencies": [
+      "A delivered, unrated dedicated order"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Order history is reachable for rating"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Submitting is a one-time mutation of staging order/return data that flows must not perform without an approved disposable fixture and explicit approval (hard limits); the flow stops before the submit control."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-222",
+    "status": "draft",
+    "reason": "Submit without a rating keeps the form open; the optional comment is not required.",
+    "flow": "maestro/drafts/orders/MOJ-TC-222.yaml",
+    "manualEvidence": [
+      "E3137",
+      "E3143"
+    ],
+    "dataDependencies": [
+      "A delivered, unrated dedicated order"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Order history is reachable for rating"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Submitting is a one-time mutation of staging order/return data that flows must not perform without an approved disposable fixture and explicit approval (hard limits); the flow stops before the submit control. This includes the empty-form tap, which could create a response if validation fails."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-224",
+    "status": "draft",
+    "reason": "Choosing a one-star rating and pressing Back submits nothing; the delivered page keeps the rating entry and reopening shows an empty form.",
+    "flow": "maestro/drafts/orders/MOJ-TC-224.yaml",
+    "manualEvidence": [
+      "E843",
+      "E844",
+      "E845",
+      "E847",
+      "E848"
+    ],
+    "dataDependencies": [
+      "A delivered, unrated dedicated order (the flow uses order 9904838 only if it is still unrated)"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Stars are unlabelled; one star is the right-most RTL star at 80%,57% (E848), inferred.",
+      "G24: draft-retention behaviour is unapproved; the check mirrors the recorded empty form on reopen."
+    ],
+    "checks": [
+      "One star shows the \"كارثية\" label",
+      "One star opens the negative reasons",
+      "Back returns to the order with the rating entry still offered",
+      "No thank-you message: nothing was submitted",
+      "Reopening shows a fresh empty form"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "Order 9904838 is delivered and still unrated (its rating entry \"تقييم الطلب⏎كيف كانت تجربتك؟\" is shown)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-225",
+    "status": "draft",
+    "reason": "Two quick submits create one rating; reopening shows no actionable rating prompt.",
+    "flow": "maestro/drafts/orders/MOJ-TC-225.yaml",
+    "manualEvidence": [
+      "E3123",
+      "E3142",
+      "E3143",
+      "E3154"
+    ],
+    "dataDependencies": [
+      "A delivered, unrated dedicated order"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Order history is reachable for rating"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Submitting is a one-time mutation of staging order/return data that flows must not perform without an approved disposable fixture and explicit approval (hard limits); the flow stops before the submit control."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-228",
+    "status": "draft",
+    "reason": "The return quantity step for a delivered quantity-2 line offers only 1 and 2; choosing 2 advances to the reason step; the wizard is then left without submitting.",
+    "flow": "maestro/drafts/orders/MOJ-TC-228.yaml",
+    "manualEvidence": [
+      "E4032",
+      "E4034",
+      "E4035",
+      "E4036"
+    ],
+    "dataDependencies": [
+      "Delivered dedicated Saudi order with the H&M silver XS tee x2 and no prior return"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The order is opened as the first delivered history card; the fixture order number is not recorded in the case evidence.",
+      "Totals by selected quantity are not shown on the quantity step and are not asserted."
+    ],
+    "checks": [
+      "The step states the purchased quantity 2",
+      "Quantity 1 is offered",
+      "Quantity 2 is offered",
+      "Quantities 0 and 3 are not offered",
+      "Continue with quantity 2 advances to the reason step",
+      "The reason step requires a reason before continuing"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The delivered order with the H&M tee x2 is the first delivered order in Order history and has no return."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-229",
+    "status": "draft",
+    "reason": "Changing the return reason propagates the latest reason to the summary; the stale reason is not submitted.",
+    "flow": "maestro/drafts/orders/MOJ-TC-229.yaml",
+    "manualEvidence": [
+      "E858",
+      "E859",
+      "E860",
+      "E868",
+      "E870"
+    ],
+    "dataDependencies": [
+      "Delivered dedicated order eligible for return"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Order history is reachable for returns"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Submitting is a one-time mutation of staging order/return data that flows must not perform without an approved disposable fixture and explicit approval (hard limits); the flow stops before the submit control.",
+      "The \"edit reason\" control between steps is not recorded."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-231",
+    "status": "draft",
+    "reason": "One approved synthetic image chosen through the Android photo picker appears once in the return summary.",
+    "flow": "maestro/drafts/orders/MOJ-TC-231.yaml",
+    "manualEvidence": [
+      "E3192",
+      "E3193",
+      "E3194",
+      "E3198",
+      "E3200"
+    ],
+    "dataDependencies": [
+      "A synthetic PNG in a dedicated MojabQA album on the device"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Returns offers a new return request"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Placing the synthetic image on the device and removing it is a device file action outside Maestro.",
+      "The Android photo picker layout is not recorded."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-232",
+    "status": "draft",
+    "reason": "The return image step accepts at most 10 images; the 11th is refused by the picker.",
+    "flow": "maestro/drafts/orders/MOJ-TC-232.yaml",
+    "manualEvidence": [
+      "E3204",
+      "E3205",
+      "E3206"
+    ],
+    "dataDependencies": [
+      "11 synthetic PNGs on the device"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Returns offers a new return request"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "11 synthetic device images and the Android picker multi-select steps are device actions outside the flow.",
+      "G26: the image limit is observed (10), not approved."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-234",
+    "status": "draft",
+    "reason": "For the does-not-fit reason, Skip this step continues without an image to the refund and pickup summary.",
+    "flow": "maestro/drafts/orders/MOJ-TC-234.yaml",
+    "manualEvidence": [
+      "E860",
+      "E863",
+      "E865",
+      "E870"
+    ],
+    "dataDependencies": [
+      "Delivered dedicated order eligible for return"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Returns offers a new return request"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Submitting is a one-time mutation of staging order/return data that flows must not perform without an approved disposable fixture and explicit approval (hard limits); the flow stops before the submit control.",
+      "Skip has oversized accessibility bounds overlapping the disabled Continue (manual note); a tap target is not recorded."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-239",
+    "status": "draft",
+    "reason": "The chosen pickup address, date and slot appear in the return summary.",
+    "flow": "maestro/drafts/orders/MOJ-TC-239.yaml",
+    "manualEvidence": [
+      "E866",
+      "E867",
+      "E868",
+      "E871"
+    ],
+    "dataDependencies": [
+      "Delivered dedicated order eligible for return"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Returns offers a new return request"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Submitting is a one-time mutation of staging order/return data that flows must not perform without an approved disposable fixture and explicit approval (hard limits); the flow stops before the submit control.",
+      "Available pickup dates are calendar-dependent; an approved date/slot fixture is needed."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-242",
+    "status": "draft",
+    "reason": "One explicit confirmation creates exactly one return request matching the reviewed details.",
+    "flow": "maestro/drafts/orders/MOJ-TC-242.yaml",
+    "manualEvidence": [
+      "E868",
+      "E869",
+      "E870",
+      "E871"
+    ],
+    "dataDependencies": [
+      "Delivered dedicated order eligible for return"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Returns offers a new return request"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Submitting is a one-time mutation of staging order/return data that flows must not perform without an approved disposable fixture and explicit approval (hard limits); the flow stops before the submit control."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-243",
+    "status": "draft",
+    "reason": "Two quick return confirmations create one request; the line becomes ineligible for another return.",
+    "flow": "maestro/drafts/orders/MOJ-TC-243.yaml",
+    "manualEvidence": [
+      "E3233",
+      "E3235",
+      "E3236",
+      "E3244",
+      "E3245"
+    ],
+    "dataDependencies": [
+      "Delivered dedicated order with one unit eligible for return"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "Returns list is reachable"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Submitting is a one-time mutation of staging order/return data that flows must not perform without an approved disposable fixture and explicit approval (hard limits); the flow stops before the submit control."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-244",
+    "status": "draft",
+    "reason": "Return R1000001 shows the correct headline at each lifecycle state through credited refund.",
+    "flow": "maestro/drafts/orders/MOJ-TC-244.yaml",
+    "manualEvidence": [
+      "E870",
+      "E883",
+      "E885",
+      "E887",
+      "E890",
+      "E905",
+      "E906"
+    ],
+    "dataDependencies": [
+      "Return R1000001 on the dedicated Egypt account"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Selectors and labels come from manual evidence (UI25-UI34) and are unverified on UI36; the draft deliberately stops at its unresolved requirement (see unresolvedRequirements) and cannot pass until that requirement is supplied."
+    ],
+    "checks": [
+      "The current R1000001 state is the credited refund"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "unresolvedRequirements": [
+      "Moving the return through submitted, approved, pickup, inspecting and refunded needs dashboard actions between checks.",
+      "Completed versus pending timeline steps are not distinguishable in the accessibility tree (all four step labels are always present)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-245",
+    "status": "draft",
+    "reason": "Rejected return R1000010 shows the rejection, a contact next step and an accessible Help Center, with no refund success.",
+    "flow": "maestro/drafts/orders/MOJ-TC-245.yaml",
+    "manualEvidence": [
+      "E3255",
+      "E3256",
+      "E3257"
+    ],
+    "dataDependencies": [
+      "Rejected return R1000010 on the dedicated Saudi account"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "\"تواصل معنا\" (contact us) is asserted but never tapped."
+    ],
+    "checks": [
+      "Returns list labels R1000010 as rejected",
+      "Detail explains the rejection and next step",
+      "A contact route is offered (not used)",
+      "No refund success is claimed",
+      "Help Center opens without sending anything"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The dedicated account holds the rejected return R1000010."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-246",
+    "status": "draft",
+    "reason": "Return R1000001 links to its original purchase: the invoice link opens order 9904838 with the same black/M x2 at 5,472 EGP.",
+    "flow": "maestro/drafts/orders/MOJ-TC-246.yaml",
+    "manualEvidence": [
+      "E871",
+      "E874",
+      "E875"
+    ],
+    "dataDependencies": [
+      "Return R1000001 linked to order 9904838 on the dedicated Egypt account"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Return identity (#R1000001) and the purchase/invoice link label come from UI29 evidence (E871-E875) and are unverified on UI36.",
+      "The fixture return R1000001 and its order 9904838 must exist on the dedicated account."
+    ],
+    "checks": [
+      "Return detail shows the returned black/M sneaker",
+      "The purchase link opens the original order 9904838",
+      "The original order total is 5,472 EGP"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-248",
+    "status": "draft",
+    "reason": "The wallet shows exactly one 5,472 EGP return-refund credit with the same balance before and after relaunch.",
+    "flow": "maestro/drafts/orders/MOJ-TC-248.yaml",
+    "manualEvidence": [
+      "E868",
+      "E893",
+      "E897",
+      "E900",
+      "E902",
+      "E903"
+    ],
+    "dataDependencies": [
+      "Dedicated Egypt account whose wallet holds the R1000001 refund of 5,472 EGP"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "G21: the dashboard ledger comparison is outside the app; only the in-app wallet is asserted.",
+      "The wallet balance changes if the account is used for wallet payments."
+    ],
+    "checks": [
+      "Wallet history lists the return refund",
+      "The refund is credited only once",
+      "The refund credit is 5,472 EGP",
+      "The same single credit remains after relaunch"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-249",
+    "status": "draft",
+    "reason": "A pending return shows the refund amount as to be determined, while a refunded return shows the refunded headline.",
+    "flow": "maestro/drafts/orders/MOJ-TC-249.yaml",
+    "manualEvidence": [
+      "E4088",
+      "E889",
+      "E893"
+    ],
+    "dataDependencies": [
+      "Under-review return R1000011 and refunded return R1000001 on the dedicated account"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The manual fixtures were on the Saudi (R1000011) and Egypt (R1000001) accounts; both must be visible to the signed-in account."
+    ],
+    "checks": [
+      "Pending return shows the under-review headline",
+      "Pending refund amount is to be determined",
+      "Pending return is not shown as refunded",
+      "Refunded return shows the refunded headline"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The dedicated account holds both R1000011 (under review) and R1000001 (refunded)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-250",
+    "status": "draft",
+    "reason": "The Return policy sheet on return R1000010 shows the policy terms (14 days, unused original packaging) and closes back to the return.",
+    "flow": "maestro/drafts/orders/MOJ-TC-250.yaml",
+    "manualEvidence": [
+      "E3429",
+      "E3432",
+      "E3435",
+      "E3437",
+      "E3439"
+    ],
+    "dataDependencies": [
+      "Return R1000010 on the dedicated Saudi account"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "G25: the approved published policy text is the Return Flow design plus the dashboard 14-day rule; two of the seven terms are asserted.",
+      "The \"Understood\" button label is truncated in the evidence; Back closes the sheet instead."
+    ],
+    "checks": [
+      "Return policy sheet opens",
+      "Policy states the 14-day return window",
+      "Policy states the unused original-packaging condition",
+      "Closing returns to the same return"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-252",
+    "status": "draft",
+    "reason": "After force-stop and relaunch, Returns still shows exactly one R1000001 card and opens the same request.",
+    "flow": "maestro/drafts/orders/MOJ-TC-252.yaml",
+    "manualEvidence": [
+      "E876",
+      "E877",
+      "E878",
+      "E879",
+      "E881"
+    ],
+    "dataDependencies": [
+      "Return R1000001 on the dedicated Egypt account"
+    ],
+    "deviceSideEffects": "Never taps \"ارسال التقييم\", a return confirmation or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "Return identity (#R1000001) and the Returns list come from UI29 evidence (E876-E881) and are unverified on UI36.",
+      "The fixture return R1000001 must exist on the dedicated account."
+    ],
+    "checks": [
+      "R1000001 is still listed after relaunch",
+      "No duplicate R1000001 card appears",
+      "The same return request opens"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-282",
+    "status": "draft",
+    "reason": "The Montblanc StarWalker fixture is available in Egypt (27,800 EGP) and not purchasable in Saudi Arabia.",
+    "flow": "maestro/drafts/multi-country/MOJ-TC-282.yaml",
+    "manualEvidence": [
+      "E2558",
+      "E2559",
+      "E2815",
+      "E2821"
+    ],
+    "dataDependencies": [
+      "Dashboard availability: StarWalker MB-SWPN-001 active in Egypt only"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia (restored to Egypt).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "The country switch is reversible; onFlowComplete restores Egypt even if a step fails."
+    ],
+    "checks": [
+      "Egypt search finds the StarWalker fixture",
+      "StarWalker is listed in Egypt at 27,800 EGP"
+    ],
+    "unresolvedRequirements": [
+      "The Saudi-side result for MB-SWPN-001 is not recorded (E2558/E2559 are Egypt), so the unavailable outcome label cannot be asserted.",
+      "G28/G11: approved availability fixtures are dashboard data."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-285",
+    "status": "draft",
+    "reason": "Checkout in Egypt and in Saudi Arabia offers only cash on delivery; nothing is submitted.",
+    "flow": "maestro/drafts/multi-country/MOJ-TC-285.yaml",
+    "manualEvidence": [
+      "E2340",
+      "E2342",
+      "E3022",
+      "E3038",
+      "E3925"
+    ],
+    "dataDependencies": [
+      "Dedicated account with saved addresses in both countries; dashboard COD-only configuration"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia (restored to Egypt). Adds QA cart lines in each country and removes them. Never taps \"ادفع بـ ...\" or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The country switch is reversible; onFlowComplete restores Egypt even if a step fails.",
+      "G16: no online provider is configured, so no sandbox hand-off applies.",
+      "Cleanup removes the QA cart line with the unlabelled cart-line control coordinate (71%,37% = left control, 86%,37% = plus; the pilot MOJ-TC-148/158 position, from manual bounds E1311/E1312); unverified on other screen sizes."
+    ],
+    "checks": [
+      "Egypt checkout offers cash on delivery",
+      "Egypt CTA matches COD (not tapped)",
+      "Saudi checkout offers cash on delivery",
+      "No additional payment method is offered"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty; saved delivery addresses exist for Egypt and Saudi Arabia."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-289",
+    "status": "draft",
+    "reason": "An Egypt-only coupon applied in Egypt does not carry over: after switching to Saudi Arabia, re-entering it is refused for that country.",
+    "flow": "maestro/drafts/multi-country/MOJ-TC-289.yaml",
+    "manualEvidence": [
+      "E2881",
+      "E2890",
+      "E2893",
+      "E2900",
+      "E2901",
+      "E2905"
+    ],
+    "dataDependencies": [
+      "Dashboard coupon EG_LOYALTY5 (Egypt only) active"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia (restored to Egypt). Adds QA cart lines and a coupon; removes them.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The country switch is reversible; onFlowComplete restores Egypt even if a step fails.",
+      "The coupon field is focused at 60%,54% on the cart Apply row (E2623); unverified.",
+      "The manual run found the cart empty after the switch (E2893); the flow tolerates either state."
+    ],
+    "checks": [
+      "The Egypt coupon is not carried into the Saudi cart",
+      "Re-entering the Egypt coupon in Saudi Arabia is refused for the country",
+      "The Saudi line value stays 53 SAR"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-291",
+    "status": "draft",
+    "reason": "A StarWalker favorite saved in Egypt cannot be opened or added in Saudi Arabia, where the SKU is unavailable.",
+    "flow": "maestro/drafts/multi-country/MOJ-TC-291.yaml",
+    "manualEvidence": [
+      "E2532",
+      "E2537",
+      "E2538",
+      "E2540",
+      "E2541",
+      "E2542"
+    ],
+    "dataDependencies": [
+      "StarWalker MB-SWPN-001 is a product favorite; dashboard availability Egypt only"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia (restored to Egypt).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The country switch is reversible; onFlowComplete restores Egypt even if a step fails.",
+      "The generic error on opening (E2540) is tracked as BUG-027; the check asserts that no purchasable detail opens."
+    ],
+    "checks": [
+      "The unavailable SKU offers no Add to cart in Saudi Arabia",
+      "Opening the favorite does not reach a purchasable product detail"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The Montblanc StarWalker pen is a product favorite."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-293",
+    "status": "draft",
+    "reason": "After switching to Saudi Arabia, the Egypt order 9904838 is still listed at its original 5,472 EGP.",
+    "flow": "maestro/drafts/multi-country/MOJ-TC-293.yaml",
+    "manualEvidence": [
+      "E1032",
+      "E1034",
+      "E3281",
+      "E3286",
+      "E3290",
+      "E3292",
+      "E3300"
+    ],
+    "dataDependencies": [
+      "Delivered Egypt order 9904838 (5,472 EGP) on the dedicated account"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia (restored to Egypt).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The country switch is reversible; onFlowComplete restores Egypt even if a step fails.",
+      "The reverse direction (Saudi order 3833242 at 60.95 SAR) belonged to the Saudi QA identity and is not covered.",
+      "G22: the visibility policy is unapproved."
+    ],
+    "checks": [
+      "The Egypt order keeps its original 5,472 EGP after switching to Saudi Arabia",
+      "The historical amount is not relabeled in riyals"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-294",
+    "status": "draft",
+    "reason": "An offline country switch is not applied: after reconnecting, the account country is still Egypt and the wallet in EGP.",
+    "flow": "maestro/drafts/multi-country/MOJ-TC-294.yaml",
+    "manualEvidence": [
+      "E1025",
+      "E1026",
+      "E1027",
+      "E1028",
+      "E1029",
+      "E1030"
+    ],
+    "dataDependencies": [
+      "Dedicated Egypt account with an empty cart"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia (restored to Egypt). Temporarily enables airplane mode (disabled by onFlowComplete).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The country switch is reversible; onFlowComplete restores Egypt even if a step fails.",
+      "The Arabic network error text was not captured in the dumps, so it is not asserted; the unchanged country is the check."
+    ],
+    "checks": [
+      "After reconnecting the account country is still Egypt",
+      "The wallet summary stays in EGP"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty and the country is Egypt."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-295",
+    "status": "draft",
+    "reason": "Two quick Egypt-Saudi-Egypt cycles end in Egypt: wallet in EGP and Casio A168WA at 2,600 EGP with an empty cart.",
+    "flow": "maestro/drafts/multi-country/MOJ-TC-295.yaml",
+    "manualEvidence": [
+      "E2002",
+      "E2006",
+      "E2009",
+      "E2010",
+      "E2011",
+      "E2012",
+      "E2013",
+      "E2014",
+      "E2015",
+      "E2016",
+      "E2017",
+      "E2018",
+      "E2019",
+      "E2020",
+      "E2021",
+      "E2022",
+      "E2023",
+      "E2024",
+      "E2026",
+      "E2027"
+    ],
+    "dataDependencies": [
+      "Dedicated Egypt account with an empty cart"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia (restored to Egypt).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The country switch is reversible; onFlowComplete restores Egypt even if a step fails.",
+      "Two cycles at supported UI pace, as in the manual run; not a high-frequency stress test."
+    ],
+    "checks": [
+      "The final country is Egypt",
+      "The wallet is shown in EGP",
+      "Casio A168WA loads at the Egypt price 2,600 EGP",
+      "No late Saudi price overwrites the Egypt price"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty and the country is Egypt."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-296",
+    "status": "draft",
+    "reason": "Casio A168WA uses each country price consistently: 190 SAR on listing, PDP, cart and checkout in Saudi Arabia; 2,600 EGP in Egypt.",
+    "flow": "maestro/drafts/multi-country/MOJ-TC-296.yaml",
+    "manualEvidence": [
+      "E2308",
+      "E2309",
+      "E2319",
+      "E2320",
+      "E2321",
+      "E2323",
+      "E2330",
+      "E2331",
+      "E2338",
+      "E2339",
+      "E2340",
+      "E2342",
+      "E2347",
+      "E2348"
+    ],
+    "dataDependencies": [
+      "Country pricing for Casio A168WA: 190 SAR and 2,600 EGP; saved addresses in both countries"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia (restored to Egypt). Adds QA cart lines in each country and removes them. Never taps \"ادفع بـ ...\" or any order control.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "DedicatedAccount",
+    "risks": [
+      "The country switch is reversible; onFlowComplete restores Egypt even if a step fails.",
+      "G06: checkout totals (VAT) are not asserted; the shipment price is.",
+      "Cleanup removes the QA cart line with the unlabelled cart-line control coordinate (71%,37% = left control, 86%,37% = plus; the pilot MOJ-TC-148/158 position, from manual bounds E1311/E1312); unverified on other screen sizes."
+    ],
+    "checks": [
+      "Egypt listing price is 2,600 EGP",
+      "Egypt PDP price is 2,600 EGP",
+      "Egypt cart price is 2,600 EGP",
+      "Egypt checkout shipment price is 2,600 EGP",
+      "Saudi listing price is 190 SAR",
+      "Saudi PDP price is 190 SAR",
+      "Saudi cart price is 190 SAR",
+      "Saudi checkout shipment price is 190 SAR"
+    ],
+    "prerequisites": [
+      "Signed-in dedicated QA account on the device (authorized identity; the user signs in; flows never sign in or out). The runner attests a guest session, so a session attestation for this account is needed before any run.",
+      "The account cart is empty; saved delivery addresses exist for Egypt and Saudi Arabia."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-060",
+    "status": "draft",
+    "reason": "Offline pagination on the Shahid Women listing keeps loaded cards (no false zero results); after reconnecting, later cards load.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-060.yaml",
+    "manualEvidence": [
+      "E1544",
+      "E1545-s4",
+      "E1546",
+      "E1547-s1",
+      "E1547-s4",
+      "E1548",
+      "E1549-s1",
+      "E1549-s2"
+    ],
+    "dataDependencies": [
+      "Published Shahid listing with the recorded Women scope of 76 products (UI29)"
+    ],
+    "deviceSideEffects": "Temporarily enables airplane mode (onFlowComplete disables it).",
+    "approvalBeforeFirstRun": false,
+    "sessionType": "Guest",
+    "risks": [
+      "The Shahid listing route is the pilot MOJ-TC-057 banner coordinate; MOJ-TC-057 is currently Blocked because the published Shahid listing does not open on UI36, so this draft blocks at the same prerequisite until the content is restored.",
+      "Airplane mode replaces the manual Wi-Fi/data toggle.",
+      "Card order is content-dependent; the later cards (H&M desert boot) are UI29 values."
+    ],
+    "checks": [
+      "Offline pagination does not report zero products",
+      "Offline pagination does not show a no-results state",
+      "Already loaded cards stay visible offline",
+      "After reconnecting the next cards load"
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-083",
+    "status": "draft",
+    "reason": "Shahid Women filter (76) survives lazy loading, opening the Gucci evening dress PDP and Back.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-083.yaml",
+    "manualEvidence": [
+      "E1773",
+      "E1778-s4",
+      "E1779-s4",
+      "E1782",
+      "E1783",
+      "E1786",
+      "E1787"
+    ],
+    "dataDependencies": [
+      "Published Shahid listing with Women scope 76 including the Gucci evening dress at 65,000 EGP (UI29)"
+    ],
+    "deviceSideEffects": "None (read-only navigation).",
+    "approvalBeforeFirstRun": false,
+    "sessionType": "Guest",
+    "risks": [
+      "The Shahid listing route is the pilot MOJ-TC-057 banner coordinate; MOJ-TC-057 is currently Blocked because the published Shahid listing does not open on UI36, so this draft blocks at the same prerequisite until the content is restored.",
+      "The sheet retaining \"نساء\" as selected is not observable (no checked state); the 76 count is the filter evidence."
+    ],
+    "checks": [
+      "Later filtered card loads by scrolling",
+      "The later card opens its PDP",
+      "PDP shows the card price 65,000 EGP",
+      "Back returns to the same position in the filtered list",
+      "The filtered count 76 is retained after PDP and Back",
+      "The unfiltered count 94 does not return"
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-058",
+    "status": "draft",
+    "reason": "Beauty + 9,188-9,332 EGP on the Adele products listing gives an accurate 0-product empty state; Remove filter restores the 12 products.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-058.yaml",
+    "manualEvidence": [
+      "E1276",
+      "E1277",
+      "E1278",
+      "E1279"
+    ],
+    "dataDependencies": [
+      "Adele products listing with 12 products, whose Beauty items are priced 8,900 and 9,800 EGP (UI29 content)"
+    ],
+    "deviceSideEffects": "None (read-only navigation).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "Adele content changed after R8 (2026-11-21 content probe); the 12-product prerequisite blocks the run if the collection differs.",
+      "The price fields are edited by their recorded values (8900.00 / 9800.00 are inferred from the two Beauty prices in E1273); typing into the fields instead of dragging handles is unverified.",
+      "Replaces the UI29 consolidated-sheet steps, which no longer match UI36."
+    ],
+    "checks": [
+      "Listing offers the sort chip",
+      "Listing offers the categories chip",
+      "Listing offers the brands chip",
+      "Categories sheet offers Apply",
+      "Categories sheet offers Clear"
+    ],
+    "unresolvedRequirements": [
+      "UI36 (probe 2026-11-22 on the Adele products listing): the chips open three separate sheets: sort (\"الترتيب\"), categories (\"التصنيفات\", rows \"<name>⏎N منتج\") and brands (\"ماركات\"), each with \"مسح\" / \"تطبيق\". There is no price range, price preset or single combined clear control, so the manual UI29 combined filter sheet (E1276-E1287, E1709-E1714) has no UI36 equivalent.",
+      "An approved UI36 route for a price range/preset filter (or an owner decision that the manual price scenario is out of scope on UI36) is needed."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-082",
+    "status": "draft",
+    "reason": "Beauty narrows the Adele listing to 2 perfumes; adding the disjoint 9,188-9,332 EGP range shows the no-match state; Remove filter reloads 12 products.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-082.yaml",
+    "manualEvidence": [
+      "E1273",
+      "E1277",
+      "E1278",
+      "E1279"
+    ],
+    "dataDependencies": [
+      "Adele products listing with 12 products; Beauty items at 8,900 and 9,800 EGP (UI29 content)"
+    ],
+    "deviceSideEffects": "None (read-only navigation).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "Adele content changed after R8 (2026-11-21 content probe); the 12-product prerequisite blocks the run if the collection differs.",
+      "Price fields are edited by their values (8900.00 / 9800.00 inferred from E1273).",
+      "Replaces the UI29 consolidated-sheet steps, which no longer match UI36."
+    ],
+    "checks": [
+      "Listing offers the sort chip",
+      "Listing offers the categories chip",
+      "Listing offers the brands chip",
+      "Categories sheet offers Apply",
+      "Categories sheet offers Clear"
+    ],
+    "unresolvedRequirements": [
+      "UI36 (probe 2026-11-22 on the Adele products listing): the chips open three separate sheets: sort (\"الترتيب\"), categories (\"التصنيفات\", rows \"<name>⏎N منتج\") and brands (\"ماركات\"), each with \"مسح\" / \"تطبيق\". There is no price range, price preset or single combined clear control, so the manual UI29 combined filter sheet (E1276-E1287, E1709-E1714) has no UI36 equivalent.",
+      "An approved UI36 route for a price range/preset filter (or an owner decision that the manual price scenario is out of scope on UI36) is needed."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-081",
+    "status": "draft",
+    "reason": "Women + Beauty + Chanel narrow the Adele listing to 1 product; Clear in the consolidated sheet restores 12 products and clears the badges.",
+    "flow": "maestro/drafts/catalog/MOJ-TC-081.yaml",
+    "manualEvidence": [
+      "E1281",
+      "E1282",
+      "E1283",
+      "E1284",
+      "E1285",
+      "E1286"
+    ],
+    "dataDependencies": [
+      "Adele products listing with 12 products including the Chanel Coco Mademoiselle 50 ml (UI29 content)"
+    ],
+    "deviceSideEffects": "None (read-only navigation).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "Adele content changed after R8 (2026-11-21 content probe); the 12-product prerequisite blocks the run if the collection differs.",
+      "Replaces the UI29 consolidated-sheet steps, which no longer match UI36."
+    ],
+    "checks": [
+      "Listing offers the sort chip",
+      "Listing offers the categories chip",
+      "Listing offers the brands chip",
+      "Categories sheet offers Apply",
+      "Categories sheet offers Clear"
+    ],
+    "unresolvedRequirements": [
+      "UI36 (probe 2026-11-22 on the Adele products listing): the chips open three separate sheets: sort (\"الترتيب\"), categories (\"التصنيفات\", rows \"<name>⏎N منتج\") and brands (\"ماركات\"), each with \"مسح\" / \"تطبيق\". There is no price range, price preset or single combined clear control, so the manual UI29 combined filter sheet (E1276-E1287, E1709-E1714) has no UI36 equivalent.",
+      "An approved UI36 expectation for \"clear all combined filters\" is needed (clear each sheet, or a new combined control)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-077",
+    "status": "draft",
+    "reason": "Casio price preset 2,538-3,626 EGP sets the fields to the preset and returns exactly Casio A168WA (2,600) and Vintage (2,800).",
+    "flow": "maestro/drafts/catalog/MOJ-TC-077.yaml",
+    "manualEvidence": [
+      "E1709",
+      "E1710",
+      "E1711",
+      "E1712",
+      "E1714"
+    ],
+    "dataDependencies": [
+      "Casio brand listing of 4 products priced 1,450 / 2,600 / 2,800 / 5,800 EGP (UI29)"
+    ],
+    "deviceSideEffects": "None (read-only navigation).",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "Casio content is part of the open R8 owner question (MOJ-TC-085/117); the shared Casio helper prerequisite blocks the run if the brand differs.",
+      "The price heading \"السعر\" opens the preset sub-sheet (E1709); its position in the UI36 sheet is unverified.",
+      "Replaces the UI29 consolidated-sheet steps, which no longer match UI36."
+    ],
+    "checks": [
+      "Casio listing offers the sort chip",
+      "Casio listing offers the categories chip",
+      "Casio listing offers the brands chip"
+    ],
+    "unresolvedRequirements": [
+      "UI36 (probe 2026-11-22 on the Adele products listing): the chips open three separate sheets: sort (\"الترتيب\"), categories (\"التصنيفات\", rows \"<name>⏎N منتج\") and brands (\"ماركات\"), each with \"مسح\" / \"تطبيق\". There is no price range, price preset or single combined clear control, so the manual UI29 combined filter sheet (E1276-E1287, E1709-E1714) has no UI36 equivalent.",
+      "An approved UI36 route for a price range/preset filter (or an owner decision that the manual price scenario is out of scope on UI36) is needed."
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-283",
+    "status": "draft",
+    "reason": "Casio A168WA shows 2,600 EGP in Egypt and 190 with the riyal glyph in Saudi Arabia, consistently on listing, PDP and cart.",
+    "flow": "maestro/drafts/multi-country/MOJ-TC-283.yaml",
+    "manualEvidence": [
+      "E2330",
+      "E2331",
+      "E2320",
+      "E2323",
+      "E2347",
+      "E2348",
+      "E2339",
+      "E2342",
+      "E2896",
+      "E2897",
+      "E2900",
+      "E2905",
+      "E2989",
+      "E2990",
+      "E2992"
+    ],
+    "dataDependencies": [
+      "Casio A168WA priced 2,600 EGP and 190 SAR (UI34 country pricing)"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia (restored to Egypt). Adds QA cart lines in each country and removes them.",
+    "approvalBeforeFirstRun": false,
+    "sessionType": "Guest",
+    "risks": [
+      "The country switch is reversible; onFlowComplete restores Egypt even if a step fails.",
+      "G06: rounding ties are not exercised; checkout totals need an account (see MOJ-TC-296).",
+      "Saudi prices end with the riyal icon glyph U+E900 (pilot MOJ-TC-280)."
+    ],
+    "checks": [
+      "Egypt listing shows 2,600 EGP with grouping",
+      "Egypt PDP shows 2,600 EGP",
+      "Egypt cart line shows 2,600 EGP",
+      "Saudi listing shows 190 with the riyal glyph",
+      "Saudi PDP shows 190 with the riyal glyph",
+      "Saudi cart line shows 190 with the riyal glyph",
+      "No Egyptian-pound label remains in the Saudi cart"
+    ],
+    "addedIn": "R14 2026-11-22"
+  },
+  {
+    "id": "MOJ-TC-284",
+    "status": "draft",
+    "reason": "Equivalent H&M tee carts total 426.36 EGP (374 + 14% VAT) in Egypt and 60.95 SAR (53 + 15% VAT) in Saudi Arabia, shipping 0.",
+    "flow": "maestro/drafts/multi-country/MOJ-TC-284.yaml",
+    "manualEvidence": [
+      "E2896",
+      "E2900",
+      "E2905",
+      "E2989",
+      "E2992",
+      "E2323",
+      "E2342"
+    ],
+    "dataDependencies": [
+      "H&M silver XS tee priced 374 EGP and 53 SAR; dashboard VAT Egypt 14%, Saudi 15%"
+    ],
+    "deviceSideEffects": "Temporarily switches the app country to Saudi Arabia (restored to Egypt). Adds QA cart lines in each country and removes them.",
+    "approvalBeforeFirstRun": true,
+    "sessionType": "Guest",
+    "risks": [
+      "The country switch is reversible; onFlowComplete restores Egypt even if a step fails.",
+      "G18/G20: the tax configuration is dashboard data; the checks mirror the recorded totals.",
+      "The cart invoice total labels are not in the recorded dumps; the format follows the checkout total \"17,512.68 ج.م\" (E1124) and is unverified in the cart.",
+      "Cleanup removes the QA cart line with the unlabelled cart-line control coordinate (71%,37% = left control, 86%,37% = plus; the pilot MOJ-TC-148/158 position, from manual bounds E1311/E1312); unverified on other screen sizes."
+    ],
+    "checks": [
+      "Saudi cart total is 60.95 SAR (53 plus 15% VAT)"
+    ],
+    "unresolvedRequirements": [
+      "The cart page shows no invoice total (probe of the manual dumps and the run: E2900/E2992 list only the line, address and Continue); the 426.36 EGP and 60.95 SAR totals (VAT 14% / 15%) appear only on the checkout invoice, which needs a signed-in account (G18/G20)."
+    ],
+    "addedIn": "R14 2026-11-22"
+  }
+]

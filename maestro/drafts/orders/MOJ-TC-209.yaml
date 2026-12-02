@@ -1,0 +1,46 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-209
+tags: [draft, orders, account-required, fixture-required]
+properties:
+  testCaseId: MOJ-TC-209
+  draftStatus: 'Draft R11 2026-11-21 - not executed; needs a signed-in dedicated QA account whose only order is a sandbox order in the Shipped (out for delivery) state; selectors from manual E833-E834'
+---
+# Manual expected result: delivery status and available tracking correspond to the fixture; the ETA
+# has coherent formatting.
+# Prerequisite fixture: the dedicated sandbox order set to Shipped (manual: Dashboard order 114).
+# No carrier-tracking fixture existed in the manual run, so carrier tracking is not asserted.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- tapOn: '^(?s)الطلبات(?:\s+.*)?$'
+- assertVisible:
+    text: '^طلباتي$'
+    label: 'Prerequisite: My orders opens'
+- assertVisible:
+    text: '^(?s)تم شحنه\s+يصل .+$'
+    label: My orders lists the order as shipped
+- tapOn: '^(?s)تم شحنه\s+يصل .+$'
+# Step 2: ETA, shipment and timeline (E834).
+- assertVisible:
+    text: '^جاهزين وطلبك في الطريق$'
+    label: Detail headline shows the order is on its way
+- assertVisible:
+    text: '^(?:السبت|الأحد|الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة) [0-9]{1,2} [^\s0-9]+$'
+    label: The ETA shows a weekday, day and month
+- assertVisible:
+    text: '^استلمنا طلبك$'
+    label: Timeline shows the received step
+- assertVisible:
+    text: '^تم التوصيل$'
+    label: Timeline shows the delivered step
+- assertNotVisible:
+    text: '^طلبك وصل بنجاح$'
+    label: The shipped order is not presented as delivered
+- pressKey: back
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml

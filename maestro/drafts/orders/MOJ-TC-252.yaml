@@ -1,0 +1,62 @@
+appId: com.mojab.mojab_app
+name: MOJ-TC-252
+tags: [draft, orders, account-required]
+properties:
+  testCaseId: MOJ-TC-252
+  draftStatus: 'Draft R14 2026-11-22 - not executed; selectors from manual evidence E876, E877, E878, E879, E881'
+---
+# Manual expected result: Request and current state remain available without duplicate creation.
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- assertVisible:
+    text: '^مرحبا\s*،$'
+    label: 'Prerequisite: dedicated QA account is signed in'
+- assertNotVisible:
+    text: '^قم بالدخول او انشاء حساب لتخصيص تجربتك\.$'
+    label: 'Prerequisite: Account is not the guest session'
+- scrollUntilVisible:
+    element:
+      text: '^المرتجعات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: 'Prerequisite: Returns list opens'
+- assertVisible:
+    text: '^(?s).*#R1000001.*$'
+    label: 'Prerequisite: R1000001 is listed'
+- launchApp:
+    stopApp: true
+    clearState: false
+    permissions: {}
+- runFlow: ../../reusable/start-at-home.yaml
+- tapOn:
+    text: '^حسابـي$'
+    height: 116
+    tolerance: 12
+- scrollUntilVisible:
+    element:
+      text: '^المرتجعات$'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '^المرتجعات$'
+- assertVisible:
+    text: '^المرتجعات$'
+    label: 'Prerequisite: Returns list opens'
+- assertVisible:
+    text: '^(?s).*#R1000001.*$'
+    label: R1000001 is still listed after relaunch
+- assertNotVisible:
+    text: '^(?s).*#R1000001.*$'
+    index: 1
+    label: No duplicate R1000001 card appears
+- tapOn: '^(?s).*#R1000001.*$'
+- assertVisible:
+    text: '^رقم الطلب: R1000001$'
+    label: The same return request opens
+- pressKey: back
+- runFlow: ../../reusable/start-at-home.yaml
